@@ -1,0 +1,41 @@
+"""Phrasing regression guard on the independent evaluation set.
+
+tests/data/eval_set.json was written separately from the intent examples, by a
+writer who saw only the list of commands and readouts, not the code. "dev" was
+used for tuning; "test" was held out. The floors sit a little below the measured
+scores, so a change that makes understanding noticeably worse fails here.
+"""
+
+import json
+from pathlib import Path
+
+import pytest
+
+from scvc.evaluate import evaluate
+from scvc.intents import IntentEngine, make_embedder
+
+DATA = Path(__file__).parent / "data" / "eval_set.json"
+
+# split: (minimum accuracy, most chatter items allowed to act)
+FLOORS = {"dev": (0.94, 1), "test": (0.82, 3)}
+
+
+@pytest.fixture(scope="module")
+def engine():
+    try:
+        e = IntentEngine.load(embedder=make_embedder("model2vec"))
+    except Exception as ex:
+        pytest.skip(f"model2vec unavailable: {ex}")
+    e.add_coverage()
+    return e
+
+
+@pytest.mark.parametrize("split", sorted(FLOORS))
+def test_understanding_floor(engine, split):
+    items = [i for i in json.loads(DATA.read_text(encoding="utf-8")) if i["split"] == split]
+    stats = evaluate(engine, items)
+    floor, max_false = FLOORS[split]
+    acc = stats["ok"] / stats["n"]
+    misses = [m[0]["text"] for m in stats["misses"]][:15]
+    assert acc >= floor, f"{split}: {acc:.1%} < {floor:.0%}; e.g. {misses}"
+    assert stats["false_accepts"] <= max_false, f"{split}: acted on chatter {stats['false_accepts']} times"

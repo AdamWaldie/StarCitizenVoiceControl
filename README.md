@@ -150,6 +150,16 @@ by saying what it does: "focus the salvage beam left", "increase the tractor bea
 distance", "use mining consumable one", "take a bow", "turn on cruise control".
 If you ask to change something the API can only read, it tells you so.
 
+A few rules keep it safe and predictable:
+
+- A question never fires an action. "Is the quantum drive ready?" answers; it
+  does not engage. "Can you lower the gear" counts as a command.
+- "toggle" or "flip" always toggles, whatever else is said.
+- Actions need a slightly firmer match than readouts, so stray chatter on the
+  push-to-talk key ("that was close") is met with "Say again?" instead of shutting doors.
+- Common speech-to-text spellings are fixed before matching ("v toll", "mobi glass",
+  "gimbles", "q t fuel", "third" → 3).
+
 ### Add your own phrasings
 
 Edit `scvc/intents.toml`, or put extra intents in your own file and set
@@ -216,6 +226,28 @@ python -m pytest
 The tests cover intent matching on paraphrases (not copies of the examples),
 on/off and state logic, readouts, callouts, and full gRPC round trips against the
 bundled mock game (`python -m scvc.mock_server`).
+
+### Measuring phrasing
+
+`tests/data/eval_set.json` has 618 spoken phrasings, written separately from the
+intent examples by a writer who saw only the list of commands and readouts, never
+the code. It includes 50 pieces of chatter that must not act. Half is `dev` (used
+for tuning), half `test` (held out):
+
+```bash
+python -m scvc.evaluate tests/data/eval_set.json --split test --show
+```
+
+| | dev | test |
+|---|---|---|
+| Before tuning | 87.7% | 79.6% |
+| Now | 96.8% | 85.8% |
+| Chatter that acted (of 25) | 1 → 0 | 4 → 2 |
+
+The test split was first scored once, after tuning on dev only (83.5%). Its misses
+then showed general bugs, such as questions firing actions, which were fixed. So
+85.8% is a slightly optimistic figure for phrasings nobody has seen.
+`tests/test_eval.py` fails if either split drops noticeably.
 
 ## Licences
 

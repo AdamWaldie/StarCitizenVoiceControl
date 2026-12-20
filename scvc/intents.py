@@ -39,17 +39,51 @@ _ON = {"on", "up", "enable", "enabled", "activate", "engage", "start", "arm", "h
 _OFF = {"off", "down", "disable", "disabled", "deactivate", "disengage", "kill", "cut", "shut",
         "stop", "cold", "drop", "retract", "close", "unlock", "remove", "lose"}
 _TOGGLE = {"toggle", "flip", "switch", "cycle"}
+_HARD_TOGGLE = {"toggle", "flip"}          # always means toggle, whatever else is said
+_UP = {"up", "increase", "raise", "higher", "faster", "more"}
+_DOWN = {"down", "decrease", "lower", "slower", "less", "reduce"}
 _ON_PHRASES = ("power up", "turn on", "switch on", "spin up", "light up", "fire up")
 _OFF_PHRASES = ("power down", "turn off", "switch off", "shut down", "spin down", "shut off")
 _QUESTION_START = {"is", "are", "am", "what", "whats", "what's", "how", "hows", "how's",
-                   "do", "does", "did", "where", "which", "when", "can", "have", "has"}
-_FILLER = re.compile(r"\b(please|computer|ship|hey|ok|okay|uh|um|could you|can you|would you)\b")
+                   "do", "does", "did", "where", "which", "when", "can", "have", "has", "current"}
+ACTION_MARGIN = 0.06
+# Words that make a statement a request for information ("shields report").
+_QUESTION_WORDS = {"status", "report", "check", "state", "reading", "readout"}
+_FILLER = re.compile(r"\b(please|computer|hey|ok|okay|uh|um|could you|can you|would you)\b")
+
+# Words that say HOW (on/off/toggle), not WHAT. They are left out of the meaning
+# match so "toggle ship power" isn't pulled toward "toggle flashlight"; the
+# polarity logic reads them instead. Identity-bearing verbs (lock, open, raise)
+# are kept.
+_CONTROL_WORDS = {"toggle", "flip", "turn", "switch", "on", "off", "enable", "disable",
+                  "activate", "deactivate", "the", "a", "my", "our", "please", "now"}
+
+# Common speech-to-text spellings of ship terms, and number words.
+_STT_FIXES = [
+    (r"\bv ?toll?\b|\bv tall\b|\bvee tol\b", "vtol"), (r"\bmobi ?glass?\b", "mobiglas"),
+    (r"\bgimbles?\b", "gimbals"), (r"\bs c m\b", "scm"), (r"\ba t c\b", "atc"),
+    (r"\bi f c s\b", "ifcs"), (r"\be s p\b", "esp"), (r"\bq ?t\b|\bq(?= fuel)", "quantum"),
+    (r"\balt\b", "altitude"), (r"\bprox\b", "proximity"), (r"\bnav\b", "nav"),
+    (r"\bquantanium\b", "quantainium"), (r"\bsit ?rep\b|\bcitrip+e?\b", "sitrep"),
+    (r"\bfirst\b|\bone\b", "1"), (r"\bsecond\b|\btwo\b", "2"),
+    (r"\bthird\b|\bthree\b", "3"),
+]
+_STT_RE = [(re.compile(a), b) for a, b in _STT_FIXES]
 
 
 def normalize(text: str) -> str:
     t = text.lower().replace("’", "'")
     t = re.sub(r"[^a-z0-9' ]+", " ", t)
-    return re.sub(r"\s+", " ", t).strip()
+    t = re.sub(r"\s+", " ", t).strip()
+    for rx, rep in _STT_RE:
+        t = rx.sub(rep, t)
+    return t
+
+
+def content(norm: str) -> str:
+    """The words that say WHAT is meant, for the meaning match."""
+    words = [w for w in norm.split() if w not in _CONTROL_WORDS]
+    return " ".join(words) or norm
 
 
 # ---------------------------------------------------------------- embedders --
@@ -130,6 +164,10 @@ class Intent:
     hold_ms: int | None = None
     confirm: bool = False
     say: str = ""
+    up: str | None = None         # adjust actions ("limiter up / down")
+    down: str | None = None
+    up_say: str = ""
+    down_say: str = ""
     on_say: str = ""
     off_say: str = ""
     on_words: set[str] = field(default_factory=set)
@@ -139,7 +177,7 @@ class Intent:
     generated: bool = False
 
     def actions(self) -> set[str]:
-        return {a for a in (self.on, self.off, self.toggle, self.action) if a}
+        return {a for a in (self.on, self.off, self.toggle, self.action, self.up, self.down) if a}
 
 
 @dataclass
@@ -161,12 +199,19 @@ class IntentEngine:
 
     def _index(self, intents: list[Intent]) -> None:
         self.intents = {i.id: i for i in intents}
+        # action -> device that controls it, so a command aimed at a read-only
+        # field ("switch off the vtol thrusters") reaches the switch.
+        self._device_for: dict[str, str] = {}
+        for it in self.intents.values():
+            if it.kind == "device":
+                for a in it.actions():
+                    self._device_for.setdefault(a, it.id)
         self._labels: list[str] = []
         texts: list[str] = []
         for it in self.intents.values():
             for ex in it.examples:
                 self._labels.append(it.id)
-                texts.append(normalize(ex))
+                texts.append(content(normalize(ex)))
         self._matrix = self.embedder.encode(texts)
         self._bias = np.array([self.intents[l].bias for l in self._labels], dtype=np.float32)
 
@@ -201,7 +246,7 @@ class IntentEngine:
     # -- classification ------------------------------------------------------
     def rank(self, text: str, top: int = 3) -> list[tuple[str, float]]:
         """Best intents for ``text`` as (id, cosine), highest first."""
-        q = self.embedder.encode([normalize(text)])[0]
+        q = self.embedder.encode([content(normalize(text))])[0]
         sims = self._matrix @ q + self._bias
         best: dict[str, float] = {}
         for label, s in zip(self._labels, sims):
@@ -216,26 +261,49 @@ class IntentEngine:
         cleaned = _FILLER.sub(" ", norm).strip() or norm
         ranked = self.rank(cleaned, top=5)
         intent_id, score = ranked[0]
+        norm = cleaned        # "can you lower the gear" is a command, not a question
         question = _is_question(norm)
+        commanding = not question and (bool(set(norm.split()) & (_TOGGLE | _ON | _OFF))
+                                       or any(f" {p} " in f" {norm} " for p in _ON_PHRASES + _OFF_PHRASES))
 
         # Questions prefer readouts/devices; commands prefer things that act.
         if len(ranked) > 1:
             for cand, s in ranked[1:]:
                 kind = self.intents[cand].kind
                 top_kind = self.intents[intent_id].kind
+                # A readout can't be commanded: "toggle doors" means the doors.
+                if commanding and top_kind in ("query", "field") and kind in ("device", "action") \
+                        and score - s <= (0.3 if set(norm.split()) & _HARD_TOGGLE else 0.06):
+                    intent_id, score = cand, s
+                    break
                 if score - s > 0.06:
                     break
                 if question and top_kind == "action" and kind in ("query", "field", "device"):
                     intent_id, score = cand, s
                     break
-                if not question and top_kind in ("query", "field") and kind in ("device", "action") \
-                        and _polarity(norm, self.intents[cand]) is not None:
-                    intent_id, score = cand, s
-                    break
 
+        it = self.intents[intent_id]
+        if it.kind == "field" and commanding and it.field:
+            from . import catalog
+            f = catalog.load().get(it.field)
+            dev = self._device_for.get(f.toggle_action) if f and f.toggle_action else None
+            if dev:
+                it = self.intents[dev]
+        # A question never fires an action ("is the quantum drive ready"):
+        # answer from the nearest readout, or ask again.
+        if it.kind == "action" and question:
+            alt = next(((c, s) for c, s in ranked[1:] if self.intents[c].kind != "action"
+                        and score - s <= 0.15), None)
+            if alt:
+                it, score = self.intents[alt[0]], alt[1]
+            else:
+                score = min(score, self.threshold - 0.01)
+        # Actions need a firmer match than readouts: acting on chatter is worse
+        # than asking again.
+        if it.kind in ("action", "device") and not question and score < self.threshold + ACTION_MARGIN:
+            score = min(score, self.threshold - 0.01)
         if score < self.threshold:
             return Result("unknown", score=score, speech="Say again?")
-        it = self.intents[intent_id]
         log.debug("%r -> %s (%.2f) %s", text, it.id, score, ranked[:3])
 
         if it.kind == "meta":
@@ -255,11 +323,18 @@ class IntentEngine:
 
     def _device(self, it: Intent, norm: str, question: bool, frame, score: float) -> Result:
         current = readouts.device_state(it.state, frame)
+        ws = set(norm.split())
+        if (it.up or it.down) and not question and not (ws & _HARD_TOGGLE):
+            if it.up and ws & _UP:
+                return Result("action", intent=it.id, action=it.up, score=score, speech=it.up_say or "Up")
+            if it.down and ws & _DOWN:
+                return Result("action", intent=it.id, action=it.down, score=score,
+                              speech=it.down_say or "Down")
         want = _polarity(norm, it)
         name_on = it.on_say or f"{it.id} on"
         name_off = it.off_say or f"{it.id} off"
 
-        if _starts_question(norm) or (question and want is None):
+        if question:
             if current is None:
                 return Result("speak", intent=it.id, score=score, speech="I can't tell from here.")
             return Result("speak", intent=it.id, score=score,
@@ -289,7 +364,9 @@ class IntentEngine:
 
 
 def _is_question(norm: str) -> bool:
-    return _starts_question(norm) or norm.endswith("?") or " status" in f" {norm}"
+    if norm.startswith(("do the ", "do a ", "do some ")):   # "do the chicken dance"
+        return False
+    return _starts_question(norm) or bool(set(norm.split()) & _QUESTION_WORDS)
 
 
 def _starts_question(norm: str) -> bool:
@@ -301,6 +378,8 @@ def _polarity(norm: str, it: Intent) -> bool | None:
     """True = on, False = off, None = not stated (toggle)."""
     words = norm.split()
     ws = set(words)
+    if ws & _HARD_TOGGLE:
+        return None
     # Device-specific words win: "gear up" is OFF, "power up" is ON.
     has_on, has_off = bool(ws & it.on_words), bool(ws & it.off_words)
     if has_on != has_off:

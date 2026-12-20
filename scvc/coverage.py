@@ -45,18 +45,35 @@ FIELD_ALIASES = {
     "ext_temp": ["how hot is it outside", "how cold is it out there", "outside temperature"],
     "intoxication": ["am i drunk", "how intoxicated am i"],
     "body_temp": ["am i too hot", "am i freezing"],
-    "heart_rate": ["what's my pulse"],
-    "g_current": ["how many g's am i pulling"],
+    "heart_rate": ["what's my pulse", "heartbeat", "how fast is my heart going"],
+    "g_current": ["how many g's am i pulling", "g load", "g force"],
+    "pwr_engines": ["are the engines on", "engines powered", "engine status"],
+    "pwr_gravity_gen": ["artificial gravity", "grav gen"],
+    "ifcs_coupled": ["coupled mode", "coupling", "am i coupled"],
+    "armistice_zone": ["am i in armistice", "is this a no fire zone"],
     "vsi": ["how fast are we climbing", "rate of descent", "sink rate"],
     "qt_dest": ["quantum destination", "what's the quantum target"],
     "seat_name": ["which seat am i in"],
-    "veh_name": ["what ship am i in", "what am i flying"],
+    "veh_name": ["what ship am i in", "which ship is this"],
     "ambient_radiation": ["radiation level", "is there radiation here"],
     "breathable": ["can i take my helmet off"],
     "pressure": ["air pressure"],
     "packet_loss": ["is my connection dropping packets"],
     "wpn_decoys": ["how many decoys", "how many flares"],
     "wpn_noise": ["how much noise countermeasure"],
+}
+
+# Extra phrasings for generated actions, keyed by action name or on/off/toggle stem.
+ACTION_ALIASES = {
+    "v_mining_use_consumable1": ["use mining module 1", "activate module 1", "fire mining gadget 1"],
+    "v_mining_use_consumable2": ["use mining module 2", "activate module 2", "fire mining gadget 2"],
+    "v_mining_use_consumable3": ["use mining module 3", "activate module 3", "fire mining gadget 3"],
+    "v_toggle_mining_laser_type": ["switch mining laser mode", "fracture or extraction",
+                                   "change laser between fracture and extraction"],
+    "v_ifcs_reset_gmeter_max": ["reset peak g", "clear max g"],
+    "emote_clap": ["applause", "clap hands"],
+    "emote_bow": ["take a bow"],
+    "hmd_recenter": ["recenter vr", "center the headset", "reset vr view"],
 }
 
 
@@ -126,18 +143,20 @@ def generate(curated: list[Intent], actions: dict[str, dict] | None = None,
             id=f"g_{stem}", kind="device", on=fam.get("on"), off=fam.get("off"),
             toggle=fam.get("toggle"), bias=DEVICE_BIAS,
             on_say=f"{name.capitalize()} on", off_say=f"{name.capitalize()} off",
-            examples=[name, f"{name} on", f"{name} off", f"toggle {name}"]))
+            examples=[name, f"{name} on", f"{name} off", f"toggle {name}"]
+            + ACTION_ALIASES.get(stem, [])))
     for a in sorted(singles):
         name = humanize(a)
         if not name:
             continue
         examples = [name]
         if a.startswith("emote_"):
-            examples += [f"emote {name}", f"do the {name} emote"]
+            examples += [f"emote {name}", f"do the {name} emote", f"{name} gesture"]
         else:
             cat = humanize(actions[a].get("category", "").replace("spaceship_", ""))
             if cat and cat not in name:
                 examples.append(f"{cat} {name}")
+        examples += ACTION_ALIASES.get(a, [])
         say = re.sub(r"^toggle |\btoggle\b", "", name).strip()
         out.append(Intent(id=f"g_{a}", kind="action", action=a, bias=ACTION_BIAS,
                           say=say[:1].upper() + say[1:] if not a.startswith("emote_") else "",

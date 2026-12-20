@@ -112,6 +112,10 @@ toggle = "v_ifcs_speed_limiter_toggle"
 state = "speed_limiter"
 on_say = "Speed limiter on"
 off_say = "Speed limiter off"
+up = "v_ifcs_speed_limiter_up"
+down = "v_ifcs_speed_limiter_down"
+up_say = "Limiter up"
+down_say = "Limiter down"
 examples = ["speed limiter", "turn off the speed limiter", "enable speed limit", "limiter on", "remove the speed cap"]
 
 [[intent]]
@@ -538,7 +542,7 @@ examples = ["status report", "ship status", "how are we doing", "sitrep", "give 
 [[intent]]
 id = "q_fuel"
 kind = "query"
-examples = ["how much fuel", "fuel status", "hydrogen level", "fuel check", "are we low on fuel", "how much gas do i have"]
+examples = ["how much fuel", "fuel status", "hydrogen level", "fuel check", "are we low on fuel", "how much gas do i have", "fuel level", "fuel gauge", "fuel remaining"]
 
 [[intent]]
 id = "q_quantum_fuel"
@@ -548,7 +552,7 @@ examples = ["quantum fuel", "how much quantum fuel", "quantum fuel level", "can 
 [[intent]]
 id = "q_shields"
 kind = "query"
-examples = ["how are my shields", "shield status", "shield strength", "shield levels", "what are the shields at"]
+examples = ["how are my shields", "shield status", "shield strength", "shield levels", "what are the shields at", "shields report", "shield readout"]
 
 [[intent]]
 id = "q_hull"
@@ -573,7 +577,7 @@ examples = ["heading", "which way am i facing", "compass heading", "what's my be
 [[intent]]
 id = "q_quantum"
 kind = "query"
-examples = ["quantum status", "how long until we arrive", "eta", "time to destination", "how far to go", "where are we jumping to"]
+examples = ["quantum status", "how long until we arrive", "eta", "time to destination", "how far to go", "where are we jumping to", "quantum drive status", "is quantum ready"]
 
 [[intent]]
 id = "q_location"
@@ -613,7 +617,7 @@ examples = ["countermeasures", "how many flares", "decoys and noise", "counterme
 [[intent]]
 id = "q_weapons"
 kind = "query"
-examples = ["weapons status", "are my guns ready", "weapon group", "which weapons are powered"]
+examples = ["weapons status", "are my guns ready", "weapon group", "which weapons are powered", "weapons report", "guns status"]
 
 [[intent]]
 id = "q_power"
@@ -633,7 +637,7 @@ examples = ["boost reserves", "how much boost", "afterburner fuel", "boost statu
 [[intent]]
 id = "q_warnings"
 kind = "query"
-examples = ["any warnings", "warning lights", "what's flashing", "caution lights", "any problems"]
+examples = ["any warnings", "warning lights", "what's flashing", "caution lights", "any problems", "what's that alarm", "why is it beeping", "master caution"]
 
 [[intent]]
 id = "q_performance"

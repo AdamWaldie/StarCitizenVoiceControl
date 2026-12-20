@@ -1,0 +1,3710 @@
+[
+ {
+  "text": "gear down",
+  "intent": "landing_gear",
+  "expect": "v_deploy_landing_system",
+  "split": "dev"
+ },
+ {
+  "text": "can you bring the landing gear up for me",
+  "intent": "landing_gear",
+  "expect": "v_retract_landing_system",
+  "split": "test"
+ },
+ {
+  "text": "toggle the gear",
+  "intent": "landing_gear",
+  "expect": "v_toggle_landing_system",
+  "split": "dev"
+ },
+ {
+  "text": "is my landing gear out",
+  "intent": "landing_gear",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "v toll on",
+  "intent": "vtol",
+  "expect": "v_vtol_on",
+  "split": "dev"
+ },
+ {
+  "text": "switch off the vtol thrusters please",
+  "intent": "vtol",
+  "expect": "v_vtol_off",
+  "split": "test"
+ },
+ {
+  "text": "vtol",
+  "intent": "vtol",
+  "expect": "v_vtol_toggle",
+  "split": "dev"
+ },
+ {
+  "text": "are we in vtol mode right now",
+  "intent": "vtol",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "go decoupled",
+  "intent": "decoupled",
+  "expect": "v_ifcs_vector_decoupling_on",
+  "split": "dev"
+ },
+ {
+  "text": "recouple",
+  "intent": "decoupled",
+  "expect": "v_ifcs_vector_decoupling_off",
+  "split": "test"
+ },
+ {
+  "text": "toggle decoupled mode",
+  "intent": "decoupled",
+  "expect": "v_ifcs_vector_decoupling_toggle",
+  "split": "dev"
+ },
+ {
+  "text": "couple the flight back up would you",
+  "intent": "decoupled",
+  "expect": "v_ifcs_vector_decoupling_off",
+  "split": "test"
+ },
+ {
+  "text": "turn on gravity compensation",
+  "intent": "gravity_comp",
+  "expect": "v_ifcs_gravity_compensation_on",
+  "split": "dev"
+ },
+ {
+  "text": "grav comp off",
+  "intent": "gravity_comp",
+  "expect": "v_ifcs_gravity_compensation_off",
+  "split": "test"
+ },
+ {
+  "text": "toggle grav compensation",
+  "intent": "gravity_comp",
+  "expect": "v_ifcs_gravity_compensation_toggle",
+  "split": "dev"
+ },
+ {
+  "text": "is gravity compensation enabled",
+  "intent": "gravity_comp",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "toggle esp",
+  "intent": "esp",
+  "expect": "v_ifcs_toggle_esp",
+  "split": "dev"
+ },
+ {
+  "text": "turn off e s p",
+  "intent": "esp",
+  "expect": "v_ifcs_toggle_esp",
+  "split": "test"
+ },
+ {
+  "text": "enable enhanced stick precision",
+  "intent": "esp",
+  "expect": "v_ifcs_toggle_esp",
+  "split": "dev"
+ },
+ {
+  "text": "is esp on",
+  "intent": "esp",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "g safe on",
+  "intent": "gsafe",
+  "expect": "v_ifcs_gsafe_on",
+  "split": "dev"
+ },
+ {
+  "text": "disable g safety i want to pull harder",
+  "intent": "gsafe",
+  "expect": "v_ifcs_gsafe_off",
+  "split": "test"
+ },
+ {
+  "text": "toggle gee safe",
+  "intent": "gsafe",
+  "expect": "v_ifcs_toggle_gforce_safety",
+  "split": "dev"
+ },
+ {
+  "text": "is g force safety active",
+  "intent": "gsafe",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "prox assist on",
+  "intent": "proximity_assist",
+  "expect": "v_ifcs_proximity_assist_on",
+  "split": "dev"
+ },
+ {
+  "text": "please turn off proximity assist",
+  "intent": "proximity_assist",
+  "expect": "v_ifcs_proximity_assist_off",
+  "split": "test"
+ },
+ {
+  "text": "toggle proximity assist",
+  "intent": "proximity_assist",
+  "expect": "v_ifcs_proximity_assist_toggle",
+  "split": "dev"
+ },
+ {
+  "text": "is prox assist turned on",
+  "intent": "proximity_assist",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "enable the speed limiter",
+  "intent": "speed_limiter",
+  "expect": "v_ifcs_speed_limiter_on",
+  "split": "dev"
+ },
+ {
+  "text": "limiter off",
+  "intent": "speed_limiter",
+  "expect": "v_ifcs_speed_limiter_off",
+  "split": "test"
+ },
+ {
+  "text": "toggle speed limiter",
+  "intent": "speed_limiter",
+  "expect": "v_ifcs_speed_limiter_toggle",
+  "split": "dev"
+ },
+ {
+  "text": "kill the speed limiter",
+  "intent": "speed_limiter",
+  "expect": "v_ifcs_speed_limiter_off",
+  "split": "test"
+ },
+ {
+  "text": "limiter up",
+  "intent": "speed_limiter_up",
+  "expect": "v_ifcs_speed_limiter_up",
+  "split": "dev"
+ },
+ {
+  "text": "raise the speed limit",
+  "intent": "speed_limiter_up",
+  "expect": "v_ifcs_speed_limiter_up",
+  "split": "test"
+ },
+ {
+  "text": "bump the speed limiter up a notch",
+  "intent": "speed_limiter_up",
+  "expect": "v_ifcs_speed_limiter_up",
+  "split": "dev"
+ },
+ {
+  "text": "increase speed limiter",
+  "intent": "speed_limiter_up",
+  "expect": "v_ifcs_speed_limiter_up",
+  "split": "test"
+ },
+ {
+  "text": "limiter down",
+  "intent": "speed_limiter_down",
+  "expect": "v_ifcs_speed_limiter_down",
+  "split": "dev"
+ },
+ {
+  "text": "lower the speed limit",
+  "intent": "speed_limiter_down",
+  "expect": "v_ifcs_speed_limiter_down",
+  "split": "test"
+ },
+ {
+  "text": "decrease the speed limiter",
+  "intent": "speed_limiter_down",
+  "expect": "v_ifcs_speed_limiter_down",
+  "split": "dev"
+ },
+ {
+  "text": "drop the limiter down a bit",
+  "intent": "speed_limiter_down",
+  "expect": "v_ifcs_speed_limiter_down",
+  "split": "test"
+ },
+ {
+  "text": "stability assist on",
+  "intent": "stability",
+  "expect": "v_ifcs_stability_on",
+  "split": "dev"
+ },
+ {
+  "text": "can you switch stability assist off",
+  "intent": "stability",
+  "expect": "v_ifcs_stability_off",
+  "split": "test"
+ },
+ {
+  "text": "toggle stab assist",
+  "intent": "stability",
+  "expect": "v_ifcs_stability_toggle",
+  "split": "dev"
+ },
+ {
+  "text": "turn the stability assist back on",
+  "intent": "stability",
+  "expect": "v_ifcs_stability_on",
+  "split": "test"
+ },
+ {
+  "text": "wind compensation on",
+  "intent": "wind_comp",
+  "expect": "v_ifcs_wind_compensation_on",
+  "split": "dev"
+ },
+ {
+  "text": "turn off wind comp",
+  "intent": "wind_comp",
+  "expect": "v_ifcs_wind_compensation_off",
+  "split": "test"
+ },
+ {
+  "text": "toggle wind compensation",
+  "intent": "wind_comp",
+  "expect": "v_ifcs_wind_compensation_toggle",
+  "split": "dev"
+ },
+ {
+  "text": "is wind compensation running",
+  "intent": "wind_comp",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "advanced hud on",
+  "intent": "advanced_hud",
+  "expect": "v_flight_advanced_hud_on",
+  "split": "dev"
+ },
+ {
+  "text": "switch off the advanced h u d please",
+  "intent": "advanced_hud",
+  "expect": "v_flight_advanced_hud_off",
+  "split": "test"
+ },
+ {
+  "text": "toggle advanced hud",
+  "intent": "advanced_hud",
+  "expect": "v_flight_advanced_hud_toggle",
+  "split": "dev"
+ },
+ {
+  "text": "give me the advanced hud",
+  "intent": "advanced_hud",
+  "expect": "v_flight_advanced_hud_on",
+  "split": "test"
+ },
+ {
+  "text": "nav mode",
+  "intent": "master_nav",
+  "expect": "v_master_mode_set_nav",
+  "split": "dev"
+ },
+ {
+  "text": "switch to nav mode",
+  "intent": "master_nav",
+  "expect": "v_master_mode_set_nav",
+  "split": "test"
+ },
+ {
+  "text": "put us in navigation mode",
+  "intent": "master_nav",
+  "expect": "v_master_mode_set_nav",
+  "split": "dev"
+ },
+ {
+  "text": "go to nav",
+  "intent": "master_nav",
+  "expect": "v_master_mode_set_nav",
+  "split": "test"
+ },
+ {
+  "text": "scm mode",
+  "intent": "master_scm",
+  "expect": "v_master_mode_set_scm",
+  "split": "dev"
+ },
+ {
+  "text": "switch to s c m",
+  "intent": "master_scm",
+  "expect": "v_master_mode_set_scm",
+  "split": "test"
+ },
+ {
+  "text": "put the ship in scm mode please",
+  "intent": "master_scm",
+  "expect": "v_master_mode_set_scm",
+  "split": "dev"
+ },
+ {
+  "text": "back to s.c.m.",
+  "intent": "master_scm",
+  "expect": "v_master_mode_set_scm",
+  "split": "test"
+ },
+ {
+  "text": "cycle master mode",
+  "intent": "master_cycle",
+  "expect": "v_master_mode_cycle",
+  "split": "dev"
+ },
+ {
+  "text": "next master mode",
+  "intent": "master_cycle",
+  "expect": "v_master_mode_cycle",
+  "split": "test"
+ },
+ {
+  "text": "switch master modes",
+  "intent": "master_cycle",
+  "expect": "v_master_mode_cycle",
+  "split": "dev"
+ },
+ {
+  "text": "cycle master modes please",
+  "intent": "master_cycle",
+  "expect": "v_master_mode_cycle",
+  "split": "test"
+ },
+ {
+  "text": "engage quantum",
+  "intent": "quantum_engage",
+  "expect": "v_toggle_qdrive_engagement",
+  "split": "dev"
+ },
+ {
+  "text": "quantum jump",
+  "intent": "quantum_engage",
+  "expect": "v_toggle_qdrive_engagement",
+  "split": "test"
+ },
+ {
+  "text": "punch it into quantum",
+  "intent": "quantum_engage",
+  "expect": "v_toggle_qdrive_engagement",
+  "split": "dev"
+ },
+ {
+  "text": "spool up the quantum drive and jump",
+  "intent": "quantum_engage",
+  "expect": "v_toggle_qdrive_engagement",
+  "split": "test"
+ },
+ {
+  "text": "flight ready",
+  "intent": "flight_ready",
+  "expect": "v_flightready",
+  "split": "dev"
+ },
+ {
+  "text": "get the ship flight ready",
+  "intent": "flight_ready",
+  "expect": "v_flightready",
+  "split": "test"
+ },
+ {
+  "text": "make us flight ready please",
+  "intent": "flight_ready",
+  "expect": "v_flightready",
+  "split": "dev"
+ },
+ {
+  "text": "get her flight ready",
+  "intent": "flight_ready",
+  "expect": "v_flightready",
+  "split": "test"
+ },
+ {
+  "text": "deploy transformation",
+  "intent": "transform",
+  "expect": "v_transform_deploy",
+  "split": "dev"
+ },
+ {
+  "text": "retract the transform",
+  "intent": "transform",
+  "expect": "v_transform_retract",
+  "split": "test"
+ },
+ {
+  "text": "cycle transform",
+  "intent": "transform",
+  "expect": "v_transform_cycle",
+  "split": "dev"
+ },
+ {
+  "text": "transform the ship back",
+  "intent": "transform",
+  "expect": "v_transform_retract",
+  "split": "test"
+ },
+ {
+  "text": "flight mode",
+  "intent": "mode_flight",
+  "expect": "v_set_flight_mode",
+  "split": "dev"
+ },
+ {
+  "text": "switch to flight mode",
+  "intent": "mode_flight",
+  "expect": "v_set_flight_mode",
+  "split": "test"
+ },
+ {
+  "text": "set operator mode to flight",
+  "intent": "mode_flight",
+  "expect": "v_set_flight_mode",
+  "split": "dev"
+ },
+ {
+  "text": "go to flight mode please",
+  "intent": "mode_flight",
+  "expect": "v_set_flight_mode",
+  "split": "test"
+ },
+ {
+  "text": "guns mode",
+  "intent": "mode_guns",
+  "expect": "v_set_guns_mode",
+  "split": "dev"
+ },
+ {
+  "text": "switch to gun mode",
+  "intent": "mode_guns",
+  "expect": "v_set_guns_mode",
+  "split": "test"
+ },
+ {
+  "text": "set operator mode to guns",
+  "intent": "mode_guns",
+  "expect": "v_set_guns_mode",
+  "split": "dev"
+ },
+ {
+  "text": "weapons mode guns please",
+  "intent": "mode_guns",
+  "expect": "v_set_guns_mode",
+  "split": "test"
+ },
+ {
+  "text": "scan mode",
+  "intent": "mode_scan",
+  "expect": "v_set_scan_mode",
+  "split": "dev"
+ },
+ {
+  "text": "switch to scanning mode",
+  "intent": "mode_scan",
+  "expect": "v_set_scan_mode",
+  "split": "test"
+ },
+ {
+  "text": "put me in scan mode",
+  "intent": "mode_scan",
+  "expect": "v_set_scan_mode",
+  "split": "dev"
+ },
+ {
+  "text": "operator mode scan",
+  "intent": "mode_scan",
+  "expect": "v_set_scan_mode",
+  "split": "test"
+ },
+ {
+  "text": "quantum mode",
+  "intent": "mode_quantum",
+  "expect": "v_set_quantum_mode",
+  "split": "dev"
+ },
+ {
+  "text": "switch to quantum mode",
+  "intent": "mode_quantum",
+  "expect": "v_set_quantum_mode",
+  "split": "test"
+ },
+ {
+  "text": "set operator mode to quantum",
+  "intent": "mode_quantum",
+  "expect": "v_set_quantum_mode",
+  "split": "dev"
+ },
+ {
+  "text": "put me in quantum travel mode",
+  "intent": "mode_quantum",
+  "expect": "v_set_quantum_mode",
+  "split": "test"
+ },
+ {
+  "text": "mining mode",
+  "intent": "mode_mining",
+  "expect": "v_set_mining_mode",
+  "split": "dev"
+ },
+ {
+  "text": "switch to mining mode",
+  "intent": "mode_mining",
+  "expect": "v_set_mining_mode",
+  "split": "test"
+ },
+ {
+  "text": "get the mining laser mode up",
+  "intent": "mode_mining",
+  "expect": "v_set_mining_mode",
+  "split": "dev"
+ },
+ {
+  "text": "go into mining mode please",
+  "intent": "mode_mining",
+  "expect": "v_set_mining_mode",
+  "split": "test"
+ },
+ {
+  "text": "salvage mode",
+  "intent": "mode_salvage",
+  "expect": "v_set_salvage_mode",
+  "split": "dev"
+ },
+ {
+  "text": "switch to salvage mode",
+  "intent": "mode_salvage",
+  "expect": "v_set_salvage_mode",
+  "split": "test"
+ },
+ {
+  "text": "put me in salvaging mode",
+  "intent": "mode_salvage",
+  "expect": "v_set_salvage_mode",
+  "split": "dev"
+ },
+ {
+  "text": "sal vage mode",
+  "intent": "mode_salvage",
+  "expect": "v_set_salvage_mode",
+  "split": "test"
+ },
+ {
+  "text": "refuel mode",
+  "intent": "mode_refuel",
+  "expect": "v_set_refuel_mode",
+  "split": "dev"
+ },
+ {
+  "text": "switch to refueling mode",
+  "intent": "mode_refuel",
+  "expect": "v_set_refuel_mode",
+  "split": "test"
+ },
+ {
+  "text": "set operator mode to refuel",
+  "intent": "mode_refuel",
+  "expect": "v_set_refuel_mode",
+  "split": "dev"
+ },
+ {
+  "text": "get me into refuel mode",
+  "intent": "mode_refuel",
+  "expect": "v_set_refuel_mode",
+  "split": "test"
+ },
+ {
+  "text": "power on",
+  "intent": "ship_power",
+  "expect": "v_power_set_on",
+  "split": "dev"
+ },
+ {
+  "text": "shut down all ship power",
+  "intent": "ship_power",
+  "expect": "v_power_set_off",
+  "split": "test"
+ },
+ {
+  "text": "toggle ship power",
+  "intent": "ship_power",
+  "expect": "v_power_toggle",
+  "split": "dev"
+ },
+ {
+  "text": "kill the power",
+  "intent": "ship_power",
+  "expect": "v_power_set_off",
+  "split": "test"
+ },
+ {
+  "text": "shields up",
+  "intent": "shield_power",
+  "expect": "v_power_set_shields_on",
+  "split": "dev"
+ },
+ {
+  "text": "drop shields",
+  "intent": "shield_power",
+  "expect": "v_power_set_shields_off",
+  "split": "test"
+ },
+ {
+  "text": "toggle shield power",
+  "intent": "shield_power",
+  "expect": "v_power_toggle_shields",
+  "split": "dev"
+ },
+ {
+  "text": "can you power down the shields for me",
+  "intent": "shield_power",
+  "expect": "v_power_set_shields_off",
+  "split": "test"
+ },
+ {
+  "text": "power up the weapons",
+  "intent": "weapon_power",
+  "expect": "v_power_set_weapons_on",
+  "split": "dev"
+ },
+ {
+  "text": "guns cold, weapons off",
+  "intent": "weapon_power",
+  "expect": "v_power_set_weapons_off",
+  "split": "test"
+ },
+ {
+  "text": "toggle weapon power",
+  "intent": "weapon_power",
+  "expect": "v_power_toggle_weapons",
+  "split": "dev"
+ },
+ {
+  "text": "are the weapons powered",
+  "intent": "weapon_power",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "engines on",
+  "intent": "thruster_power",
+  "expect": "v_power_set_thrusters_on",
+  "split": "dev"
+ },
+ {
+  "text": "cut power to the thrusters",
+  "intent": "thruster_power",
+  "expect": "v_power_set_thrusters_off",
+  "split": "test"
+ },
+ {
+  "text": "toggle engines",
+  "intent": "thruster_power",
+  "expect": "v_power_toggle_thrusters",
+  "split": "dev"
+ },
+ {
+  "text": "fire up the engines please",
+  "intent": "thruster_power",
+  "expect": "v_power_set_thrusters_on",
+  "split": "test"
+ },
+ {
+  "text": "lights",
+  "intent": "lights",
+  "expect": "v_lights",
+  "split": "dev"
+ },
+ {
+  "text": "turn the headlights on",
+  "intent": "lights",
+  "expect": "v_lights_on",
+  "split": "test"
+ },
+ {
+  "text": "lights off",
+  "intent": "lights",
+  "expect": "v_lights_off",
+  "split": "dev"
+ },
+ {
+  "text": "can you kill the ship lights",
+  "intent": "lights",
+  "expect": "v_lights_off",
+  "split": "test"
+ },
+ {
+  "text": "night vision on",
+  "intent": "night_vision",
+  "expect": "v_light_amplification_on",
+  "split": "dev"
+ },
+ {
+  "text": "turn off light amplification",
+  "intent": "night_vision",
+  "expect": "v_light_amplification_off",
+  "split": "test"
+ },
+ {
+  "text": "toggle light amp",
+  "intent": "night_vision",
+  "expect": "v_light_amplification_toggle",
+  "split": "dev"
+ },
+ {
+  "text": "is night vision on",
+  "intent": "night_vision",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "open the doors",
+  "intent": "doors",
+  "expect": "v_open_all_doors",
+  "split": "dev"
+ },
+ {
+  "text": "close all doors",
+  "intent": "doors",
+  "expect": "v_close_all_doors",
+  "split": "test"
+ },
+ {
+  "text": "toggle doors",
+  "intent": "doors",
+  "expect": "v_toggle_all_doors",
+  "split": "dev"
+ },
+ {
+  "text": "could you open up all the doors for my crew",
+  "intent": "doors",
+  "expect": "v_open_all_doors",
+  "split": "test"
+ },
+ {
+  "text": "lock the doors",
+  "intent": "door_locks",
+  "expect": "v_lock_all_doors",
+  "split": "dev"
+ },
+ {
+  "text": "unlock all doors",
+  "intent": "door_locks",
+  "expect": "v_unlock_all_doors",
+  "split": "test"
+ },
+ {
+  "text": "toggle door locks",
+  "intent": "door_locks",
+  "expect": "v_toggle_all_doorlocks",
+  "split": "dev"
+ },
+ {
+  "text": "are the doors locked",
+  "intent": "door_locks",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "lock all ports",
+  "intent": "port_locks",
+  "expect": "v_lock_all_ports",
+  "split": "dev"
+ },
+ {
+  "text": "unlock the ports so they can swap components",
+  "intent": "port_locks",
+  "expect": "v_unlock_all_ports",
+  "split": "test"
+ },
+ {
+  "text": "toggle port locks",
+  "intent": "port_locks",
+  "expect": "v_toggle_all_portlocks",
+  "split": "dev"
+ },
+ {
+  "text": "are the ports locked",
+  "intent": "port_locks",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "lock gimbals",
+  "intent": "gimbals",
+  "expect": "v_weapon_gimbals_state_set_locked",
+  "split": "dev"
+ },
+ {
+  "text": "unlock the gimbles",
+  "intent": "gimbals",
+  "expect": "v_weapon_gimbals_state_set_unlocked",
+  "split": "test"
+ },
+ {
+  "text": "toggle gimbal lock",
+  "intent": "gimbals",
+  "expect": "v_weapon_gimbals_state_toggle",
+  "split": "dev"
+ },
+ {
+  "text": "go fixed on the guns",
+  "intent": "gimbals",
+  "expect": "v_weapon_gimbals_state_set_locked",
+  "split": "test"
+ },
+ {
+  "text": "staggered fire on",
+  "intent": "staggered_fire",
+  "expect": "v_weapon_staggered_fire_on",
+  "split": "dev"
+ },
+ {
+  "text": "turn off stagger fire",
+  "intent": "staggered_fire",
+  "expect": "v_weapon_staggered_fire_off",
+  "split": "test"
+ },
+ {
+  "text": "toggle staggered fire",
+  "intent": "staggered_fire",
+  "expect": "v_weapon_staggered_fire_toggle",
+  "split": "dev"
+ },
+ {
+  "text": "is staggered fire enabled",
+  "intent": "staggered_fire",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "request landing",
+  "intent": "atc_request",
+  "expect": "v_atc_request",
+  "split": "dev"
+ },
+ {
+  "text": "call atc",
+  "intent": "atc_request",
+  "expect": "v_atc_request",
+  "split": "test"
+ },
+ {
+  "text": "contact traffic control and ask for a landing pad",
+  "intent": "atc_request",
+  "expect": "v_atc_request",
+  "split": "dev"
+ },
+ {
+  "text": "hail the tower for landing clearance",
+  "intent": "atc_request",
+  "expect": "v_atc_request",
+  "split": "test"
+ },
+ {
+  "text": "request loading area",
+  "intent": "atc_loading",
+  "expect": "v_atc_loading_area_request",
+  "split": "dev"
+ },
+ {
+  "text": "ask atc for a cargo loading zone",
+  "intent": "atc_loading",
+  "expect": "v_atc_loading_area_request",
+  "split": "test"
+ },
+ {
+  "text": "request a loading bay",
+  "intent": "atc_loading",
+  "expect": "v_atc_loading_area_request",
+  "split": "dev"
+ },
+ {
+  "text": "i need a loading area for cargo",
+  "intent": "atc_loading",
+  "expect": "v_atc_loading_area_request",
+  "split": "test"
+ },
+ {
+  "text": "request docking",
+  "intent": "docking_request",
+  "expect": "v_toggle_docking_request",
+  "split": "dev"
+ },
+ {
+  "text": "dock request",
+  "intent": "docking_request",
+  "expect": "v_toggle_docking_request",
+  "split": "test"
+ },
+ {
+  "text": "send a docking request to the station",
+  "intent": "docking_request",
+  "expect": "v_toggle_docking_request",
+  "split": "dev"
+ },
+ {
+  "text": "ask permission to dock",
+  "intent": "docking_request",
+  "expect": "v_toggle_docking_request",
+  "split": "test"
+ },
+ {
+  "text": "ping",
+  "intent": "ping",
+  "expect": "v_invoke_ping",
+  "split": "dev"
+ },
+ {
+  "text": "radar ping",
+  "intent": "ping",
+  "expect": "v_invoke_ping",
+  "split": "test"
+ },
+ {
+  "text": "send out a ping",
+  "intent": "ping",
+  "expect": "v_invoke_ping",
+  "split": "dev"
+ },
+ {
+  "text": "ping the area",
+  "intent": "ping",
+  "expect": "v_invoke_ping",
+  "split": "test"
+ },
+ {
+  "text": "charged ping",
+  "intent": "ping_charged",
+  "expect": "v_invoke_ping",
+  "split": "dev"
+ },
+ {
+  "text": "do a full charged ping",
+  "intent": "ping_charged",
+  "expect": "v_invoke_ping",
+  "split": "test"
+ },
+ {
+  "text": "charge up the ping",
+  "intent": "ping_charged",
+  "expect": "v_invoke_ping",
+  "split": "dev"
+ },
+ {
+  "text": "hold a charged radar ping",
+  "intent": "ping_charged",
+  "expect": "v_invoke_ping",
+  "split": "test"
+ },
+ {
+  "text": "scan target",
+  "intent": "scan",
+  "expect": "v_scanning_trigger_scan",
+  "split": "dev"
+ },
+ {
+  "text": "scan that ship",
+  "intent": "scan",
+  "expect": "v_scanning_trigger_scan",
+  "split": "test"
+ },
+ {
+  "text": "run a scan on it",
+  "intent": "scan",
+  "expect": "v_scanning_trigger_scan",
+  "split": "dev"
+ },
+ {
+  "text": "scan it",
+  "intent": "scan",
+  "expect": "v_scanning_trigger_scan",
+  "split": "test"
+ },
+ {
+  "text": "hail them",
+  "intent": "hail",
+  "expect": "v_target_hail",
+  "split": "dev"
+ },
+ {
+  "text": "hail the target",
+  "intent": "hail",
+  "expect": "v_target_hail",
+  "split": "test"
+ },
+ {
+  "text": "open a hail to that ship",
+  "intent": "hail",
+  "expect": "v_target_hail",
+  "split": "dev"
+ },
+ {
+  "text": "hail",
+  "intent": "hail",
+  "expect": "v_target_hail",
+  "split": "test"
+ },
+ {
+  "text": "mobiglas",
+  "intent": "mobiglas",
+  "expect": "mobiglas",
+  "split": "dev"
+ },
+ {
+  "text": "open mobi glass",
+  "intent": "mobiglas",
+  "expect": "mobiglas",
+  "split": "test"
+ },
+ {
+  "text": "pull up my mobi glass",
+  "intent": "mobiglas",
+  "expect": "mobiglas",
+  "split": "dev"
+ },
+ {
+  "text": "close the mobiglass",
+  "intent": "mobiglas",
+  "expect": "mobiglas",
+  "split": "test"
+ },
+ {
+  "text": "starmap",
+  "intent": "starmap",
+  "expect": "v_starmap",
+  "split": "dev"
+ },
+ {
+  "text": "open the star map",
+  "intent": "starmap",
+  "expect": "v_starmap",
+  "split": "test"
+ },
+ {
+  "text": "pull up the star map please",
+  "intent": "starmap",
+  "expect": "v_starmap",
+  "split": "dev"
+ },
+ {
+  "text": "show me the starmap",
+  "intent": "starmap",
+  "expect": "v_starmap",
+  "split": "test"
+ },
+ {
+  "text": "flashlight",
+  "intent": "flashlight",
+  "expect": "toggle_flashlight",
+  "split": "dev"
+ },
+ {
+  "text": "turn on my flashlight",
+  "intent": "flashlight",
+  "expect": "toggle_flashlight",
+  "split": "test"
+ },
+ {
+  "text": "torch on",
+  "intent": "flashlight",
+  "expect": "toggle_flashlight",
+  "split": "dev"
+ },
+ {
+  "text": "flash light off",
+  "intent": "flashlight",
+  "expect": "toggle_flashlight",
+  "split": "test"
+ },
+ {
+  "text": "helmet",
+  "intent": "helmet",
+  "expect": "toggleEquipHelmet",
+  "split": "dev"
+ },
+ {
+  "text": "put my helmet on",
+  "intent": "helmet",
+  "expect": "toggleEquipHelmet",
+  "split": "test"
+ },
+ {
+  "text": "take off my helmet",
+  "intent": "helmet",
+  "expect": "toggleEquipHelmet",
+  "split": "dev"
+ },
+ {
+  "text": "helmet off",
+  "intent": "helmet",
+  "expect": "toggleEquipHelmet",
+  "split": "test"
+ },
+ {
+  "text": "wipe visor",
+  "intent": "visor_wipe",
+  "expect": "visor_wipe",
+  "split": "dev"
+ },
+ {
+  "text": "clean my visor",
+  "intent": "visor_wipe",
+  "expect": "visor_wipe",
+  "split": "test"
+ },
+ {
+  "text": "wipe the visor",
+  "intent": "visor_wipe",
+  "expect": "visor_wipe",
+  "split": "dev"
+ },
+ {
+  "text": "visor wipe please",
+  "intent": "visor_wipe",
+  "expect": "visor_wipe",
+  "split": "test"
+ },
+ {
+  "text": "recenter head tracking",
+  "intent": "recenter_view",
+  "expect": "headtrack_recenter_device",
+  "split": "dev"
+ },
+ {
+  "text": "re center my view",
+  "intent": "recenter_view",
+  "expect": "headtrack_recenter_device",
+  "split": "test"
+ },
+ {
+  "text": "reset head track",
+  "intent": "recenter_view",
+  "expect": "headtrack_recenter_device",
+  "split": "dev"
+ },
+ {
+  "text": "recenter track ir",
+  "intent": "recenter_view",
+  "expect": "headtrack_recenter_device",
+  "split": "test"
+ },
+ {
+  "text": "wave",
+  "intent": "emote_wave",
+  "expect": "emote_wave",
+  "split": "dev"
+ },
+ {
+  "text": "wave at them",
+  "intent": "emote_wave",
+  "expect": "emote_wave",
+  "split": "test"
+ },
+ {
+  "text": "do the wave emote",
+  "intent": "emote_wave",
+  "expect": "emote_wave",
+  "split": "dev"
+ },
+ {
+  "text": "wave hello",
+  "intent": "emote_wave",
+  "expect": "emote_wave",
+  "split": "test"
+ },
+ {
+  "text": "salute",
+  "intent": "emote_salute",
+  "expect": "emote_salute",
+  "split": "dev"
+ },
+ {
+  "text": "give them a salute",
+  "intent": "emote_salute",
+  "expect": "emote_salute",
+  "split": "test"
+ },
+ {
+  "text": "salute emote",
+  "intent": "emote_salute",
+  "expect": "emote_salute",
+  "split": "dev"
+ },
+ {
+  "text": "do a salute",
+  "intent": "emote_salute",
+  "expect": "emote_salute",
+  "split": "test"
+ },
+ {
+  "text": "dance",
+  "intent": "emote_dance",
+  "expect": "emote_dance",
+  "split": "dev"
+ },
+ {
+  "text": "dance emote",
+  "intent": "emote_dance",
+  "expect": "emote_dance",
+  "split": "test"
+ },
+ {
+  "text": "do a little dance",
+  "intent": "emote_dance",
+  "expect": "emote_dance",
+  "split": "dev"
+ },
+ {
+  "text": "bust a move",
+  "intent": "emote_dance",
+  "expect": "emote_dance",
+  "split": "test"
+ },
+ {
+  "text": "eject",
+  "intent": "eject",
+  "expect": "v_eject",
+  "split": "dev"
+ },
+ {
+  "text": "eject eject eject",
+  "intent": "eject",
+  "expect": "v_eject",
+  "split": "test"
+ },
+ {
+  "text": "punch out",
+  "intent": "eject",
+  "expect": "v_eject",
+  "split": "dev"
+ },
+ {
+  "text": "get me out of here eject",
+  "intent": "eject",
+  "expect": "v_eject",
+  "split": "test"
+ },
+ {
+  "text": "emergency exit",
+  "intent": "emergency_exit",
+  "expect": "v_emergency_exit",
+  "split": "dev"
+ },
+ {
+  "text": "emergency exit the seat",
+  "intent": "emergency_exit",
+  "expect": "v_emergency_exit",
+  "split": "test"
+ },
+ {
+  "text": "do an emergency exit",
+  "intent": "emergency_exit",
+  "expect": "v_emergency_exit",
+  "split": "dev"
+ },
+ {
+  "text": "emergency get out of seat",
+  "intent": "emergency_exit",
+  "expect": "v_emergency_exit",
+  "split": "test"
+ },
+ {
+  "text": "jettison volatile cargo",
+  "intent": "jettison_cargo",
+  "expect": "v_jettison_volatile_cargo",
+  "split": "dev"
+ },
+ {
+  "text": "dump the volatile cargo",
+  "intent": "jettison_cargo",
+  "expect": "v_jettison_volatile_cargo",
+  "split": "test"
+ },
+ {
+  "text": "jettison the quantanium before it blows",
+  "intent": "jettison_cargo",
+  "expect": "v_jettison_volatile_cargo",
+  "split": "dev"
+ },
+ {
+  "text": "get rid of the volatile cargo now",
+  "intent": "jettison_cargo",
+  "expect": "v_jettison_volatile_cargo",
+  "split": "test"
+ },
+ {
+  "text": "status report",
+  "intent": "q_status",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "how's the ship doing",
+  "intent": "q_status",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "give me a sitrep",
+  "intent": "q_status",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "ship status",
+  "intent": "q_status",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "fuel",
+  "intent": "q_fuel",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "how much hydrogen fuel have we got",
+  "intent": "q_fuel",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "fuel level",
+  "intent": "q_fuel",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "are we low on fuel",
+  "intent": "q_fuel",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "quantum fuel",
+  "intent": "q_quantum_fuel",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "how much q fuel is left",
+  "intent": "q_quantum_fuel",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "do we have enough quantum fuel for the jump",
+  "intent": "q_quantum_fuel",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "qt fuel level",
+  "intent": "q_quantum_fuel",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "shield status",
+  "intent": "q_shields",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "how are the shields holding up",
+  "intent": "q_shields",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "shields report",
+  "intent": "q_shields",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "how are our shields",
+  "intent": "q_shields",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "hull integrity",
+  "intent": "q_hull",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "how bad is the hull damage",
+  "intent": "q_hull",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "hull status",
+  "intent": "q_hull",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "how's the hull",
+  "intent": "q_hull",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "speed",
+  "intent": "q_speed",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "how fast are we going",
+  "intent": "q_speed",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "what's our velocity",
+  "intent": "q_speed",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "current speed",
+  "intent": "q_speed",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "altitude",
+  "intent": "q_altitude",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "how high are we",
+  "intent": "q_altitude",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "what's our alt",
+  "intent": "q_altitude",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "how far above the ground are we",
+  "intent": "q_altitude",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "heading",
+  "intent": "q_heading",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "which way are we pointed",
+  "intent": "q_heading",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "what's my bearing",
+  "intent": "q_heading",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "current heading",
+  "intent": "q_heading",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "quantum drive status",
+  "intent": "q_quantum",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "how's the quantum drive",
+  "intent": "q_quantum",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "quantum status",
+  "intent": "q_quantum",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "is the quantum drive ready",
+  "intent": "q_quantum",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "where are we",
+  "intent": "q_location",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "location",
+  "intent": "q_location",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "where am i right now",
+  "intent": "q_location",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "what's our current position",
+  "intent": "q_location",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "credits",
+  "intent": "q_credits",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "how much money do i have",
+  "intent": "q_credits",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "what's my balance",
+  "intent": "q_credits",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "how many a u e c have i got",
+  "intent": "q_credits",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "crimestat",
+  "intent": "q_crimestat",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "do i have a crime stat",
+  "intent": "q_crimestat",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "am i wanted",
+  "intent": "q_crimestat",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "crime stat status",
+  "intent": "q_crimestat",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "vitals",
+  "intent": "q_vitals",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "how am i doing health wise",
+  "intent": "q_vitals",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "check my vitals",
+  "intent": "q_vitals",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "what's my health",
+  "intent": "q_vitals",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "oxygen",
+  "intent": "q_oxygen",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "how much air is left in my suit",
+  "intent": "q_oxygen",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "o2 level",
+  "intent": "q_oxygen",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "suit oxygen",
+  "intent": "q_oxygen",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "current contract",
+  "intent": "q_contract",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "what's my mission",
+  "intent": "q_contract",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "what's the objective",
+  "intent": "q_contract",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "contract details",
+  "intent": "q_contract",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "countermeasures",
+  "intent": "q_countermeasures",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "how many countermeasures do we have left",
+  "intent": "q_countermeasures",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "c m count",
+  "intent": "q_countermeasures",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "countermeasure status",
+  "intent": "q_countermeasures",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "weapon status",
+  "intent": "q_weapons",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "how are the guns",
+  "intent": "q_weapons",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "weapons report",
+  "intent": "q_weapons",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "are my weapons ok",
+  "intent": "q_weapons",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "power status",
+  "intent": "q_power",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "how's the power distribution",
+  "intent": "q_power",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "power report",
+  "intent": "q_power",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "what's the power situation",
+  "intent": "q_power",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "flight assists status",
+  "intent": "q_assists",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "which assists are on",
+  "intent": "q_assists",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "assists",
+  "intent": "q_assists",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "what flight assists are active",
+  "intent": "q_assists",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "boost",
+  "intent": "q_boost",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "how much boost do i have",
+  "intent": "q_boost",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "boost status",
+  "intent": "q_boost",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "boost left",
+  "intent": "q_boost",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "any warnings",
+  "intent": "q_warnings",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "warnings",
+  "intent": "q_warnings",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "what's that alarm",
+  "intent": "q_warnings",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "any alerts on the ship",
+  "intent": "q_warnings",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "performance",
+  "intent": "q_performance",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "performance stats",
+  "intent": "q_performance",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "how's performance looking",
+  "intent": "q_performance",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "give me a performance readout",
+  "intent": "q_performance",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "yes",
+  "intent": "confirm",
+  "expect": "confirm",
+  "split": "dev"
+ },
+ {
+  "text": "confirm",
+  "intent": "confirm",
+  "expect": "confirm",
+  "split": "test"
+ },
+ {
+  "text": "do it",
+  "intent": "confirm",
+  "expect": "confirm",
+  "split": "dev"
+ },
+ {
+  "text": "affirmative",
+  "intent": "confirm",
+  "expect": "confirm",
+  "split": "test"
+ },
+ {
+  "text": "cancel",
+  "intent": "cancel",
+  "expect": "cancel",
+  "split": "dev"
+ },
+ {
+  "text": "never mind",
+  "intent": "cancel",
+  "expect": "cancel",
+  "split": "test"
+ },
+ {
+  "text": "abort that",
+  "intent": "cancel",
+  "expect": "cancel",
+  "split": "dev"
+ },
+ {
+  "text": "no don't do that",
+  "intent": "cancel",
+  "expect": "cancel",
+  "split": "test"
+ },
+ {
+  "text": "say again",
+  "intent": "repeat",
+  "expect": "repeat",
+  "split": "dev"
+ },
+ {
+  "text": "repeat that",
+  "intent": "repeat",
+  "expect": "repeat",
+  "split": "test"
+ },
+ {
+  "text": "what did you say",
+  "intent": "repeat",
+  "expect": "repeat",
+  "split": "dev"
+ },
+ {
+  "text": "come again",
+  "intent": "repeat",
+  "expect": "repeat",
+  "split": "test"
+ },
+ {
+  "text": "help",
+  "intent": "help",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "what can i say",
+  "intent": "help",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "what commands do you know",
+  "intent": "help",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "list the voice commands",
+  "intent": "help",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "heart rate",
+  "intent": "f_heart_rate",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "what's my pulse",
+  "intent": "f_heart_rate",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "how fast is my heart beating",
+  "intent": "f_heart_rate",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "bpm",
+  "intent": "f_heart_rate",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "shield level",
+  "intent": "f_shields",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "what percent are my shields at",
+  "intent": "f_shields",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "shield strength",
+  "intent": "f_shields",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "shields percentage",
+  "intent": "f_shields",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "staggered fire status",
+  "intent": "f_wpn_stagger",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "are the guns set to stagger",
+  "intent": "f_wpn_stagger",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "stagger fire reading",
+  "intent": "f_wpn_stagger",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "is stagger fire set",
+  "intent": "f_wpn_stagger",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "vr recenter",
+  "intent": "g_hmd_recenter",
+  "expect": "hmd_recenter",
+  "split": "dev"
+ },
+ {
+  "text": "recenter my headset",
+  "intent": "g_hmd_recenter",
+  "expect": "hmd_recenter",
+  "split": "test"
+ },
+ {
+  "text": "reset vr view",
+  "intent": "g_hmd_recenter",
+  "expect": "hmd_recenter",
+  "split": "dev"
+ },
+ {
+  "text": "re center the v r headset",
+  "intent": "g_hmd_recenter",
+  "expect": "hmd_recenter",
+  "split": "test"
+ },
+ {
+  "text": "g force",
+  "intent": "f_g_current",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "how many g's am i pulling",
+  "intent": "f_g_current",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "current g load",
+  "intent": "f_g_current",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "what's the gee force",
+  "intent": "f_g_current",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "are we coupled or decoupled",
+  "intent": "f_ifcs_coupled",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "am i decoupled",
+  "intent": "f_ifcs_coupled",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "coupling status",
+  "intent": "f_ifcs_coupled",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "decoupled mode status",
+  "intent": "f_ifcs_coupled",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "bored emote",
+  "intent": "g_emote_bored",
+  "expect": "emote_bored",
+  "split": "dev"
+ },
+ {
+  "text": "act bored",
+  "intent": "g_emote_bored",
+  "expect": "emote_bored",
+  "split": "test"
+ },
+ {
+  "text": "do the bored emote",
+  "intent": "g_emote_bored",
+  "expect": "emote_bored",
+  "split": "dev"
+ },
+ {
+  "text": "emote bored",
+  "intent": "g_emote_bored",
+  "expect": "emote_bored",
+  "split": "test"
+ },
+ {
+  "text": "proximity assist status",
+  "intent": "f_ifcs_prox_assist",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "prox assist reading",
+  "intent": "f_ifcs_prox_assist",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "is proximity assist enabled",
+  "intent": "f_ifcs_prox_assist",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "what's the proximity assist set to",
+  "intent": "f_ifcs_prox_assist",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "am i in an armistice zone",
+  "intent": "f_armistice_zone",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "armistice zone",
+  "intent": "f_armistice_zone",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "are we in armistice",
+  "intent": "f_armistice_zone",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "is this a no fire zone",
+  "intent": "f_armistice_zone",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "gasp",
+  "intent": "g_emote_gasp",
+  "expect": "emote_gasp",
+  "split": "dev"
+ },
+ {
+  "text": "gasp emote",
+  "intent": "g_emote_gasp",
+  "expect": "emote_gasp",
+  "split": "test"
+ },
+ {
+  "text": "do the gasp emote",
+  "intent": "g_emote_gasp",
+  "expect": "emote_gasp",
+  "split": "dev"
+ },
+ {
+  "text": "emote gasp",
+  "intent": "g_emote_gasp",
+  "expect": "emote_gasp",
+  "split": "test"
+ },
+ {
+  "text": "are we landed",
+  "intent": "f_is_landed",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "have we touched down",
+  "intent": "f_is_landed",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "landed status",
+  "intent": "f_is_landed",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "are we on the ground",
+  "intent": "f_is_landed",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "toggle lead lag pips",
+  "intent": "d_wpn_lag_pip",
+  "expect": "v_weapon_pip_toggle_lead_lag",
+  "split": "dev"
+ },
+ {
+  "text": "switch to lag pips",
+  "intent": "d_wpn_lag_pip",
+  "expect": "v_weapon_pip_toggle_lead_lag",
+  "split": "test"
+ },
+ {
+  "text": "lag pip",
+  "intent": "d_wpn_lag_pip",
+  "expect": "v_weapon_pip_toggle_lead_lag",
+  "split": "dev"
+ },
+ {
+  "text": "am i using lag pips or lead pips",
+  "intent": "d_wpn_lag_pip",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "coolers",
+  "intent": "f_pwr_coolers",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "cooler status",
+  "intent": "f_pwr_coolers",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "how are the coolers doing",
+  "intent": "f_pwr_coolers",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "are the coolers powered",
+  "intent": "f_pwr_coolers",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "boost output",
+  "intent": "f_boost_output",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "what's the boost output",
+  "intent": "f_boost_output",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "boost output reading",
+  "intent": "f_boost_output",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "how much boost output",
+  "intent": "f_boost_output",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "cruise control",
+  "intent": "f_ifcs_cruise",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "is cruise control on",
+  "intent": "f_ifcs_cruise",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "cruise control status",
+  "intent": "f_ifcs_cruise",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "are we on cruise",
+  "intent": "f_ifcs_cruise",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "which weapon preset is active",
+  "intent": "f_wpn_preset_name",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "active weapon preset",
+  "intent": "f_wpn_preset_name",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "what weapon preset am i on",
+  "intent": "f_wpn_preset_name",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "current weapons preset name",
+  "intent": "f_wpn_preset_name",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "decoy charges",
+  "intent": "f_wpn_decoys",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "how many decoys do i have left",
+  "intent": "f_wpn_decoys",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "decoy count",
+  "intent": "f_wpn_decoys",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "how many decoy flares left",
+  "intent": "f_wpn_decoys",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "transformation status",
+  "intent": "f_transformation",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "are we transformed",
+  "intent": "f_transformation",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "what configuration is the ship in",
+  "intent": "f_transformation",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "transform state",
+  "intent": "f_transformation",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "vehicle class",
+  "intent": "f_veh_class",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "what class of ship is this",
+  "intent": "f_veh_class",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "what kind of vehicle am i in",
+  "intent": "f_veh_class",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "ship class",
+  "intent": "f_veh_class",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "speed limiter reading",
+  "intent": "f_ifcs_speed_limiter",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "what's the limiter set to",
+  "intent": "f_ifcs_speed_limiter",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "current speed limit",
+  "intent": "f_ifcs_speed_limiter",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "speed limiter status",
+  "intent": "f_ifcs_speed_limiter",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "chicken emote",
+  "intent": "g_emote_chicken",
+  "expect": "emote_chicken",
+  "split": "dev"
+ },
+ {
+  "text": "do the chicken dance",
+  "intent": "g_emote_chicken",
+  "expect": "emote_chicken",
+  "split": "test"
+ },
+ {
+  "text": "chicken",
+  "intent": "g_emote_chicken",
+  "expect": "emote_chicken",
+  "split": "dev"
+ },
+ {
+  "text": "emote chicken",
+  "intent": "g_emote_chicken",
+  "expect": "emote_chicken",
+  "split": "test"
+ },
+ {
+  "text": "noise charges",
+  "intent": "f_wpn_noise",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "how many noise charges left",
+  "intent": "f_wpn_noise",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "noise countermeasure count",
+  "intent": "f_wpn_noise",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "how much noise have we got",
+  "intent": "f_wpn_noise",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "is the gear down",
+  "intent": "f_gear",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "gear status",
+  "intent": "f_gear",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "landing gear state",
+  "intent": "f_gear",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "are the wheels out",
+  "intent": "f_gear",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "cry emote",
+  "intent": "g_emote_cry",
+  "expect": "emote_cry",
+  "split": "dev"
+ },
+ {
+  "text": "make my character cry",
+  "intent": "g_emote_cry",
+  "expect": "emote_cry",
+  "split": "test"
+ },
+ {
+  "text": "do the cry emote",
+  "intent": "g_emote_cry",
+  "expect": "emote_cry",
+  "split": "dev"
+ },
+ {
+  "text": "emote cry",
+  "intent": "g_emote_cry",
+  "expect": "emote_cry",
+  "split": "test"
+ },
+ {
+  "text": "advanced hud status",
+  "intent": "f_hud_adv_scm",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "is the advanced hud on in scm",
+  "intent": "f_hud_adv_scm",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "scm advanced hud",
+  "intent": "f_hud_adv_scm",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "advanced hud setting for scm",
+  "intent": "f_hud_adv_scm",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "sensors",
+  "intent": "f_pwr_sensors",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "sensor power",
+  "intent": "f_pwr_sensors",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "are the sensors on",
+  "intent": "f_pwr_sensors",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "sensor status",
+  "intent": "f_pwr_sensors",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "wait emote",
+  "intent": "g_emote_wait",
+  "expect": "emote_wait",
+  "split": "dev"
+ },
+ {
+  "text": "do the wait gesture",
+  "intent": "g_emote_wait",
+  "expect": "emote_wait",
+  "split": "test"
+ },
+ {
+  "text": "emote wait",
+  "intent": "g_emote_wait",
+  "expect": "emote_wait",
+  "split": "dev"
+ },
+ {
+  "text": "signal them to wait",
+  "intent": "g_emote_wait",
+  "expect": "emote_wait",
+  "split": "test"
+ },
+ {
+  "text": "threaten emote",
+  "intent": "g_emote_threaten",
+  "expect": "emote_threaten",
+  "split": "dev"
+ },
+ {
+  "text": "threaten them",
+  "intent": "g_emote_threaten",
+  "expect": "emote_threaten",
+  "split": "test"
+ },
+ {
+  "text": "do the threaten emote",
+  "intent": "g_emote_threaten",
+  "expect": "emote_threaten",
+  "split": "dev"
+ },
+ {
+  "text": "emote threaten",
+  "intent": "g_emote_threaten",
+  "expect": "emote_threaten",
+  "split": "test"
+ },
+ {
+  "text": "salvage focus right",
+  "intent": "g_v_salvage_focus_right",
+  "expect": "v_salvage_focus_right",
+  "split": "dev"
+ },
+ {
+  "text": "focus the right salvage head",
+  "intent": "g_v_salvage_focus_right",
+  "expect": "v_salvage_focus_right",
+  "split": "test"
+ },
+ {
+  "text": "switch salvage focus to the right",
+  "intent": "g_v_salvage_focus_right",
+  "expect": "v_salvage_focus_right",
+  "split": "dev"
+ },
+ {
+  "text": "focus right",
+  "intent": "g_v_salvage_focus_right",
+  "expect": "v_salvage_focus_right",
+  "split": "test"
+ },
+ {
+  "text": "use mining consumable three",
+  "intent": "g_v_mining_use_consumable3",
+  "expect": "v_mining_use_consumable3",
+  "split": "dev"
+ },
+ {
+  "text": "activate mining module 3",
+  "intent": "g_v_mining_use_consumable3",
+  "expect": "v_mining_use_consumable3",
+  "split": "test"
+ },
+ {
+  "text": "fire off the third mining module",
+  "intent": "g_v_mining_use_consumable3",
+  "expect": "v_mining_use_consumable3",
+  "split": "dev"
+ },
+ {
+  "text": "consumable three",
+  "intent": "g_v_mining_use_consumable3",
+  "expect": "v_mining_use_consumable3",
+  "split": "test"
+ },
+ {
+  "text": "flex",
+  "intent": "g_emote_flex",
+  "expect": "emote_flex",
+  "split": "dev"
+ },
+ {
+  "text": "flex emote",
+  "intent": "g_emote_flex",
+  "expect": "emote_flex",
+  "split": "test"
+ },
+ {
+  "text": "flex on them",
+  "intent": "g_emote_flex",
+  "expect": "emote_flex",
+  "split": "dev"
+ },
+ {
+  "text": "do the flex emote",
+  "intent": "g_emote_flex",
+  "expect": "emote_flex",
+  "split": "test"
+ },
+ {
+  "text": "reset g meter max",
+  "intent": "g_v_ifcs_reset_gmeter_max",
+  "expect": "v_ifcs_reset_gmeter_max",
+  "split": "dev"
+ },
+ {
+  "text": "reset max g",
+  "intent": "g_v_ifcs_reset_gmeter_max",
+  "expect": "v_ifcs_reset_gmeter_max",
+  "split": "test"
+ },
+ {
+  "text": "clear the peak g reading",
+  "intent": "g_v_ifcs_reset_gmeter_max",
+  "expect": "v_ifcs_reset_gmeter_max",
+  "split": "dev"
+ },
+ {
+  "text": "reset the gee meter",
+  "intent": "g_v_ifcs_reset_gmeter_max",
+  "expect": "v_ifcs_reset_gmeter_max",
+  "split": "test"
+ },
+ {
+  "text": "set weapon pips to single",
+  "intent": "g_v_weapon_pip_combination_type_set_single",
+  "expect": "v_weapon_pip_combination_type_set_single",
+  "split": "dev"
+ },
+ {
+  "text": "single pip",
+  "intent": "g_v_weapon_pip_combination_type_set_single",
+  "expect": "v_weapon_pip_combination_type_set_single",
+  "split": "test"
+ },
+ {
+  "text": "individual pips for each gun",
+  "intent": "g_v_weapon_pip_combination_type_set_single",
+  "expect": "v_weapon_pip_combination_type_set_single",
+  "split": "dev"
+ },
+ {
+  "text": "pip mode single",
+  "intent": "g_v_weapon_pip_combination_type_set_single",
+  "expect": "v_weapon_pip_combination_type_set_single",
+  "split": "test"
+ },
+ {
+  "text": "toggle mining laser type",
+  "intent": "g_v_toggle_mining_laser_type",
+  "expect": "v_toggle_mining_laser_type",
+  "split": "dev"
+ },
+ {
+  "text": "switch mining laser",
+  "intent": "g_v_toggle_mining_laser_type",
+  "expect": "v_toggle_mining_laser_type",
+  "split": "test"
+ },
+ {
+  "text": "swap between fracture and extraction",
+  "intent": "g_v_toggle_mining_laser_type",
+  "expect": "v_toggle_mining_laser_type",
+  "split": "dev"
+ },
+ {
+  "text": "switch to extraction laser",
+  "intent": "g_v_toggle_mining_laser_type",
+  "expect": "v_toggle_mining_laser_type",
+  "split": "test"
+ },
+ {
+  "text": "gravity generator",
+  "intent": "f_pwr_gravity_gen",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "is the grav gen on",
+  "intent": "f_pwr_gravity_gen",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "artificial gravity status",
+  "intent": "f_pwr_gravity_gen",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "gravity generators status",
+  "intent": "f_pwr_gravity_gen",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "are boost reserves critical",
+  "intent": "f_boost_critical",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "is boost critical",
+  "intent": "f_boost_critical",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "boost reserves critical",
+  "intent": "f_boost_critical",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "are we critically low on boost",
+  "intent": "f_boost_critical",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "clap",
+  "intent": "g_emote_clap",
+  "expect": "emote_clap",
+  "split": "dev"
+ },
+ {
+  "text": "clap emote",
+  "intent": "g_emote_clap",
+  "expect": "emote_clap",
+  "split": "test"
+ },
+ {
+  "text": "give them a round of applause",
+  "intent": "g_emote_clap",
+  "expect": "emote_clap",
+  "split": "dev"
+ },
+ {
+  "text": "do the clap emote",
+  "intent": "g_emote_clap",
+  "expect": "emote_clap",
+  "split": "test"
+ },
+ {
+  "text": "course prediction",
+  "intent": "f_course_prediction",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "is course prediction on",
+  "intent": "f_course_prediction",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "course prediction status",
+  "intent": "f_course_prediction",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "flight path prediction",
+  "intent": "f_course_prediction",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "proximity annunciator",
+  "intent": "f_ann_prox",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "proximity warning status",
+  "intent": "f_ann_prox",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "prox annunciator",
+  "intent": "f_ann_prox",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "is the proximity alarm on",
+  "intent": "f_ann_prox",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "cycle salvage modifiers right",
+  "intent": "g_v_salvage_cycle_modifiers_right",
+  "expect": "v_salvage_cycle_modifiers_right",
+  "split": "dev"
+ },
+ {
+  "text": "next modifier on the right salvage head",
+  "intent": "g_v_salvage_cycle_modifiers_right",
+  "expect": "v_salvage_cycle_modifiers_right",
+  "split": "test"
+ },
+ {
+  "text": "salvage modifier right",
+  "intent": "g_v_salvage_cycle_modifiers_right",
+  "expect": "v_salvage_cycle_modifiers_right",
+  "split": "dev"
+ },
+ {
+  "text": "cycle right modifiers",
+  "intent": "g_v_salvage_cycle_modifiers_right",
+  "expect": "v_salvage_cycle_modifiers_right",
+  "split": "test"
+ },
+ {
+  "text": "cockpit light amplification",
+  "intent": "f_flight_light_amp",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "is cockpit night vision on",
+  "intent": "f_flight_light_amp",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "cockpit light amp status",
+  "intent": "f_flight_light_amp",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "light amplification in the cockpit",
+  "intent": "f_flight_light_amp",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "bow",
+  "intent": "g_emote_bow",
+  "expect": "emote_bow",
+  "split": "dev"
+ },
+ {
+  "text": "bow emote",
+  "intent": "g_emote_bow",
+  "expect": "emote_bow",
+  "split": "test"
+ },
+ {
+  "text": "take a bow",
+  "intent": "g_emote_bow",
+  "expect": "emote_bow",
+  "split": "dev"
+ },
+ {
+  "text": "emote bow",
+  "intent": "g_emote_bow",
+  "expect": "emote_bow",
+  "split": "test"
+ },
+ {
+  "text": "does space brake engage boost",
+  "intent": "f_ifcs_spacebrake_boost",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "spacebrake boost setting",
+  "intent": "f_ifcs_spacebrake_boost",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "space brake engages boost",
+  "intent": "f_ifcs_spacebrake_boost",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "is spacebrake boost on",
+  "intent": "f_ifcs_spacebrake_boost",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "failure emote",
+  "intent": "g_emote_failure",
+  "expect": "emote_failure",
+  "split": "dev"
+ },
+ {
+  "text": "do the fail emote",
+  "intent": "g_emote_failure",
+  "expect": "emote_failure",
+  "split": "test"
+ },
+ {
+  "text": "emote failure",
+  "intent": "g_emote_failure",
+  "expect": "emote_failure",
+  "split": "dev"
+ },
+ {
+  "text": "fail emote",
+  "intent": "g_emote_failure",
+  "expect": "emote_failure",
+  "split": "test"
+ },
+ {
+  "text": "blood oxygen",
+  "intent": "f_oxygen",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "blood o2 level",
+  "intent": "f_oxygen",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "what's my blood oxygen saturation",
+  "intent": "f_oxygen",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "blood oxygen reading",
+  "intent": "f_oxygen",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "come here emote",
+  "intent": "g_emote_come",
+  "expect": "emote_come",
+  "split": "dev"
+ },
+ {
+  "text": "do the come emote",
+  "intent": "g_emote_come",
+  "expect": "emote_come",
+  "split": "test"
+ },
+ {
+  "text": "emote come",
+  "intent": "g_emote_come",
+  "expect": "emote_come",
+  "split": "dev"
+ },
+ {
+  "text": "beckon them over",
+  "intent": "g_emote_come",
+  "expect": "emote_come",
+  "split": "test"
+ },
+ {
+  "text": "quantum spool",
+  "intent": "f_qt_spool",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "is the quantum drive spooled",
+  "intent": "f_qt_spool",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "spool status",
+  "intent": "f_qt_spool",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "how far along is the quantum spool",
+  "intent": "f_qt_spool",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "stability assist status",
+  "intent": "f_ifcs_stability",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "is stability assist on",
+  "intent": "f_ifcs_stability",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "stability reading",
+  "intent": "f_ifcs_stability",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "stab assist status",
+  "intent": "f_ifcs_stability",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "flirt",
+  "intent": "g_emote_flirt",
+  "expect": "emote_flirt",
+  "split": "dev"
+ },
+ {
+  "text": "flirt emote",
+  "intent": "g_emote_flirt",
+  "expect": "emote_flirt",
+  "split": "test"
+ },
+ {
+  "text": "do the flirt emote",
+  "intent": "g_emote_flirt",
+  "expect": "emote_flirt",
+  "split": "dev"
+ },
+ {
+  "text": "flirt with them",
+  "intent": "g_emote_flirt",
+  "expect": "emote_flirt",
+  "split": "test"
+ },
+ {
+  "text": "sticky throttle",
+  "intent": "g_v_ifcs_throttle_set_sticky",
+  "expect": "v_ifcs_throttle_set_sticky",
+  "split": "dev"
+ },
+ {
+  "text": "set throttle to sticky",
+  "intent": "g_v_ifcs_throttle_set_sticky",
+  "expect": "v_ifcs_throttle_set_sticky",
+  "split": "test"
+ },
+ {
+  "text": "make the throttle stick",
+  "intent": "g_v_ifcs_throttle_set_sticky",
+  "expect": "v_ifcs_throttle_set_sticky",
+  "split": "dev"
+ },
+ {
+  "text": "throttle mode sticky",
+  "intent": "g_v_ifcs_throttle_set_sticky",
+  "expect": "v_ifcs_throttle_set_sticky",
+  "split": "test"
+ },
+ {
+  "text": "quantum destination",
+  "intent": "f_qt_dest",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "where are we jumping to",
+  "intent": "f_qt_dest",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "what's my qt target",
+  "intent": "f_qt_dest",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "where's the quantum route set to",
+  "intent": "f_qt_dest",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "what's my crimestat level",
+  "intent": "f_crime_stat",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "crime stat reading",
+  "intent": "f_crime_stat",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "how high is my crime stat",
+  "intent": "f_crime_stat",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "crimestat level",
+  "intent": "f_crime_stat",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "reset salvage gimbal",
+  "intent": "g_v_salvage_reset_gimbal",
+  "expect": "v_salvage_reset_gimbal",
+  "split": "dev"
+ },
+ {
+  "text": "recenter the salvage heads",
+  "intent": "g_v_salvage_reset_gimbal",
+  "expect": "v_salvage_reset_gimbal",
+  "split": "test"
+ },
+ {
+  "text": "reset the salvage gimble",
+  "intent": "g_v_salvage_reset_gimbal",
+  "expect": "v_salvage_reset_gimbal",
+  "split": "dev"
+ },
+ {
+  "text": "salvage gimbal reset",
+  "intent": "g_v_salvage_reset_gimbal",
+  "expect": "v_salvage_reset_gimbal",
+  "split": "test"
+ },
+ {
+  "text": "cheer",
+  "intent": "g_emote_cheer",
+  "expect": "emote_cheer",
+  "split": "dev"
+ },
+ {
+  "text": "cheer emote",
+  "intent": "g_emote_cheer",
+  "expect": "emote_cheer",
+  "split": "test"
+ },
+ {
+  "text": "do the cheer emote",
+  "intent": "g_emote_cheer",
+  "expect": "emote_cheer",
+  "split": "dev"
+ },
+ {
+  "text": "emote cheer",
+  "intent": "g_emote_cheer",
+  "expect": "emote_cheer",
+  "split": "test"
+ },
+ {
+  "text": "vtol thrusters status",
+  "intent": "f_vtol",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "are the vtol thrusters on",
+  "intent": "f_vtol",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "v tol status",
+  "intent": "f_vtol",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "vtol thrusters",
+  "intent": "f_vtol",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "use mining consumable two",
+  "intent": "g_v_mining_use_consumable2",
+  "expect": "v_mining_use_consumable2",
+  "split": "dev"
+ },
+ {
+  "text": "activate mining module 2",
+  "intent": "g_v_mining_use_consumable2",
+  "expect": "v_mining_use_consumable2",
+  "split": "test"
+ },
+ {
+  "text": "pop the second mining module",
+  "intent": "g_v_mining_use_consumable2",
+  "expect": "v_mining_use_consumable2",
+  "split": "dev"
+ },
+ {
+  "text": "consumable two",
+  "intent": "g_v_mining_use_consumable2",
+  "expect": "v_mining_use_consumable2",
+  "split": "test"
+ },
+ {
+  "text": "enter remote turret three",
+  "intent": "g_v_enter_remote_turret_3",
+  "expect": "v_enter_remote_turret_3",
+  "split": "dev"
+ },
+ {
+  "text": "jump into turret 3",
+  "intent": "g_v_enter_remote_turret_3",
+  "expect": "v_enter_remote_turret_3",
+  "split": "test"
+ },
+ {
+  "text": "take remote turret three",
+  "intent": "g_v_enter_remote_turret_3",
+  "expect": "v_enter_remote_turret_3",
+  "split": "dev"
+ },
+ {
+  "text": "man remote turret number three",
+  "intent": "g_v_enter_remote_turret_3",
+  "expect": "v_enter_remote_turret_3",
+  "split": "test"
+ },
+ {
+  "text": "engine power",
+  "intent": "f_pwr_engines",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "are the engines powered",
+  "intent": "f_pwr_engines",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "engine status",
+  "intent": "f_pwr_engines",
+  "expect": "speak",
+  "split": "dev"
+ },
+ {
+  "text": "engines power status",
+  "intent": "f_pwr_engines",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "precision aiming lines on",
+  "intent": "d_wpn_prec_lines",
+  "expect": "v_weapon_pip_prec_line_on",
+  "split": "dev"
+ },
+ {
+  "text": "turn off the precision lines",
+  "intent": "d_wpn_prec_lines",
+  "expect": "v_weapon_pip_prec_line_off",
+  "split": "test"
+ },
+ {
+  "text": "toggle precision aim lines",
+  "intent": "d_wpn_prec_lines",
+  "expect": "v_weapon_pip_prec_line_toggle",
+  "split": "dev"
+ },
+ {
+  "text": "are precision lines showing",
+  "intent": "d_wpn_prec_lines",
+  "expect": "speak",
+  "split": "test"
+ },
+ {
+  "text": "blah emote",
+  "intent": "g_emote_blah",
+  "expect": "emote_blah",
+  "split": "dev"
+ },
+ {
+  "text": "do the blah blah emote",
+  "intent": "g_emote_blah",
+  "expect": "emote_blah",
+  "split": "test"
+ },
+ {
+  "text": "emote blah",
+  "intent": "g_emote_blah",
+  "expect": "emote_blah",
+  "split": "dev"
+ },
+ {
+  "text": "blah blah gesture",
+  "intent": "g_emote_blah",
+  "expect": "emote_blah",
+  "split": "test"
+ },
+ {
+  "text": "nice shot",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "dev"
+ },
+ {
+  "text": "who's on the turret",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "test"
+ },
+ {
+  "text": "i'm going to grab a coffee",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "dev"
+ },
+ {
+  "text": "what time is the org op",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "test"
+ },
+ {
+  "text": "that pirate is cheating",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "dev"
+ },
+ {
+  "text": "lol did you see that",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "test"
+ },
+ {
+  "text": "hang on my dog is barking",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "dev"
+ },
+ {
+  "text": "brb bathroom",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "test"
+ },
+ {
+  "text": "gg everyone",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "dev"
+ },
+ {
+  "text": "anyone want to run some bounties later",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "test"
+ },
+ {
+  "text": "this game is so buggy",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "dev"
+ },
+ {
+  "text": "server's lagging again",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "test"
+ },
+ {
+  "text": "what's the weather like tomorrow",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "dev"
+ },
+ {
+  "text": "who won the game last night",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "test"
+ },
+ {
+  "text": "i need to update my drivers",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "dev"
+ },
+ {
+  "text": "did you get the new patch",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "test"
+ },
+ {
+  "text": "that guy just rammed me",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "dev"
+ },
+ {
+  "text": "bro you're so bad at landing",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "test"
+ },
+ {
+  "text": "mom i'm busy",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "dev"
+ },
+ {
+  "text": "how much did you pay for your carrack",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "test"
+ },
+ {
+  "text": "cig needs to fix this",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "dev"
+ },
+ {
+  "text": "i love this ship",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "test"
+ },
+ {
+  "text": "what's for dinner",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "dev"
+ },
+ {
+  "text": "can someone revive me",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "test"
+ },
+ {
+  "text": "let's meet at area 18",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "dev"
+ },
+ {
+  "text": "stop shooting the asteroid you idiot",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "test"
+ },
+ {
+  "text": "is the event still on",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "dev"
+ },
+ {
+  "text": "i think i'm gonna log off soon",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "test"
+ },
+ {
+  "text": "where's your ship parked",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "dev"
+ },
+ {
+  "text": "check discord",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "test"
+ },
+ {
+  "text": "oops wrong button",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "dev"
+ },
+ {
+  "text": "testing testing one two",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "test"
+ },
+ {
+  "text": "hey can you hear me",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "dev"
+ },
+ {
+  "text": "that was close",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "test"
+ },
+ {
+  "text": "what are you flying tonight",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "dev"
+ },
+ {
+  "text": "my wife's calling",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "test"
+ },
+ {
+  "text": "haha he crashed into the hangar",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "dev"
+ },
+ {
+  "text": "should i buy a cutlass",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "test"
+ },
+ {
+  "text": "the trade route is dead",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "dev"
+ },
+ {
+  "text": "pirates on the left side of the station",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "test"
+ },
+ {
+  "text": "you take the lead",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "dev"
+ },
+ {
+  "text": "man i'm hungry",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "test"
+ },
+ {
+  "text": "how many hours do you have in this game",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "dev"
+ },
+ {
+  "text": "my headset is dying",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "test"
+ },
+ {
+  "text": "what's twelve times seven",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "dev"
+ },
+ {
+  "text": "set a timer for ten minutes",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "test"
+ },
+ {
+  "text": "play some music",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "dev"
+ },
+ {
+  "text": "i'll be back in five",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "test"
+ },
+ {
+  "text": "look at that sunset",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "dev"
+ },
+ {
+  "text": "shut up dude",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "test"
+ }
+]

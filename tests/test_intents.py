@@ -149,3 +149,33 @@ def test_meta(engine):
 def test_polarity(engine, text, want):
     it = engine.intents[engine.parse(text).intent]
     assert _polarity(normalize(text), it) is want
+
+
+# --- phrasing rules -------------------------------------------------------------
+
+@pytest.mark.parametrize("text,action", [
+    ("can you lower the landing gear", "v_deploy_landing_system"),   # polite = command
+    ("toggle decoupled mode", "v_ifcs_vector_decoupling_toggle"),     # toggle wins
+    ("speed limiter up", "v_ifcs_speed_limiter_up"),                  # adjust, not on/off
+    ("bump the limiter down", "v_ifcs_speed_limiter_down"),
+    ("v toll on", "v_vtol_on"),                                       # STT spelling
+])
+def test_command_rules(semantic, text, action):
+    r = semantic.parse(text)
+    assert r.action == action, (text, r, semantic.rank(text))
+
+
+@pytest.mark.parametrize("text", [
+    "is the quantum drive ready",
+    "decoupled mode status",
+    "what are you flying tonight",
+])
+def test_questions_never_act(semantic, text):
+    r = semantic.parse(text, frame=pb.TelemetryStreamResponse())
+    assert r.action is None, (text, r, semantic.rank(text))
+
+
+def test_normalize_fixes_stt_spellings():
+    assert normalize("Open the mobi glass") == "open the mobiglas"
+    assert normalize("Q T fuel") == "quantum fuel"
+    assert normalize("use the third module") == "use the 3 module"
