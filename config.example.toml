@@ -1,0 +1,48 @@
+# Copy to config.toml (next to this file) or %APPDATA%\scvc\config.toml.
+# config.toml is git-ignored because it holds your passphrase.
+
+# ---- game connection ----------------------------------------------------
+# In game: Options > Comms, FOIP, VR & Head Tracking > Game Telemetry = Yes,
+# Game Telemetry Actions = Yes (to allow commands), copy the passphrase here.
+# Or leave it empty and set the SCVC_PASSPHRASE environment variable.
+passphrase = ""
+host = "127.0.0.1"
+port = 2942
+
+# ---- push to talk -------------------------------------------------------
+# Any pynput key name (scroll_lock, f13 .. f20, ctrl_r, alt_gr, pause, insert)
+# or a single character. The game still sees the key, so pick an unbound one.
+ptt_key = "scroll_lock"
+# HOTAS / joystick button instead of (or as well as) the key: needs pygame-ce.
+# Run with -v once to see connected devices; -1 disables.
+ptt_joystick = -1
+ptt_joystick_button = 0
+# mic_device = "Headset"   # name fragment or index; default system mic
+
+# ---- speech to text -----------------------------------------------------
+# tiny.en ~0.3s, base.en ~0.6s, small.en ~1.5s per command on 2 cores.
+stt_model = "base.en"
+stt_threads = 2
+
+# ---- understanding ------------------------------------------------------
+embedder = "auto"        # auto | model2vec | ngram (no download, less clever)
+threshold = 0.45         # raise if it acts on things you didn't mean
+# intents_file = "my_intents.toml"   # your own phrasings / extra intents
+
+# ---- voice out ----------------------------------------------------------
+tts = "sapi"             # sapi (Windows voice) | piper | print | none
+# piper_model = "C:/voices/en_GB-alba-medium.onnx"
+tts_rate = 190
+ack = "speech"           # after an action: speech ("Gear down") | tone | none
+
+# ---- callouts (spoken warnings without asking) ---------------------------
+# Only speaks; never triggers an action. Turning this on keeps a live
+# telemetry stream open (~1% of one core) instead of one frame per command.
+callouts = false
+callout_list = ["shields_low", "hull_low", "fuel_low", "quantum_fuel_low",
+                "oxygen_low", "quantum_arrived", "major_warning"]
+
+# ---- behaviour ----------------------------------------------------------
+stream = "auto"          # auto | continuous | on_demand
+dry_run = false          # true = understand and answer, never send actions
+confirm_seconds = 6.0    # time to say "confirm" after eject / emergency exit

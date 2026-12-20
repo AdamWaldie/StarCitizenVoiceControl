@@ -1,0 +1,662 @@
+# Voice intents for Star Citizen telemetry (SDK 5.0.4 action names).
+#
+# The engine matches what you say against these EXAMPLES by meaning (static
+# sentence embeddings), not by keywords, so a few varied phrasings per intent
+# are enough. Add your own phrasings freely.
+#
+# kind = "device"  something with on/off state. The engine works out whether you
+#                  asked for on, off, toggle or its current state ("is my gear down?").
+#        "action"  one game action ("request landing").
+#        "query"   a spoken readout, no game action ("how much fuel?").
+#        "meta"    confirm / cancel / repeat / help.
+#
+# device keys: on / off / toggle = action names (any may be missing)
+#              state   = state getter in readouts.py (lets it say "already down")
+#              on_words / off_words = extra words meaning on/off for THIS device
+#              on_say / off_say     = what it says back, e.g. "Gear down"
+# action keys: action, optional hold_ms (holdable actions only), confirm = true
+#              asks "confirm?" first.
+#
+# One utterance always sends at most one game action (CIG terms: no macros).
+
+# ---------------------------------------------------------------- flight ----
+[[intent]]
+id = "landing_gear"
+kind = "device"
+on = "v_deploy_landing_system"
+off = "v_retract_landing_system"
+toggle = "v_toggle_landing_system"
+state = "gear"
+on_words = ["down", "lower", "deploy", "extend", "drop"]
+off_words = ["up", "raise", "retract", "stow"]
+on_say = "Gear down"
+off_say = "Gear up"
+examples = [
+  "landing gear", "gear down", "gear up", "lower the landing gear", "raise the gear",
+  "deploy landing gear", "retract the gear", "put the wheels down", "stow the landing gear",
+  "is my gear down", "landing struts out",
+]
+
+[[intent]]
+id = "vtol"
+kind = "device"
+on = "v_vtol_on"
+off = "v_vtol_off"
+toggle = "v_vtol_toggle"
+state = "vtol"
+on_say = "VTOL on"
+off_say = "VTOL off"
+examples = ["vtol", "vtol mode on", "switch to vertical takeoff thrusters", "vtol off", "rotate engines for hover", "is vtol on"]
+
+[[intent]]
+id = "decoupled"
+kind = "device"
+on = "v_ifcs_vector_decoupling_on"
+off = "v_ifcs_vector_decoupling_off"
+toggle = "v_ifcs_vector_decoupling_toggle"
+state = "decoupled"
+on_words = ["decouple", "decoupled"]
+off_words = ["couple", "coupled", "recouple"]
+on_say = "Decoupled"
+off_say = "Coupled"
+examples = ["decoupled mode", "decouple", "go decoupled", "switch to coupled mode", "recouple flight", "vector decoupling", "am i decoupled"]
+
+[[intent]]
+id = "gravity_comp"
+kind = "device"
+on = "v_ifcs_gravity_compensation_on"
+off = "v_ifcs_gravity_compensation_off"
+toggle = "v_ifcs_gravity_compensation_toggle"
+state = "gravity_comp"
+on_say = "Gravity compensation on"
+off_say = "Gravity compensation off"
+examples = ["gravity compensation", "turn off gravity compensation", "gravity comp on", "compensate for gravity"]
+
+[[intent]]
+id = "esp"
+kind = "device"
+toggle = "v_ifcs_toggle_esp"
+state = "esp"
+on_say = "ESP on"
+off_say = "ESP off"
+examples = ["esp", "enhanced stick precision", "precision targeting assist", "toggle esp"]
+
+[[intent]]
+id = "gsafe"
+kind = "device"
+on = "v_ifcs_gsafe_on"
+off = "v_ifcs_gsafe_off"
+toggle = "v_ifcs_toggle_gforce_safety"
+state = "gsafe"
+on_say = "G safe on"
+off_say = "G safe off"
+examples = ["g safe", "g force safety", "blackout protection", "turn off g safety", "g limiter"]
+
+[[intent]]
+id = "proximity_assist"
+kind = "device"
+on = "v_ifcs_proximity_assist_on"
+off = "v_ifcs_proximity_assist_off"
+toggle = "v_ifcs_proximity_assist_toggle"
+state = "proximity_assist"
+on_say = "Proximity assist on"
+off_say = "Proximity assist off"
+examples = ["proximity assist", "collision avoidance", "prox assist off", "turn on proximity assistance"]
+
+[[intent]]
+id = "speed_limiter"
+kind = "device"
+on = "v_ifcs_speed_limiter_on"
+off = "v_ifcs_speed_limiter_off"
+toggle = "v_ifcs_speed_limiter_toggle"
+state = "speed_limiter"
+on_say = "Speed limiter on"
+off_say = "Speed limiter off"
+examples = ["speed limiter", "turn off the speed limiter", "enable speed limit", "limiter on", "remove the speed cap"]
+
+[[intent]]
+id = "speed_limiter_up"
+kind = "action"
+action = "v_ifcs_speed_limiter_up"
+say = "Limiter up"
+examples = ["raise the speed limit", "increase speed limiter", "speed limit up", "faster limiter"]
+
+[[intent]]
+id = "speed_limiter_down"
+kind = "action"
+action = "v_ifcs_speed_limiter_down"
+say = "Limiter down"
+examples = ["lower the speed limit", "decrease speed limiter", "speed limit down", "slower limiter"]
+
+[[intent]]
+id = "stability"
+kind = "device"
+on = "v_ifcs_stability_on"
+off = "v_ifcs_stability_off"
+toggle = "v_ifcs_stability_toggle"
+state = "stability"
+on_say = "Stability assist on"
+off_say = "Stability assist off"
+examples = ["stability assist", "flight stabilization", "turn off stability", "stabilizers on"]
+
+[[intent]]
+id = "wind_comp"
+kind = "device"
+on = "v_ifcs_wind_compensation_on"
+off = "v_ifcs_wind_compensation_off"
+toggle = "v_ifcs_wind_compensation_toggle"
+state = "wind_comp"
+on_say = "Wind compensation on"
+off_say = "Wind compensation off"
+examples = ["wind compensation", "compensate for wind", "turn off wind compensation", "crosswind assist"]
+
+[[intent]]
+id = "advanced_hud"
+kind = "device"
+on = "v_flight_advanced_hud_on"
+off = "v_flight_advanced_hud_off"
+toggle = "v_flight_advanced_hud_toggle"
+on_say = "Advanced HUD on"
+off_say = "Advanced HUD off"
+examples = ["advanced hud", "show the advanced flight hud", "hide advanced hud", "detailed hud"]
+
+[[intent]]
+id = "master_nav"
+kind = "action"
+action = "v_master_mode_set_nav"
+say = "NAV mode"
+examples = ["nav mode", "switch to navigation mode", "go to nav", "navigation master mode", "get ready for quantum travel mode"]
+
+[[intent]]
+id = "master_scm"
+kind = "action"
+action = "v_master_mode_set_scm"
+say = "SCM mode"
+examples = ["scm mode", "switch to combat mode", "go to s c m", "space combat maneuvering", "combat master mode"]
+
+[[intent]]
+id = "master_cycle"
+kind = "action"
+action = "v_master_mode_cycle"
+say = "Cycling master mode"
+examples = ["cycle master mode", "switch master mode", "next master mode"]
+
+[[intent]]
+id = "quantum_engage"
+kind = "action"
+action = "v_toggle_qdrive_engagement"
+say = "Quantum drive"
+examples = ["engage quantum drive", "spool the quantum drive", "jump", "punch it", "initiate quantum travel", "quantum jump", "start quantum"]
+
+[[intent]]
+id = "flight_ready"
+kind = "action"
+action = "v_flightready"
+say = "Flight ready"
+examples = ["flight ready", "start the ship", "power up and get ready to fly", "prepare for takeoff", "spin up the ship"]
+
+[[intent]]
+id = "transform"
+kind = "device"
+on = "v_transform_deploy"
+off = "v_transform_retract"
+toggle = "v_transform_cycle"
+state = "transform"
+on_say = "Transforming"
+off_say = "Transforming back"
+on_words = ["deploy", "extend", "open"]
+off_words = ["retract", "fold", "close"]
+examples = ["transform the ship", "deploy transformation", "retract transformation", "change configuration", "cycle transform"]
+
+# ------------------------------------------------------------ operator modes --
+[[intent]]
+id = "mode_flight"
+kind = "action"
+action = "v_set_flight_mode"
+say = "Flight mode"
+examples = ["flight mode", "normal flight operator mode", "back to flying"]
+
+[[intent]]
+id = "mode_guns"
+kind = "action"
+action = "v_set_guns_mode"
+say = "Guns mode"
+examples = ["guns mode", "weapons operator mode", "switch to guns"]
+
+[[intent]]
+id = "mode_scan"
+kind = "action"
+action = "v_set_scan_mode"
+say = "Scan mode"
+examples = ["scan mode", "scanning mode", "switch to scanner"]
+
+[[intent]]
+id = "mode_quantum"
+kind = "action"
+action = "v_set_quantum_mode"
+say = "Quantum mode"
+examples = ["quantum mode", "quantum travel mode", "open quantum targeting", "select quantum destination"]
+
+[[intent]]
+id = "mode_mining"
+kind = "action"
+action = "v_set_mining_mode"
+say = "Mining mode"
+examples = ["mining mode", "switch to mining laser", "start mining"]
+
+[[intent]]
+id = "mode_salvage"
+kind = "action"
+action = "v_set_salvage_mode"
+say = "Salvage mode"
+examples = ["salvage mode", "switch to salvage", "start salvaging"]
+
+[[intent]]
+id = "mode_refuel"
+kind = "action"
+action = "v_set_refuel_mode"
+say = "Refuel mode"
+examples = ["refuel mode", "refueling mode", "fuel transfer mode"]
+
+# ----------------------------------------------------------------- power ----
+[[intent]]
+id = "ship_power"
+kind = "device"
+on = "v_power_set_on"
+off = "v_power_set_off"
+toggle = "v_power_toggle"
+state = "power"
+on_say = "Power on"
+off_say = "Power off"
+examples = ["ship power", "power on", "power off the ship", "turn on the power", "kill all power", "main power"]
+
+[[intent]]
+id = "shield_power"
+kind = "device"
+on = "v_power_set_shields_on"
+off = "v_power_set_shields_off"
+toggle = "v_power_toggle_shields"
+state = "shield_power"
+on_say = "Shields on"
+off_say = "Shields off"
+examples = ["shields on", "turn off the shields", "raise shields", "drop shields", "power to shields", "shield generators"]
+
+[[intent]]
+id = "weapon_power"
+kind = "device"
+on = "v_power_set_weapons_on"
+off = "v_power_set_weapons_off"
+toggle = "v_power_toggle_weapons"
+state = "weapon_power"
+on_say = "Weapons powered"
+off_say = "Weapons off"
+examples = ["weapons power", "power up the guns", "turn off weapons", "arm weapons", "cold guns", "weapons hot"]
+
+[[intent]]
+id = "thruster_power"
+kind = "device"
+on = "v_power_set_thrusters_on"
+off = "v_power_set_thrusters_off"
+toggle = "v_power_toggle_thrusters"
+state = "thruster_power"
+on_say = "Engines on"
+off_say = "Engines off"
+examples = ["engines on", "turn off thrusters", "thruster power", "start the engines", "kill engines"]
+
+# ----------------------------------------------------------- lights/doors ---
+[[intent]]
+id = "lights"
+kind = "device"
+on = "v_lights_on"
+off = "v_lights_off"
+toggle = "v_lights"
+state = "lights"
+on_say = "Lights on"
+off_say = "Lights off"
+examples = ["lights", "headlights on", "turn off the lights", "exterior lights", "ship lights", "it's dark in here", "running lights"]
+
+[[intent]]
+id = "night_vision"
+kind = "device"
+on = "v_light_amplification_on"
+off = "v_light_amplification_off"
+toggle = "v_light_amplification_toggle"
+state = "light_amp"
+on_say = "Light amplification on"
+off_say = "Light amplification off"
+examples = ["night vision", "light amplification", "turn off night vision", "low light mode", "i can't see anything"]
+
+[[intent]]
+id = "doors"
+kind = "device"
+on = "v_open_all_doors"
+off = "v_close_all_doors"
+toggle = "v_toggle_all_doors"
+state = "doors_open"
+on_words = ["open"]
+off_words = ["close", "shut"]
+on_say = "Opening doors"
+off_say = "Closing doors"
+examples = ["open the doors", "close all doors", "shut the doors", "ship doors", "are the doors open", "open the ramp"]
+
+[[intent]]
+id = "door_locks"
+kind = "device"
+on = "v_lock_all_doors"
+off = "v_unlock_all_doors"
+toggle = "v_toggle_all_doorlocks"
+state = "doors_locked"
+on_words = ["lock", "secure"]
+off_words = ["unlock"]
+on_say = "Doors locked"
+off_say = "Doors unlocked"
+examples = ["lock the doors", "unlock all doors", "door locks", "secure the ship", "are the doors locked"]
+
+[[intent]]
+id = "port_locks"
+kind = "device"
+on = "v_lock_all_ports"
+off = "v_unlock_all_ports"
+toggle = "v_toggle_all_portlocks"
+on_words = ["lock"]
+off_words = ["unlock"]
+on_say = "Ports locked"
+off_say = "Ports unlocked"
+examples = ["lock the ports", "unlock component ports", "port locks", "lock all ports"]
+
+# ------------------------------------------------------------- weapons ----
+[[intent]]
+id = "gimbals"
+kind = "device"
+on = "v_weapon_gimbals_state_set_locked"
+off = "v_weapon_gimbals_state_set_unlocked"
+toggle = "v_weapon_gimbals_state_toggle"
+state = "gimbals_locked"
+on_words = ["lock", "locked", "fixed"]
+off_words = ["unlock", "unlocked", "free", "gimballed"]
+on_say = "Gimbals locked"
+off_say = "Gimbals unlocked"
+examples = ["lock gimbals", "unlock the gimbals", "gimbal mode", "fixed guns", "free gimbals"]
+
+[[intent]]
+id = "staggered_fire"
+kind = "device"
+on = "v_weapon_staggered_fire_on"
+off = "v_weapon_staggered_fire_off"
+toggle = "v_weapon_staggered_fire_toggle"
+state = "staggered_fire"
+on_say = "Staggered fire on"
+off_say = "Staggered fire off"
+examples = ["staggered fire", "alternate firing", "turn off staggered fire", "fire guns in sequence"]
+
+# ------------------------------------------------------- comms / sensors ----
+[[intent]]
+id = "atc_request"
+kind = "action"
+action = "v_atc_request"
+say = "Requesting"
+examples = ["request landing", "request takeoff", "call ATC", "ask for a landing pad", "hail the tower", "request hangar", "landing permission"]
+
+[[intent]]
+id = "atc_loading"
+kind = "action"
+action = "v_atc_loading_area_request"
+say = "Requesting loading area"
+examples = ["request loading area", "request cargo loading", "freight elevator please"]
+
+[[intent]]
+id = "docking_request"
+kind = "action"
+action = "v_toggle_docking_request"
+say = "Docking request"
+examples = ["request docking", "dock with the station", "docking clearance"]
+
+[[intent]]
+id = "ping"
+kind = "action"
+action = "v_invoke_ping"
+say = "Ping"
+examples = ["ping", "radar ping", "send a ping", "sweep the area"]
+
+[[intent]]
+id = "ping_charged"
+kind = "action"
+action = "v_invoke_ping"
+hold_ms = 2000
+say = "Charged ping"
+examples = ["charged ping", "full ping", "long range ping", "big ping"]
+
+[[intent]]
+id = "scan"
+kind = "action"
+action = "v_scanning_trigger_scan"
+say = "Scanning"
+examples = ["scan", "scan the target", "run a scan", "scan that"]
+
+[[intent]]
+id = "hail"
+kind = "action"
+action = "v_target_hail"
+say = "Hailing"
+examples = ["hail target", "hail them", "open comms with the target", "call that ship"]
+
+# ------------------------------------------------------------- personal ----
+[[intent]]
+id = "mobiglas"
+kind = "action"
+action = "mobiglas"
+say = ""
+examples = ["mobiglas", "open mobi glass", "open my mobi", "close mobiglas"]
+
+[[intent]]
+id = "starmap"
+kind = "action"
+action = "v_starmap"
+say = ""
+examples = ["star map", "open the map", "show me the starmap"]
+
+[[intent]]
+id = "flashlight"
+kind = "action"
+action = "toggle_flashlight"
+say = ""
+examples = ["flashlight", "torch", "toggle flashlight", "helmet light"]
+
+[[intent]]
+id = "helmet"
+kind = "action"
+action = "toggleEquipHelmet"
+say = "Helmet"
+examples = ["helmet", "put my helmet on", "take off my helmet", "equip helmet"]
+
+[[intent]]
+id = "visor_wipe"
+kind = "action"
+action = "visor_wipe"
+say = ""
+examples = ["wipe visor", "clean my visor", "visor wipe"]
+
+[[intent]]
+id = "recenter_view"
+kind = "action"
+action = "headtrack_recenter_device"
+say = "Recentered"
+examples = ["recenter head tracking", "reset view", "center my view", "recenter tracker"]
+
+[[intent]]
+id = "emote_wave"
+kind = "action"
+action = "emote_wave"
+say = ""
+examples = ["wave", "wave hello", "emote wave"]
+
+[[intent]]
+id = "emote_salute"
+kind = "action"
+action = "emote_salute"
+say = ""
+examples = ["salute", "emote salute", "give a salute"]
+
+[[intent]]
+id = "emote_dance"
+kind = "action"
+action = "emote_dance"
+say = ""
+examples = ["dance", "emote dance", "bust a move"]
+
+# --------------------------------------------------- needs confirmation ----
+[[intent]]
+id = "eject"
+kind = "action"
+action = "v_eject"
+confirm = true
+say = "Ejecting"
+examples = ["eject", "eject eject eject", "bail out", "punch out"]
+
+[[intent]]
+id = "emergency_exit"
+kind = "action"
+action = "v_emergency_exit"
+confirm = true
+say = "Emergency exit"
+examples = ["emergency exit", "get me out of the seat now", "emergency egress"]
+
+[[intent]]
+id = "jettison_cargo"
+kind = "action"
+action = "v_jettison_volatile_cargo"
+confirm = true
+say = "Jettisoning volatile cargo"
+examples = ["jettison volatile cargo", "dump the cargo", "eject the quantanium"]
+
+# ------------------------------------------------------------- readouts ----
+[[intent]]
+id = "q_status"
+kind = "query"
+examples = ["status report", "ship status", "how are we doing", "sitrep", "give me a status", "systems check"]
+
+[[intent]]
+id = "q_fuel"
+kind = "query"
+examples = ["how much fuel", "fuel status", "hydrogen level", "fuel check", "are we low on fuel", "how much gas do i have"]
+
+[[intent]]
+id = "q_quantum_fuel"
+kind = "query"
+examples = ["quantum fuel", "how much quantum fuel", "quantum fuel level", "can we make the jump"]
+
+[[intent]]
+id = "q_shields"
+kind = "query"
+examples = ["how are my shields", "shield status", "shield strength", "shield levels", "what are the shields at"]
+
+[[intent]]
+id = "q_hull"
+kind = "query"
+examples = ["hull integrity", "ship health", "damage report", "how damaged are we", "hull status", "hull percentage", "how much damage have we taken"]
+
+[[intent]]
+id = "q_speed"
+kind = "query"
+examples = ["how fast am i going", "current speed", "what's my speed", "velocity", "speed check"]
+
+[[intent]]
+id = "q_altitude"
+kind = "query"
+examples = ["altitude", "how high am i", "height above ground", "what's my altitude", "how far to the ground"]
+
+[[intent]]
+id = "q_heading"
+kind = "query"
+examples = ["heading", "which way am i facing", "compass heading", "what's my bearing"]
+
+[[intent]]
+id = "q_quantum"
+kind = "query"
+examples = ["quantum status", "how long until we arrive", "eta", "time to destination", "how far to go", "where are we jumping to"]
+
+[[intent]]
+id = "q_location"
+kind = "query"
+examples = ["where am i", "current location", "what's our position", "what jurisdiction is this", "are we in an armistice zone"]
+
+[[intent]]
+id = "q_credits"
+kind = "query"
+examples = ["how much money do i have", "credit balance", "how many uec", "wallet", "account balance"]
+
+[[intent]]
+id = "q_crimestat"
+kind = "query"
+examples = ["crime stat", "am i wanted", "what's my crimestat", "wanted level"]
+
+[[intent]]
+id = "q_vitals"
+kind = "query"
+examples = ["how am i doing", "my health", "vitals", "am i injured", "player health", "hunger and thirst", "body temperature"]
+
+[[intent]]
+id = "q_oxygen"
+kind = "query"
+examples = ["oxygen level", "how much air do i have", "oxygen", "can i breathe here", "is the atmosphere breathable"]
+
+[[intent]]
+id = "q_contract"
+kind = "query"
+examples = ["current mission", "what's my objective", "tracked contract", "mission status", "what do i need to do next"]
+
+[[intent]]
+id = "q_countermeasures"
+kind = "query"
+examples = ["countermeasures", "how many flares", "decoys and noise", "countermeasure count"]
+
+[[intent]]
+id = "q_weapons"
+kind = "query"
+examples = ["weapons status", "are my guns ready", "weapon group", "which weapons are powered"]
+
+[[intent]]
+id = "q_power"
+kind = "query"
+examples = ["power status", "what systems are powered", "power report", "is life support on"]
+
+[[intent]]
+id = "q_assists"
+kind = "query"
+examples = ["flight assists", "which assists are on", "flight settings", "flight control status"]
+
+[[intent]]
+id = "q_boost"
+kind = "query"
+examples = ["boost reserves", "how much boost", "afterburner fuel", "boost status"]
+
+[[intent]]
+id = "q_warnings"
+kind = "query"
+examples = ["any warnings", "warning lights", "what's flashing", "caution lights", "any problems"]
+
+[[intent]]
+id = "q_performance"
+kind = "query"
+examples = ["frame rate", "what's my fps", "server performance", "what's my ping", "network latency"]
+
+# ----------------------------------------------------------------- meta ----
+[[intent]]
+id = "confirm"
+kind = "meta"
+examples = ["confirm", "yes do it", "affirmative", "confirmed", "do it", "yes"]
+
+[[intent]]
+id = "cancel"
+kind = "meta"
+examples = ["cancel", "never mind", "abort", "forget it", "negative", "no"]
+
+[[intent]]
+id = "repeat"
+kind = "meta"
+examples = ["say again", "repeat that", "what did you say", "come again"]
+
+[[intent]]
+id = "help"
+kind = "meta"
+examples = ["what can you do", "help", "list commands"]

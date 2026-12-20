@@ -1,0 +1,10 @@
+# local settings hold the game passphrase
+config.toml
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
