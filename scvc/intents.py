@@ -42,14 +42,27 @@ _TOGGLE = {"toggle", "flip", "switch", "cycle"}
 _HARD_TOGGLE = {"toggle", "flip"}          # always means toggle, whatever else is said
 _UP = {"up", "increase", "raise", "higher", "faster", "more"}
 _DOWN = {"down", "decrease", "lower", "slower", "less", "reduce"}
-_ON_PHRASES = ("power up", "turn on", "switch on", "spin up", "light up", "fire up")
+_ON_PHRASES = ("give me",
+               "power up", "turn on", "switch on", "spin up", "light up", "fire up")
 _OFF_PHRASES = ("power down", "turn off", "switch off", "shut down", "spin down", "shut off")
 _QUESTION_START = {"is", "are", "am", "what", "whats", "what's", "how", "hows", "how's",
-                   "do", "does", "did", "where", "which", "when", "can", "have", "has", "current"}
+                   "do", "does", "did", "where", "which", "when", "can", "have", "has", "current",
+                   "who", "whos", "who's", "why", "should", "will", "were", "was"}
+_VERBS = {"reset", "clear", "recenter", "use", "fire", "set", "select"}
+# Words that carry no topic of their own, for spotting chatter.
+_STOP = {"the", "a", "an", "to", "of", "in", "on", "at", "for", "with", "my", "our",
+         "me", "we", "us", "i", "it", "its", "it's", "this", "that", "is", "are", "am",
+         "be", "and", "or", "now", "please", "just", "all", "some", "any", "there", "here",
+         "get", "go", "give", "let", "lets", "let's", "put", "make", "back", "again", "right",
+         "s", "im", "i'm", "we're", "were", "got", "have", "has", "did", "do", "does"}
+MAX_UNEXPLAINED = 3
+# Talking to or about people ("can you" is already stripped as politeness).
+_PEOPLE = {"you", "your", "you're", "youre", "ya", "he", "his", "him", "she", "her", "guys",
+           "guy", "dude", "bro", "lol", "mate"}
 ACTION_MARGIN = 0.06
 # Words that make a statement a request for information ("shields report").
 _QUESTION_WORDS = {"status", "report", "check", "state", "reading", "readout"}
-_FILLER = re.compile(r"\b(please|computer|hey|ok|okay|uh|um|could you|can you|would you)\b")
+_FILLER = re.compile(r"^(ok|okay)\b|\b(please|computer|hey|uh|um|could you|can you|would you)\b")
 
 # Words that say HOW (on/off/toggle), not WHAT. They are left out of the meaning
 # match so "toggle ship power" isn't pulled toward "toggle flashlight"; the
@@ -64,7 +77,8 @@ _STT_FIXES = [
     (r"\bgimbles?\b", "gimbals"), (r"\bs c m\b", "scm"), (r"\ba t c\b", "atc"),
     (r"\bi f c s\b", "ifcs"), (r"\be s p\b", "esp"), (r"\bq ?t\b|\bq(?= fuel)", "quantum"),
     (r"\balt\b", "altitude"), (r"\bprox\b", "proximity"), (r"\bnav\b", "nav"),
-    (r"\bquantanium\b", "quantainium"), (r"\bsit ?rep\b|\bcitrip+e?\b", "sitrep"),
+    (r"\bquantanium\b", "quantainium"), (r"\bsal vage\b", "salvage"),
+    (r"\bgrav comp\b", "gravity compensation"), (r"\bsit ?rep\b|\bcitrip+e?\b", "sitrep"),
     (r"\bfirst\b|\bone\b", "1"), (r"\bsecond\b|\btwo\b", "2"),
     (r"\bthird\b|\bthree\b", "3"),
 ]
@@ -207,11 +221,14 @@ class IntentEngine:
                 for a in it.actions():
                     self._device_for.setdefault(a, it.id)
         self._labels: list[str] = []
+        self._vocab: dict[str, set[str]] = {}
         texts: list[str] = []
         for it in self.intents.values():
             for ex in it.examples:
                 self._labels.append(it.id)
                 texts.append(content(normalize(ex)))
+            it_words = {w for ex in it.examples for w in normalize(ex).split()}
+            self._vocab[it.id] = it_words | {w[:5] for w in it_words}
         self._matrix = self.embedder.encode(texts)
         self._bias = np.array([self.intents[l].bias for l in self._labels], dtype=np.float32)
 
@@ -263,7 +280,7 @@ class IntentEngine:
         intent_id, score = ranked[0]
         norm = cleaned        # "can you lower the gear" is a command, not a question
         question = _is_question(norm)
-        commanding = not question and (bool(set(norm.split()) & (_TOGGLE | _ON | _OFF))
+        commanding = not question and (bool(set(norm.split()) & (_TOGGLE | _ON | _OFF | _VERBS))
                                        or any(f" {p} " in f" {norm} " for p in _ON_PHRASES + _OFF_PHRASES))
 
         # Questions prefer readouts/devices; commands prefer things that act.
@@ -273,7 +290,7 @@ class IntentEngine:
                 top_kind = self.intents[intent_id].kind
                 # A readout can't be commanded: "toggle doors" means the doors.
                 if commanding and top_kind in ("query", "field") and kind in ("device", "action") \
-                        and score - s <= (0.3 if set(norm.split()) & _HARD_TOGGLE else 0.06):
+                        and score - s <= (0.3 if set(norm.split()) & (_HARD_TOGGLE | _VERBS) else 0.06):
                     intent_id, score = cand, s
                     break
                 if score - s > 0.06:
@@ -289,6 +306,13 @@ class IntentEngine:
             dev = self._device_for.get(f.toggle_action) if f and f.toggle_action else None
             if dev:
                 it = self.intents[dev]
+        # Chatter mentions a command in passing ("those landing lights at lorville
+        # are so bright"): too many words the match doesn't explain -> ask again.
+        if len(self._unexplained(norm, it)) >= MAX_UNEXPLAINED:
+            score = min(score, self.threshold - 0.01)
+        # "I love this ship" is chatter, not a request for the ship's name.
+        if not question and norm.split(" ", 1)[0] in ("i", "im", "i'm") and score < 0.7:
+            score = min(score, self.threshold - 0.01)
         # A question never fires an action ("is the quantum drive ready"):
         # answer from the nearest readout, or ask again.
         if it.kind == "action" and question:
@@ -334,13 +358,17 @@ class IntentEngine:
         name_on = it.on_say or f"{it.id} on"
         name_off = it.off_say or f"{it.id} off"
 
-        if question:
+        # A name on its own ("landing gear") reads the state; changing it needs a
+        # direction or "toggle", so a stray word never flips a switch.
+        if question or (want is None and not ws & _TOGGLE):
+            if current is None and not question and not it.state:
+                return Result("unknown", intent=it.id, score=score, speech="On or off?")
             if current is None:
                 return Result("speak", intent=it.id, score=score, speech="I can't tell from here.")
             return Result("speak", intent=it.id, score=score,
                           speech=f"{name_on if current else name_off}.")
 
-        if want is None:  # bare "landing gear" / "toggle the lights"
+        if want is None:  # "toggle the lights"
             if current is not None:
                 want = not current
             elif it.toggle:
@@ -359,14 +387,26 @@ class IntentEngine:
         return Result("action", intent=it.id, action=action, score=score,
                       speech=name_on if want else name_off)
 
+    def _unexplained(self, norm: str, it: Intent) -> list[str]:
+        vocab = self._vocab.get(it.id, set())
+        general = (_STOP | _ON | _OFF | _TOGGLE | _VERBS | _UP | _DOWN | _QUESTION_START
+                   | _QUESTION_WORDS | _CONTROL_WORDS | it.on_words | it.off_words)
+        return [w for w in norm.split()
+                if w in _PEOPLE
+                or (w not in general and w not in vocab and w[:5] not in vocab and not w.isdigit())]
+
     def all_actions(self) -> set[str]:
         return set().union(*(i.actions() for i in self.intents.values()))
 
 
 def _is_question(norm: str) -> bool:
-    if norm.startswith(("do the ", "do a ", "do some ")):   # "do the chicken dance"
+    if norm.startswith(("do the ", "do a ", "do an ", "do some ")):   # "do the chicken dance"
         return False
-    return _starts_question(norm) or bool(set(norm.split()) & _QUESTION_WORDS)
+    if _starts_question(norm):
+        return True
+    if norm.split(" ", 1)[0] in _VERBS | _TOGGLE:   # "clear the peak g reading"
+        return False
+    return bool(set(norm.split()) & _QUESTION_WORDS)
 
 
 def _starts_question(norm: str) -> bool:

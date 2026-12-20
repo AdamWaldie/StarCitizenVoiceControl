@@ -141,7 +141,9 @@ it is hand-written (`voice`) or generated (`auto`).
 | Readouts | status/sitrep, fuel, quantum fuel, shields, hull, speed, altitude, heading, quantum ETA, location, credits, CrimeStat, vitals, oxygen, mission, countermeasures, weapons, power, flight assists, boost, warnings, performance |
 | Meta | confirm, cancel, say again, what can you do |
 
-Ask about any device ("is my gear down?", "are the doors locked?") to hear its state.
+Ask about any device ("is my gear down?", "are the doors locked?"), or just say
+its name ("landing gear"), to hear its state. Changing it needs a direction or
+"toggle": "gear down", "toggle the lights".
 
 Beyond these, every catalog field answers by name: "what's my heart rate",
 "radar altitude", "how's my front shield", "quantum spool", "packet loss",
@@ -157,6 +159,9 @@ A few rules keep it safe and predictable:
 - "toggle" or "flip" always toggles, whatever else is said.
 - Actions need a slightly firmer match than readouts, so stray chatter on the
   push-to-talk key ("that was close") is met with "Say again?" instead of shutting doors.
+- A sentence that mentions a command only in passing ("dude, eject is broken on that
+  ship") gets "Say again?". The cues are several words the match doesn't explain, or
+  talk to or about people ("you", "he", "dude").
 - Common speech-to-text spellings are fixed before matching ("v toll", "mobi glass",
   "gimbles", "q t fuel", "third" → 3).
 
@@ -229,25 +234,28 @@ bundled mock game (`python -m scvc.mock_server`).
 
 ### Measuring phrasing
 
-`tests/data/eval_set.json` has 618 spoken phrasings, written separately from the
-intent examples by a writer who saw only the list of commands and readouts, never
-the code. It includes 50 pieces of chatter that must not act. Half is `dev` (used
-for tuning), half `test` (held out):
+`tests/data/eval_set.json` has 942 spoken phrasings, written separately from the
+intent examples by writers who saw only the list of commands and readouts, never
+the code. 90 of them are chatter that must get no response. There are three splits:
+`dev` and `test` (618 phrasings, both used for tuning by now), and `fresh` (324 phrasings from a
+second writer, scored once before any of its misses were looked at):
 
 ```bash
 python -m scvc.evaluate tests/data/eval_set.json --split test --show
 ```
 
-| | dev | test |
-|---|---|---|
-| Before tuning | 87.7% | 79.6% |
-| Now | 96.8% | 85.8% |
-| Chatter that acted (of 25) | 1 → 0 | 4 → 2 |
+| | dev | test | fresh |
+|---|---|---|---|
+| Before tuning | 87.7% | 79.6% | 75.0% |
+| Now | 99.7% | 98.1% | 90.4% |
+| Chatter that got a response | 1/25 → 0 | 4/25 → 0 | 22/40 → 0 |
 
-The test split was first scored once, after tuning on dev only (83.5%). Its misses
-then showed general bugs, such as questions firing actions, which were fixed. So
-85.8% is a slightly optimistic figure for phrasings nobody has seen.
-`tests/test_eval.py` fails if either split drops noticeably.
+`dev` and `test` now mostly show that the fixes hold. `fresh` is the honest figure
+for wording nobody has tuned against: about 9 in 10 understood, with the rest
+mostly "Say again?" rather than a wrong action. Its chatter lines were looked at
+after the first score (87.3% overall, 13 chatter responses), to build the
+chatter rule, so its chatter figure is a little optimistic.
+`tests/test_eval.py` fails if any split drops noticeably.
 
 ## Licences
 

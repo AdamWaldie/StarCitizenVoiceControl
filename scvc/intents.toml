@@ -59,7 +59,7 @@ on_words = ["decouple", "decoupled"]
 off_words = ["couple", "coupled", "recouple"]
 on_say = "Decoupled"
 off_say = "Coupled"
-examples = ["decoupled mode", "decouple", "go decoupled", "switch to coupled mode", "recouple flight", "vector decoupling", "am i decoupled"]
+examples = ["decoupled mode", "decouple", "go decoupled", "switch to coupled mode", "recouple flight", "couple flight back up", "vector decoupling", "am i decoupled"]
 
 [[intent]]
 id = "gravity_comp"
@@ -160,6 +160,7 @@ kind = "device"
 on = "v_flight_advanced_hud_on"
 off = "v_flight_advanced_hud_off"
 toggle = "v_flight_advanced_hud_toggle"
+state = "field:hud_adv_scm"
 on_say = "Advanced HUD on"
 off_say = "Advanced HUD off"
 examples = ["advanced hud", "show the advanced flight hud", "hide advanced hud", "detailed hud"]
@@ -209,8 +210,8 @@ state = "transform"
 on_say = "Transforming"
 off_say = "Transforming back"
 on_words = ["deploy", "extend", "open"]
-off_words = ["retract", "fold", "close"]
-examples = ["transform the ship", "deploy transformation", "retract transformation", "change configuration", "cycle transform"]
+off_words = ["retract", "fold", "close", "back"]
+examples = ["transform the ship", "deploy transformation", "retract transformation", "change configuration", "cycle transform", "transform back", "go back to normal configuration"]
 
 # ------------------------------------------------------------ operator modes --
 [[intent]]
@@ -218,49 +219,49 @@ id = "mode_flight"
 kind = "action"
 action = "v_set_flight_mode"
 say = "Flight mode"
-examples = ["flight mode", "normal flight operator mode", "back to flying"]
+examples = ["flight mode", "normal flight operator mode", "back to flying", "operator mode flight"]
 
 [[intent]]
 id = "mode_guns"
 kind = "action"
 action = "v_set_guns_mode"
 say = "Guns mode"
-examples = ["guns mode", "weapons operator mode", "switch to guns"]
+examples = ["guns mode", "weapons operator mode", "switch to guns", "operator mode guns"]
 
 [[intent]]
 id = "mode_scan"
 kind = "action"
 action = "v_set_scan_mode"
 say = "Scan mode"
-examples = ["scan mode", "scanning mode", "switch to scanner"]
+examples = ["scan mode", "scanning mode", "switch to scanner", "operator mode scan"]
 
 [[intent]]
 id = "mode_quantum"
 kind = "action"
 action = "v_set_quantum_mode"
 say = "Quantum mode"
-examples = ["quantum mode", "quantum travel mode", "open quantum targeting", "select quantum destination"]
+examples = ["quantum mode", "quantum travel mode", "open quantum targeting", "select quantum destination", "operator mode quantum"]
 
 [[intent]]
 id = "mode_mining"
 kind = "action"
 action = "v_set_mining_mode"
 say = "Mining mode"
-examples = ["mining mode", "switch to mining laser", "start mining"]
+examples = ["mining mode", "switch to mining laser", "start mining", "mining laser mode", "operator mode mining"]
 
 [[intent]]
 id = "mode_salvage"
 kind = "action"
 action = "v_set_salvage_mode"
 say = "Salvage mode"
-examples = ["salvage mode", "switch to salvage", "start salvaging"]
+examples = ["salvage mode", "switch to salvage", "start salvaging", "operator mode salvage"]
 
 [[intent]]
 id = "mode_refuel"
 kind = "action"
 action = "v_set_refuel_mode"
 say = "Refuel mode"
-examples = ["refuel mode", "refueling mode", "fuel transfer mode"]
+examples = ["refuel mode", "refueling mode", "fuel transfer mode", "operator mode refuel"]
 
 # ----------------------------------------------------------------- power ----
 [[intent]]
@@ -294,7 +295,7 @@ toggle = "v_power_toggle_weapons"
 state = "weapon_power"
 on_say = "Weapons powered"
 off_say = "Weapons off"
-examples = ["weapons power", "power up the guns", "turn off weapons", "arm weapons", "cold guns", "weapons hot"]
+examples = ["weapons power", "power up the guns", "turn off weapons", "arm weapons", "cold guns", "weapons hot", "are the weapons powered", "weapons powered"]
 
 [[intent]]
 id = "thruster_power"
@@ -391,7 +392,7 @@ toggle = "v_weapon_staggered_fire_toggle"
 state = "staggered_fire"
 on_say = "Staggered fire on"
 off_say = "Staggered fire off"
-examples = ["staggered fire", "alternate firing", "turn off staggered fire", "fire guns in sequence"]
+examples = ["staggered fire", "alternate firing", "turn off staggered fire", "fire guns in sequence", "stagger fire", "is stagger fire on"]
 
 # ------------------------------------------------------- comms / sensors ----
 [[intent]]
@@ -413,7 +414,7 @@ id = "docking_request"
 kind = "action"
 action = "v_toggle_docking_request"
 say = "Docking request"
-examples = ["request docking", "dock with the station", "docking clearance"]
+examples = ["request docking", "dock with the station", "docking clearance", "permission to dock", "request to dock"]
 
 [[intent]]
 id = "ping"
@@ -523,7 +524,7 @@ kind = "action"
 action = "v_emergency_exit"
 confirm = true
 say = "Emergency exit"
-examples = ["emergency exit", "get me out of the seat now", "emergency egress"]
+examples = ["emergency exit", "get me out of the seat now", "emergency egress", "do an emergency exit", "emergency bail out"]
 
 [[intent]]
 id = "jettison_cargo"
@@ -552,7 +553,7 @@ examples = ["quantum fuel", "how much quantum fuel", "quantum fuel level", "can 
 [[intent]]
 id = "q_shields"
 kind = "query"
-examples = ["how are my shields", "shield status", "shield strength", "shield levels", "what are the shields at", "shields report", "shield readout"]
+examples = ["how are my shields", "shield status", "shield strength", "shield levels", "what are the shields at", "shields report", "shield readout", "shield percentage"]
 
 [[intent]]
 id = "q_hull"
@@ -572,17 +573,17 @@ examples = ["altitude", "how high am i", "height above ground", "what's my altit
 [[intent]]
 id = "q_heading"
 kind = "query"
-examples = ["heading", "which way am i facing", "compass heading", "what's my bearing"]
+examples = ["heading", "which way am i facing", "compass heading", "what's my bearing", "which way are we pointing", "what direction are we heading"]
 
 [[intent]]
 id = "q_quantum"
 kind = "query"
-examples = ["quantum status", "how long until we arrive", "eta", "time to destination", "how far to go", "where are we jumping to", "quantum drive status", "is quantum ready"]
+examples = ["quantum status", "how long until we arrive", "eta", "time to destination", "how far to go", "quantum drive status", "is quantum ready"]
 
 [[intent]]
 id = "q_location"
 kind = "query"
-examples = ["where am i", "current location", "what's our position", "what jurisdiction is this", "are we in an armistice zone"]
+examples = ["where am i", "current location", "what's our position", "what jurisdiction is this"]
 
 [[intent]]
 id = "q_credits"
@@ -617,12 +618,12 @@ examples = ["countermeasures", "how many flares", "decoys and noise", "counterme
 [[intent]]
 id = "q_weapons"
 kind = "query"
-examples = ["weapons status", "are my guns ready", "weapon group", "which weapons are powered", "weapons report", "guns status"]
+examples = ["weapons status", "are my guns ready", "weapon group", "weapons report", "guns status", "weapons ok", "weapon check", "are the guns ok"]
 
 [[intent]]
 id = "q_power"
 kind = "query"
-examples = ["power status", "what systems are powered", "power report", "is life support on"]
+examples = ["power status", "what systems are powered", "power report", "is life support on", "power distribution", "power overview", "power situation"]
 
 [[intent]]
 id = "q_assists"
@@ -637,12 +638,12 @@ examples = ["boost reserves", "how much boost", "afterburner fuel", "boost statu
 [[intent]]
 id = "q_warnings"
 kind = "query"
-examples = ["any warnings", "warning lights", "what's flashing", "caution lights", "any problems", "what's that alarm", "why is it beeping", "master caution"]
+examples = ["any warnings", "warning lights", "what's flashing", "caution lights", "any problems", "what's that alarm", "why is it beeping", "master caution", "alerts", "any alerts"]
 
 [[intent]]
 id = "q_performance"
 kind = "query"
-examples = ["frame rate", "what's my fps", "server performance", "what's my ping", "network latency"]
+examples = ["frame rate", "what's my fps", "server performance", "what's my ping", "network latency", "performance readout", "performance stats"]
 
 # ----------------------------------------------------------------- meta ----
 [[intent]]
@@ -663,4 +664,4 @@ examples = ["say again", "repeat that", "what did you say", "come again"]
 [[intent]]
 id = "help"
 kind = "meta"
-examples = ["what can you do", "help", "list commands"]
+examples = ["what can you do", "help", "list commands", "what can i say", "what commands are there"]

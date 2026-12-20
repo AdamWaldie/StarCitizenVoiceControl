@@ -109,13 +109,22 @@ def test_gear_already_down(engine):
     assert r.kind == "speak" and "already" in r.speech.lower()
 
 
-def test_bare_device_uses_state_to_pick_direction(engine):
+def test_bare_device_reads_state(engine):
     r = engine.parse("landing gear", _frame_gear(D.VEHICLE_COMPONENT_DEPLOYMENT_STATE_DEPLOYED))
+    assert r.kind == "speak" and r.action is None
+
+
+def test_bare_device_never_acts_without_state(engine):
+    assert engine.parse("landing gear").action is None
+
+
+def test_toggle_uses_state_to_pick_direction(engine):
+    r = engine.parse("toggle landing gear", _frame_gear(D.VEHICLE_COMPONENT_DEPLOYMENT_STATE_DEPLOYED))
     assert r.action == "v_retract_landing_system"
 
 
-def test_bare_device_without_state_toggles(engine):
-    assert engine.parse("landing gear").action == "v_toggle_landing_system"
+def test_toggle_without_state_toggles(engine):
+    assert engine.parse("toggle landing gear").action == "v_toggle_landing_system"
 
 
 def test_device_question_reads_state(engine):
@@ -179,3 +188,23 @@ def test_normalize_fixes_stt_spellings():
     assert normalize("Open the mobi glass") == "open the mobiglas"
     assert normalize("Q T fuel") == "quantum fuel"
     assert normalize("use the third module") == "use the 3 module"
+
+
+@pytest.mark.parametrize("text", [
+    "honestly i would never fly decoupled near a station",
+    "dude the guy in turret two fell asleep",
+    "that mobiglas update broke my whole inventory yesterday",
+    "who's flying the other ship",
+])
+def test_chatter_in_passing_does_not_act(semantic, text):
+    r = semantic.parse(text, frame=pb.TelemetryStreamResponse())
+    assert r.action is None, (text, r, semantic.rank(text))
+
+
+def test_ok_at_the_end_is_not_filler(semantic):
+    r = semantic.parse("are my weapons ok", frame=pb.TelemetryStreamResponse())
+    assert r.kind == "speak" and r.intent == "q_weapons"
+
+
+def test_command_verb_beats_question_word(semantic):
+    assert semantic.parse("clear the peak g reading").action == "v_ifcs_reset_gmeter_max"

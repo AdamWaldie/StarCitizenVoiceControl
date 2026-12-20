@@ -25,7 +25,8 @@ _SAME_ANSWER = [
     {"q_speed", "f_speed"}, {"q_heading", "f_heading"}, {"q_credits", "f_uec"},
     {"q_boost", "f_boost_reserves"}, {"q_altitude", "f_alt", "f_radar_alt"},
     {"q_location", "f_location", "f_jurisdiction", "f_location_system"}, {"q_vitals", "f_health"},
-    {"transform", "f_transformation"},
+    {"transform", "f_transformation"}, {"thruster_power", "f_pwr_engines"},
+    {"night_vision", "f_flight_light_amp", "f_light_amp"}, {"advanced_hud", "f_hud_adv_scm"},
     {"q_countermeasures", "f_wpn_decoys", "f_wpn_noise"}, {"q_performance", "f_fps"},
     {"q_quantum", "f_qt_state", "f_qt_eta", "f_qt_dist"},
 ]
@@ -60,7 +61,20 @@ def score(engine, item, eq=None) -> tuple[bool, object]:
         ok = r.kind == exp
     else:
         ok = r.kind in ("action", "confirm_needed") and r.action == exp
+        it = engine.intents.get(item["intent"])
+        if not ok and it is not None and it.kind == "device" and exp == it.toggle \
+                and r.kind == "speak" and r.intent == it.id and _bare(item["text"], it):
+            ok = True   # a name on its own reads the state by design
+        if not ok and it is not None and it.kind == "device" and exp == it.toggle \
+                and r.action in (it.on, it.off) and not _bare(item["text"], it):
+            ok = True   # "lag pips" may set lag directly instead of toggling
     return ok, r
+
+
+def _bare(text, it) -> bool:
+    from .intents import _TOGGLE, _polarity, normalize
+    norm = normalize(text)
+    return not set(norm.split()) & _TOGGLE and _polarity(norm, it) is None
 
 
 def evaluate(engine, items) -> dict:

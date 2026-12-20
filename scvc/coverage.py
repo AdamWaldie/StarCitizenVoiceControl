@@ -31,7 +31,7 @@ ACTION_BIAS = -0.03
 # How action-name fragments are said aloud.
 _WORDS = {
     "v": "", "ifcs": "flight", "qdrive": "quantum drive", "atc": "atc", "vtol": "vtol",
-    "gsafe": "g safe", "gforce": "g force", "esp": "esp", "pip": "pip", "pips": "pips",
+    "gsafe": "g safe", "gforce": "g force", "gmeter": "g meter", "esp": "esp", "pip": "pip", "pips": "pips",
     "ui": "ui", "prec": "precision", "inc": "increase", "dec": "decrease", "foip": "voice comms",
     "hmd": "VR", "headtrack": "head tracking", "mobiglas": "mobiglas", "pc": "",
     "pit": "personal", "toggleequiphelmet": "helmet", "ptu": "", "cyclechannel": "cycle channel",
@@ -45,14 +45,23 @@ FIELD_ALIASES = {
     "ext_temp": ["how hot is it outside", "how cold is it out there", "outside temperature"],
     "intoxication": ["am i drunk", "how intoxicated am i"],
     "body_temp": ["am i too hot", "am i freezing"],
-    "heart_rate": ["what's my pulse", "heartbeat", "how fast is my heart going"],
+    "heart_rate": ["what's my pulse", "heartbeat", "how fast is my heart going", "bpm"],
     "g_current": ["how many g's am i pulling", "g load", "g force"],
-    "pwr_engines": ["are the engines on", "engines powered", "engine status"],
+    "pwr_engines": ["are the engines on", "engines powered", "engine status", "engine power status"],
     "pwr_gravity_gen": ["artificial gravity", "grav gen"],
     "ifcs_coupled": ["coupled mode", "coupling", "am i coupled"],
-    "armistice_zone": ["am i in armistice", "is this a no fire zone"],
+    "armistice_zone": ["am i in armistice", "is this a no fire zone", "armistice zone"],
+    "is_landed": ["are we on the ground", "have we landed", "did we touch down"],
+    "boost_output": ["boost output", "how much boost output"],
+    "boost_critical": ["is boost critical", "critically low boost"],
+    "ann_prox": ["proximity warning", "proximity alarm"],
+    "qt_spool": ["is quantum spooled", "quantum spooled up"],
+    "veh_class": ["ship class", "what class of ship", "what kind of ship is this", "what kind of vehicle"],
+    "veh_type": ["vehicle type", "what type of vehicle"],
+    "wpn_stagger": ["is stagger fire set"],
+    "flight_light_amp": ["cockpit night vision"],
     "vsi": ["how fast are we climbing", "rate of descent", "sink rate"],
-    "qt_dest": ["quantum destination", "what's the quantum target"],
+    "qt_dest": ["quantum destination", "what's the quantum target", "quantum route", "where are we jumping to"],
     "seat_name": ["which seat am i in"],
     "veh_name": ["what ship am i in", "which ship is this"],
     "ambient_radiation": ["radiation level", "is there radiation here"],
@@ -63,17 +72,41 @@ FIELD_ALIASES = {
     "wpn_noise": ["how much noise countermeasure"],
 }
 
+# Fields whose "on"/"off" are separate set actions rather than *_on/*_off.
+DEVICE_SETTERS = {
+    "wpn_single_pip": ("v_weapon_pip_combination_type_set_single",
+                       "v_weapon_pip_combination_type_set_combined_weapon_group"),
+    "wpn_lag_pip": ("v_weapon_pip_set_lag", "v_weapon_pip_set_lead"),
+}
+DEVICE_WORDS = {   # (on words, off words)
+    "wpn_single_pip": (["single", "individual"], ["combined", "grouped", "group"]),
+    "wpn_lag_pip": (["lag"], ["lead"]),
+}
+DEVICE_ALIASES = {
+    "wpn_single_pip": ["single pips", "pip mode single", "individual pips per gun"],
+    "wpn_lag_pip": ["lag pips", "lead pips"],
+}
+
 # Extra phrasings for generated actions, keyed by action name or on/off/toggle stem.
 ACTION_ALIASES = {
     "v_mining_use_consumable1": ["use mining module 1", "activate module 1", "fire mining gadget 1"],
     "v_mining_use_consumable2": ["use mining module 2", "activate module 2", "fire mining gadget 2"],
     "v_mining_use_consumable3": ["use mining module 3", "activate module 3", "fire mining gadget 3"],
-    "v_toggle_mining_laser_type": ["switch mining laser mode", "fracture or extraction",
+    "v_toggle_mining_laser_type": ["switch laser between fracture and extraction", "fracture or extraction",
                                    "change laser between fracture and extraction"],
     "v_ifcs_reset_gmeter_max": ["reset peak g", "clear max g"],
     "emote_clap": ["applause", "clap hands"],
     "emote_bow": ["take a bow"],
-    "hmd_recenter": ["recenter vr", "center the headset", "reset vr view"],
+    "hmd_recenter": ["recenter vr", "recenter the vr headset", "reset vr view"],
+    "v_salvage_reset_gimbal": ["recenter the salvage heads", "center salvage gimbal"],
+    "emote_chicken": ["chicken dance"],
+    "v_enter_remote_turret_1": ["turret 1", "jump into turret 1", "man turret 1"],
+    "v_enter_remote_turret_2": ["turret 2", "jump into turret 2", "man turret 2"],
+    "v_enter_remote_turret_3": ["turret 3", "jump into turret 3", "man turret 3"],
+    "emote_cry": ["cry", "weep"],
+    "emote_wait": ["signal to wait", "hold on gesture"],
+    "emote_come": ["come here gesture", "beckon", "wave them over"],
+    "emote_bored": ["act bored", "look bored"],
 }
 
 
@@ -115,13 +148,17 @@ def generate(curated: list[Intent], actions: dict[str, dict] | None = None,
         stem = tog[: -len("_toggle")] if tog.endswith("_toggle") else None
         on = f"{stem}_on" if stem and f"{stem}_on" in actions else None
         off = f"{stem}_off" if stem and f"{stem}_off" in actions else None
+        if f.id in DEVICE_SETTERS:
+            on, off = (a if a in actions else None for a in DEVICE_SETTERS[f.id])
         label = f.long_label.lower().replace("(", "").replace(")", "")
         out.append(Intent(
             id=f"d_{f.id}", kind="device", toggle=tog, on=on, off=off,
             state=f"field:{f.id}", bias=DEVICE_BIAS,
             on_say=f"{f.long_label} on", off_say=f"{f.long_label} off",
             examples=[label, f"{label} on", f"turn off {label}", f"toggle {label}",
-                      f"is {label} on"]))
+                      f"is {label} on"] + DEVICE_ALIASES.get(f.id, []),
+            on_words=set(DEVICE_WORDS.get(f.id, ([], []))[0]),
+            off_words=set(DEVICE_WORDS.get(f.id, ([], []))[1])))
         covered |= {a for a in (tog, on, off) if a}
 
     # 3. every remaining game action

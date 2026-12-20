@@ -1,9 +1,11 @@
 """Phrasing regression guard on the independent evaluation set.
 
 tests/data/eval_set.json was written separately from the intent examples, by a
-writer who saw only the list of commands and readouts, not the code. "dev" was
-used for tuning; "test" was held out. The floors sit a little below the measured
-scores, so a change that makes understanding noticeably worse fails here.
+writer who saw only the list of commands and readouts, not the code. "dev" and
+then "test" were used for tuning; "fresh" was written later by a second writer
+and scored once before its chatter lines were looked at. The floors sit a little
+below the measured scores, so a change that makes understanding noticeably worse
+fails here.
 """
 
 import json
@@ -17,7 +19,7 @@ from scvc.intents import IntentEngine, make_embedder
 DATA = Path(__file__).parent / "data" / "eval_set.json"
 
 # split: (minimum accuracy, most chatter items allowed to act)
-FLOORS = {"dev": (0.94, 1), "test": (0.82, 3)}
+FLOORS = {"dev": (0.97, 0), "test": (0.95, 0), "fresh": (0.88, 1)}
 
 
 @pytest.fixture(scope="module")

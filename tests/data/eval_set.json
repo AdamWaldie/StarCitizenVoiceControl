@@ -3706,5 +3706,1949 @@
   "intent": "NONE",
   "expect": "unknown",
   "split": "test"
+ },
+ {
+  "text": "drop the wheels we're on final",
+  "intent": "landing_gear",
+  "expect": "v_deploy_landing_system",
+  "split": "fresh"
+ },
+ {
+  "text": "uh computer stow the landing gear",
+  "intent": "landing_gear",
+  "expect": "v_retract_landing_system",
+  "split": "fresh"
+ },
+ {
+  "text": "kick on the vtol jets",
+  "intent": "vtol",
+  "expect": "v_vtol_on",
+  "split": "fresh"
+ },
+ {
+  "text": "vtol status",
+  "intent": "vtol",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "switch me into decoupled flight please",
+  "intent": "decoupled",
+  "expect": "v_ifcs_vector_decoupling_on",
+  "split": "fresh"
+ },
+ {
+  "text": "back to coupled mode",
+  "intent": "decoupled",
+  "expect": "v_ifcs_vector_decoupling_off",
+  "split": "fresh"
+ },
+ {
+  "text": "disable grav comp",
+  "intent": "gravity_comp",
+  "expect": "v_ifcs_gravity_compensation_off",
+  "split": "fresh"
+ },
+ {
+  "text": "is gravity compensation running",
+  "intent": "gravity_comp",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "esp off",
+  "intent": "esp",
+  "expect": "v_ifcs_toggle_esp",
+  "split": "fresh"
+ },
+ {
+  "text": "flip enhanced stick precision",
+  "intent": "esp",
+  "expect": "v_ifcs_toggle_esp",
+  "split": "fresh"
+ },
+ {
+  "text": "put g safe back on",
+  "intent": "gsafe",
+  "expect": "v_ifcs_gsafe_on",
+  "split": "fresh"
+ },
+ {
+  "text": "kill the g force safety",
+  "intent": "gsafe",
+  "expect": "v_ifcs_gsafe_off",
+  "split": "fresh"
+ },
+ {
+  "text": "enable prox assist",
+  "intent": "proximity_assist",
+  "expect": "v_ifcs_proximity_assist_on",
+  "split": "fresh"
+ },
+ {
+  "text": "flip prox assist",
+  "intent": "proximity_assist",
+  "expect": "v_ifcs_proximity_assist_toggle",
+  "split": "fresh"
+ },
+ {
+  "text": "speed limiter off please",
+  "intent": "speed_limiter",
+  "expect": "v_ifcs_speed_limiter_off",
+  "split": "fresh"
+ },
+ {
+  "text": "engage the speed limiter",
+  "intent": "speed_limiter",
+  "expect": "v_ifcs_speed_limiter_on",
+  "split": "fresh"
+ },
+ {
+  "text": "bump the limiter up",
+  "intent": "speed_limiter_up",
+  "expect": "v_ifcs_speed_limiter_up",
+  "split": "fresh"
+ },
+ {
+  "text": "raise speed limit",
+  "intent": "speed_limiter_up",
+  "expect": "v_ifcs_speed_limiter_up",
+  "split": "fresh"
+ },
+ {
+  "text": "drop the speed limiter a notch",
+  "intent": "speed_limiter_down",
+  "expect": "v_ifcs_speed_limiter_down",
+  "split": "fresh"
+ },
+ {
+  "text": "lower the limiter",
+  "intent": "speed_limiter_down",
+  "expect": "v_ifcs_speed_limiter_down",
+  "split": "fresh"
+ },
+ {
+  "text": "computer engage stability assist",
+  "intent": "stability",
+  "expect": "v_ifcs_stability_on",
+  "split": "fresh"
+ },
+ {
+  "text": "could you switch stability assist off",
+  "intent": "stability",
+  "expect": "v_ifcs_stability_off",
+  "split": "fresh"
+ },
+ {
+  "text": "activate wind compensation",
+  "intent": "wind_comp",
+  "expect": "v_ifcs_wind_compensation_on",
+  "split": "fresh"
+ },
+ {
+  "text": "toggle wind comp",
+  "intent": "wind_comp",
+  "expect": "v_ifcs_wind_compensation_toggle",
+  "split": "fresh"
+ },
+ {
+  "text": "show me the advanced hud",
+  "intent": "advanced_hud",
+  "expect": "v_flight_advanced_hud_on",
+  "split": "fresh"
+ },
+ {
+  "text": "hide advanced hud",
+  "intent": "advanced_hud",
+  "expect": "v_flight_advanced_hud_off",
+  "split": "fresh"
+ },
+ {
+  "text": "computer go to nav mode",
+  "intent": "master_nav",
+  "expect": "v_master_mode_set_nav",
+  "split": "fresh"
+ },
+ {
+  "text": "navigation master mode",
+  "intent": "master_nav",
+  "expect": "v_master_mode_set_nav",
+  "split": "fresh"
+ },
+ {
+  "text": "drop to scm",
+  "intent": "master_scm",
+  "expect": "v_master_mode_set_scm",
+  "split": "fresh"
+ },
+ {
+  "text": "put us in combat master mode s c m",
+  "intent": "master_scm",
+  "expect": "v_master_mode_set_scm",
+  "split": "fresh"
+ },
+ {
+  "text": "flip to the other master mode",
+  "intent": "master_cycle",
+  "expect": "v_master_mode_cycle",
+  "split": "fresh"
+ },
+ {
+  "text": "rotate master mode",
+  "intent": "master_cycle",
+  "expect": "v_master_mode_cycle",
+  "split": "fresh"
+ },
+ {
+  "text": "we're aligned go quantum",
+  "intent": "quantum_engage",
+  "expect": "v_toggle_qdrive_engagement",
+  "split": "fresh"
+ },
+ {
+  "text": "initiate quantum travel now",
+  "intent": "quantum_engage",
+  "expect": "v_toggle_qdrive_engagement",
+  "split": "fresh"
+ },
+ {
+  "text": "spin her up flight ready",
+  "intent": "flight_ready",
+  "expect": "v_flightready",
+  "split": "fresh"
+ },
+ {
+  "text": "uh prep for takeoff flight ready",
+  "intent": "flight_ready",
+  "expect": "v_flightready",
+  "split": "fresh"
+ },
+ {
+  "text": "deploy the transformation please",
+  "intent": "transform",
+  "expect": "v_transform_deploy",
+  "split": "fresh"
+ },
+ {
+  "text": "switch configuration retract transform",
+  "intent": "transform",
+  "expect": "v_transform_retract",
+  "split": "fresh"
+ },
+ {
+  "text": "back to flight mode",
+  "intent": "mode_flight",
+  "expect": "v_set_flight_mode",
+  "split": "fresh"
+ },
+ {
+  "text": "set operator mode flight",
+  "intent": "mode_flight",
+  "expect": "v_set_flight_mode",
+  "split": "fresh"
+ },
+ {
+  "text": "weapons hot operator mode guns",
+  "intent": "mode_guns",
+  "expect": "v_set_guns_mode",
+  "split": "fresh"
+ },
+ {
+  "text": "switch over to weapons operator mode",
+  "intent": "mode_guns",
+  "expect": "v_set_guns_mode",
+  "split": "fresh"
+ },
+ {
+  "text": "go to scanning mode",
+  "intent": "mode_scan",
+  "expect": "v_set_scan_mode",
+  "split": "fresh"
+ },
+ {
+  "text": "computer scan mode please",
+  "intent": "mode_scan",
+  "expect": "v_set_scan_mode",
+  "split": "fresh"
+ },
+ {
+  "text": "operator mode quantum",
+  "intent": "mode_quantum",
+  "expect": "v_set_quantum_mode",
+  "split": "fresh"
+ },
+ {
+  "text": "let me pick a quantum destination switch to quantum mode",
+  "intent": "mode_quantum",
+  "expect": "v_set_quantum_mode",
+  "split": "fresh"
+ },
+ {
+  "text": "enter mining mode",
+  "intent": "mode_mining",
+  "expect": "v_set_mining_mode",
+  "split": "fresh"
+ },
+ {
+  "text": "time to mine switch to mining mode",
+  "intent": "mode_mining",
+  "expect": "v_set_mining_mode",
+  "split": "fresh"
+ },
+ {
+  "text": "salvage mode please",
+  "intent": "mode_salvage",
+  "expect": "v_set_salvage_mode",
+  "split": "fresh"
+ },
+ {
+  "text": "set operator to salvage",
+  "intent": "mode_salvage",
+  "expect": "v_set_salvage_mode",
+  "split": "fresh"
+ },
+ {
+  "text": "put us in refuel operator mode",
+  "intent": "mode_refuel",
+  "expect": "v_set_refuel_mode",
+  "split": "fresh"
+ },
+ {
+  "text": "switch into refueling mode",
+  "intent": "mode_refuel",
+  "expect": "v_set_refuel_mode",
+  "split": "fresh"
+ },
+ {
+  "text": "power up the ship",
+  "intent": "ship_power",
+  "expect": "v_power_set_on",
+  "split": "fresh"
+ },
+ {
+  "text": "kill all power to the ship",
+  "intent": "ship_power",
+  "expect": "v_power_set_off",
+  "split": "fresh"
+ },
+ {
+  "text": "raise shields",
+  "intent": "shield_power",
+  "expect": "v_power_set_shields_on",
+  "split": "fresh"
+ },
+ {
+  "text": "drop our shields",
+  "intent": "shield_power",
+  "expect": "v_power_set_shields_off",
+  "split": "fresh"
+ },
+ {
+  "text": "arm weapons",
+  "intent": "weapon_power",
+  "expect": "v_power_set_weapons_on",
+  "split": "fresh"
+ },
+ {
+  "text": "are the guns powered",
+  "intent": "weapon_power",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "light the engines up",
+  "intent": "thruster_power",
+  "expect": "v_power_set_thrusters_on",
+  "split": "fresh"
+ },
+ {
+  "text": "power down the thrusters",
+  "intent": "thruster_power",
+  "expect": "v_power_set_thrusters_off",
+  "split": "fresh"
+ },
+ {
+  "text": "hit the lights",
+  "intent": "lights",
+  "expect": "v_lights",
+  "split": "fresh"
+ },
+ {
+  "text": "external lights off please",
+  "intent": "lights",
+  "expect": "v_lights_off",
+  "split": "fresh"
+ },
+ {
+  "text": "gimme light amplification",
+  "intent": "night_vision",
+  "expect": "v_light_amplification_on",
+  "split": "fresh"
+ },
+ {
+  "text": "turn off light amp",
+  "intent": "night_vision",
+  "expect": "v_light_amplification_off",
+  "split": "fresh"
+ },
+ {
+  "text": "pop the doors open",
+  "intent": "doors",
+  "expect": "v_open_all_doors",
+  "split": "fresh"
+ },
+ {
+  "text": "shut every door on the ship",
+  "intent": "doors",
+  "expect": "v_close_all_doors",
+  "split": "fresh"
+ },
+ {
+  "text": "lock it down lock all doors",
+  "intent": "door_locks",
+  "expect": "v_lock_all_doors",
+  "split": "fresh"
+ },
+ {
+  "text": "unlock the doors please",
+  "intent": "door_locks",
+  "expect": "v_unlock_all_doors",
+  "split": "fresh"
+ },
+ {
+  "text": "lock the ports",
+  "intent": "port_locks",
+  "expect": "v_lock_all_ports",
+  "split": "fresh"
+ },
+ {
+  "text": "unlock all the ports",
+  "intent": "port_locks",
+  "expect": "v_unlock_all_ports",
+  "split": "fresh"
+ },
+ {
+  "text": "go fixed lock the gimbals",
+  "intent": "gimbals",
+  "expect": "v_weapon_gimbals_state_set_locked",
+  "split": "fresh"
+ },
+ {
+  "text": "unlock my gimbals",
+  "intent": "gimbals",
+  "expect": "v_weapon_gimbals_state_set_unlocked",
+  "split": "fresh"
+ },
+ {
+  "text": "stagger fire on",
+  "intent": "staggered_fire",
+  "expect": "v_weapon_staggered_fire_on",
+  "split": "fresh"
+ },
+ {
+  "text": "stop staggering the guns turn staggered fire off",
+  "intent": "staggered_fire",
+  "expect": "v_weapon_staggered_fire_off",
+  "split": "fresh"
+ },
+ {
+  "text": "hey uh ping tower for me",
+  "intent": "atc_request",
+  "expect": "v_atc_request",
+  "split": "fresh"
+ },
+ {
+  "text": "request landing clearance",
+  "intent": "atc_request",
+  "expect": "v_atc_request",
+  "split": "fresh"
+ },
+ {
+  "text": "request a loading area",
+  "intent": "atc_loading",
+  "expect": "v_atc_loading_area_request",
+  "split": "fresh"
+ },
+ {
+  "text": "ask atc for a cargo loading bay",
+  "intent": "atc_loading",
+  "expect": "v_atc_loading_area_request",
+  "split": "fresh"
+ },
+ {
+  "text": "ask the station for a docking port",
+  "intent": "docking_request",
+  "expect": "v_toggle_docking_request",
+  "split": "fresh"
+ },
+ {
+  "text": "uh send a dock request to the station",
+  "intent": "docking_request",
+  "expect": "v_toggle_docking_request",
+  "split": "fresh"
+ },
+ {
+  "text": "computer send a ping",
+  "intent": "ping",
+  "expect": "v_invoke_ping",
+  "split": "fresh"
+ },
+ {
+  "text": "send out a quick radar ping",
+  "intent": "ping",
+  "expect": "v_invoke_ping",
+  "split": "fresh"
+ },
+ {
+  "text": "full charge ping",
+  "intent": "ping_charged",
+  "expect": "v_invoke_ping",
+  "split": "fresh"
+ },
+ {
+  "text": "charge the ping all the way and release",
+  "intent": "ping_charged",
+  "expect": "v_invoke_ping",
+  "split": "fresh"
+ },
+ {
+  "text": "scan the target ahead",
+  "intent": "scan",
+  "expect": "v_scanning_trigger_scan",
+  "split": "fresh"
+ },
+ {
+  "text": "run a scan on that target",
+  "intent": "scan",
+  "expect": "v_scanning_trigger_scan",
+  "split": "fresh"
+ },
+ {
+  "text": "hail the contact",
+  "intent": "hail",
+  "expect": "v_target_hail",
+  "split": "fresh"
+ },
+ {
+  "text": "open a hail to the target",
+  "intent": "hail",
+  "expect": "v_target_hail",
+  "split": "fresh"
+ },
+ {
+  "text": "pull up mobi",
+  "intent": "mobiglas",
+  "expect": "mobiglas",
+  "split": "fresh"
+ },
+ {
+  "text": "open my mobiglas please",
+  "intent": "mobiglas",
+  "expect": "mobiglas",
+  "split": "fresh"
+ },
+ {
+  "text": "bring up the starmap please",
+  "intent": "starmap",
+  "expect": "v_starmap",
+  "split": "fresh"
+ },
+ {
+  "text": "show me the map",
+  "intent": "starmap",
+  "expect": "v_starmap",
+  "split": "fresh"
+ },
+ {
+  "text": "torch",
+  "intent": "flashlight",
+  "expect": "toggle_flashlight",
+  "split": "fresh"
+ },
+ {
+  "text": "toggle my torch",
+  "intent": "flashlight",
+  "expect": "toggle_flashlight",
+  "split": "fresh"
+ },
+ {
+  "text": "helmet on please",
+  "intent": "helmet",
+  "expect": "toggleEquipHelmet",
+  "split": "fresh"
+ },
+ {
+  "text": "take off the helmet",
+  "intent": "helmet",
+  "expect": "toggleEquipHelmet",
+  "split": "fresh"
+ },
+ {
+  "text": "visor wipe",
+  "intent": "visor_wipe",
+  "expect": "visor_wipe",
+  "split": "fresh"
+ },
+ {
+  "text": "clean my visor off",
+  "intent": "visor_wipe",
+  "expect": "visor_wipe",
+  "split": "fresh"
+ },
+ {
+  "text": "recentre my tracker",
+  "intent": "recenter_view",
+  "expect": "headtrack_recenter_device",
+  "split": "fresh"
+ },
+ {
+  "text": "reset my head tracker view",
+  "intent": "recenter_view",
+  "expect": "headtrack_recenter_device",
+  "split": "fresh"
+ },
+ {
+  "text": "give a friendly wave",
+  "intent": "emote_wave",
+  "expect": "emote_wave",
+  "split": "fresh"
+ },
+ {
+  "text": "do a wave",
+  "intent": "emote_wave",
+  "expect": "emote_wave",
+  "split": "fresh"
+ },
+ {
+  "text": "snap a salute",
+  "intent": "emote_salute",
+  "expect": "emote_salute",
+  "split": "fresh"
+ },
+ {
+  "text": "salute the captain",
+  "intent": "emote_salute",
+  "expect": "emote_salute",
+  "split": "fresh"
+ },
+ {
+  "text": "dance for me",
+  "intent": "emote_dance",
+  "expect": "emote_dance",
+  "split": "fresh"
+ },
+ {
+  "text": "show us your dance moves",
+  "intent": "emote_dance",
+  "expect": "emote_dance",
+  "split": "fresh"
+ },
+ {
+  "text": "bail out of the ship eject",
+  "intent": "eject",
+  "expect": "v_eject",
+  "split": "fresh"
+ },
+ {
+  "text": "eject now",
+  "intent": "eject",
+  "expect": "v_eject",
+  "split": "fresh"
+ },
+ {
+  "text": "emergency exit now get me out",
+  "intent": "emergency_exit",
+  "expect": "v_emergency_exit",
+  "split": "fresh"
+ },
+ {
+  "text": "get me out of this seat now emergency exit",
+  "intent": "emergency_exit",
+  "expect": "v_emergency_exit",
+  "split": "fresh"
+ },
+ {
+  "text": "throw out the volatile cargo",
+  "intent": "jettison_cargo",
+  "expect": "v_jettison_volatile_cargo",
+  "split": "fresh"
+ },
+ {
+  "text": "jettison the volatiles before they blow",
+  "intent": "jettison_cargo",
+  "expect": "v_jettison_volatile_cargo",
+  "split": "fresh"
+ },
+ {
+  "text": "computer how are we looking",
+  "intent": "q_status",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "give me a status update",
+  "intent": "q_status",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "how much hydrogen do we have left",
+  "intent": "q_fuel",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "fuel check",
+  "intent": "q_fuel",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "q fuel level",
+  "intent": "q_quantum_fuel",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "do we have enough quantum fuel",
+  "intent": "q_quantum_fuel",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "shield status please",
+  "intent": "q_shields",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "shield report",
+  "intent": "q_shields",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "computer what is hull integrity at",
+  "intent": "q_hull",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "how much hull do we have left",
+  "intent": "q_hull",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "what speed are we doing",
+  "intent": "q_speed",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "current velocity",
+  "intent": "q_speed",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "what is our altitude",
+  "intent": "q_altitude",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "altitude check",
+  "intent": "q_altitude",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "what heading are we on",
+  "intent": "q_heading",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "heading check",
+  "intent": "q_heading",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "is the quantum drive spooled up and ready",
+  "intent": "q_quantum",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "is the quantum drive ready to go",
+  "intent": "q_quantum",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "where are we right now",
+  "intent": "q_location",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "what's our current location",
+  "intent": "q_location",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "how many credits do i have",
+  "intent": "q_credits",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "check my wallet balance",
+  "intent": "q_credits",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "do i have a crimestat",
+  "intent": "q_crimestat",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "am i wanted right now",
+  "intent": "q_crimestat",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "what are my vitals",
+  "intent": "q_vitals",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "vitals check",
+  "intent": "q_vitals",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "how much oxygen have i got",
+  "intent": "q_oxygen",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "o two status",
+  "intent": "q_oxygen",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "what's my current mission",
+  "intent": "q_contract",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "remind me what the contract objective is",
+  "intent": "q_contract",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "how many countermeasures are left",
+  "intent": "q_countermeasures",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "countermeasure count",
+  "intent": "q_countermeasures",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "weapons status",
+  "intent": "q_weapons",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "what guns have we got online",
+  "intent": "q_weapons",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "power status report",
+  "intent": "q_power",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "how's the power distribution looking",
+  "intent": "q_power",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "which flight assists are on",
+  "intent": "q_assists",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "read me the assist settings",
+  "intent": "q_assists",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "boost remaining",
+  "intent": "q_boost",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "afterburner fuel left",
+  "intent": "q_boost",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "are there any warnings",
+  "intent": "q_warnings",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "what are the alerts right now",
+  "intent": "q_warnings",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "what's my frame rate",
+  "intent": "q_performance",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "how's the game performing fps wise",
+  "intent": "q_performance",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "yep do it",
+  "intent": "confirm",
+  "expect": "confirm",
+  "split": "fresh"
+ },
+ {
+  "text": "confirmed go ahead",
+  "intent": "confirm",
+  "expect": "confirm",
+  "split": "fresh"
+ },
+ {
+  "text": "scratch that",
+  "intent": "cancel",
+  "expect": "cancel",
+  "split": "fresh"
+ },
+ {
+  "text": "no cancel it",
+  "intent": "cancel",
+  "expect": "cancel",
+  "split": "fresh"
+ },
+ {
+  "text": "say that again",
+  "intent": "repeat",
+  "expect": "repeat",
+  "split": "fresh"
+ },
+ {
+  "text": "sorry what was that repeat please",
+  "intent": "repeat",
+  "expect": "repeat",
+  "split": "fresh"
+ },
+ {
+  "text": "what commands are available",
+  "intent": "help",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "how do i use this voice thing",
+  "intent": "help",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "heart rate please",
+  "intent": "f_heart_rate",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "heart rate readout",
+  "intent": "f_heart_rate",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "shield level percentage",
+  "intent": "f_shields",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "current shield level percent",
+  "intent": "f_shields",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "are my guns on stagger fire",
+  "intent": "f_wpn_stagger",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "stagger fire setting",
+  "intent": "f_wpn_stagger",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "recenter the vr headset",
+  "intent": "g_hmd_recenter",
+  "expect": "hmd_recenter",
+  "split": "fresh"
+ },
+ {
+  "text": "re center the headset view",
+  "intent": "g_hmd_recenter",
+  "expect": "hmd_recenter",
+  "split": "fresh"
+ },
+ {
+  "text": "g force reading",
+  "intent": "f_g_current",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "how many gees right now",
+  "intent": "f_g_current",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "look bored",
+  "intent": "g_emote_bored",
+  "expect": "emote_bored",
+  "split": "fresh"
+ },
+ {
+  "text": "bored emote please",
+  "intent": "g_emote_bored",
+  "expect": "emote_bored",
+  "split": "fresh"
+ },
+ {
+  "text": "is prox assist enabled right now",
+  "intent": "f_ifcs_prox_assist",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "proximity assist reading",
+  "intent": "f_ifcs_prox_assist",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "are we inside armistice",
+  "intent": "f_armistice_zone",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "can i shoot here or is this armistice",
+  "intent": "f_armistice_zone",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "gasp in surprise",
+  "intent": "g_emote_gasp",
+  "expect": "emote_gasp",
+  "split": "fresh"
+ },
+ {
+  "text": "do a shocked gasp",
+  "intent": "g_emote_gasp",
+  "expect": "emote_gasp",
+  "split": "fresh"
+ },
+ {
+  "text": "is the ship landed",
+  "intent": "f_is_landed",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "are we landed yet",
+  "intent": "f_is_landed",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "swap lead and lag pips",
+  "intent": "d_wpn_lag_pip",
+  "expect": "v_weapon_pip_toggle_lead_lag",
+  "split": "fresh"
+ },
+ {
+  "text": "lead pips please",
+  "intent": "d_wpn_lag_pip",
+  "expect": "v_weapon_pip_toggle_lead_lag",
+  "split": "fresh"
+ },
+ {
+  "text": "cooler power state",
+  "intent": "f_pwr_coolers",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "are my coolers on",
+  "intent": "f_pwr_coolers",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "how much boost output right now",
+  "intent": "f_boost_output",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "what's the boost output at",
+  "intent": "f_boost_output",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "is cruise engaged",
+  "intent": "f_ifcs_cruise",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "cruise control readout",
+  "intent": "f_ifcs_cruise",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "what weapon preset am i using",
+  "intent": "f_wpn_preset_name",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "what loadout preset am i on",
+  "intent": "f_wpn_preset_name",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "how many decoys left",
+  "intent": "f_wpn_decoys",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "decoy charge count",
+  "intent": "f_wpn_decoys",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "what's the transformation state",
+  "intent": "f_transformation",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "is the ship transformed",
+  "intent": "f_transformation",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "what class of vehicle is this",
+  "intent": "f_veh_class",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "vehicle class readout",
+  "intent": "f_veh_class",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "what's the speed limiter set to",
+  "intent": "f_ifcs_speed_limiter",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "current speed limiter value",
+  "intent": "f_ifcs_speed_limiter",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "do the chicken",
+  "intent": "g_emote_chicken",
+  "expect": "emote_chicken",
+  "split": "fresh"
+ },
+ {
+  "text": "do the chicken dance thing",
+  "intent": "g_emote_chicken",
+  "expect": "emote_chicken",
+  "split": "fresh"
+ },
+ {
+  "text": "noise charges remaining",
+  "intent": "f_wpn_noise",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "how many noise flares do we have",
+  "intent": "f_wpn_noise",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "landing gear readout",
+  "intent": "f_gear",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "is the undercarriage deployed",
+  "intent": "f_gear",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "do a crying emote",
+  "intent": "g_emote_cry",
+  "expect": "emote_cry",
+  "split": "fresh"
+ },
+ {
+  "text": "start crying",
+  "intent": "g_emote_cry",
+  "expect": "emote_cry",
+  "split": "fresh"
+ },
+ {
+  "text": "is the advanced scm hud enabled",
+  "intent": "f_hud_adv_scm",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "advanced hud in scm status",
+  "intent": "f_hud_adv_scm",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "are the sensors powered up",
+  "intent": "f_pwr_sensors",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "sensor power status",
+  "intent": "f_pwr_sensors",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "hold up wait emote",
+  "intent": "g_emote_wait",
+  "expect": "emote_wait",
+  "split": "fresh"
+ },
+ {
+  "text": "do the hold on gesture emote",
+  "intent": "g_emote_wait",
+  "expect": "emote_wait",
+  "split": "fresh"
+ },
+ {
+  "text": "look menacing threaten them",
+  "intent": "g_emote_threaten",
+  "expect": "emote_threaten",
+  "split": "fresh"
+ },
+ {
+  "text": "do the threatening emote at them",
+  "intent": "g_emote_threaten",
+  "expect": "emote_threaten",
+  "split": "fresh"
+ },
+ {
+  "text": "focus right salvage head",
+  "intent": "g_v_salvage_focus_right",
+  "expect": "v_salvage_focus_right",
+  "split": "fresh"
+ },
+ {
+  "text": "shift salvage focus to the right head",
+  "intent": "g_v_salvage_focus_right",
+  "expect": "v_salvage_focus_right",
+  "split": "fresh"
+ },
+ {
+  "text": "use mining module three",
+  "intent": "g_v_mining_use_consumable3",
+  "expect": "v_mining_use_consumable3",
+  "split": "fresh"
+ },
+ {
+  "text": "activate consumable slot 3",
+  "intent": "g_v_mining_use_consumable3",
+  "expect": "v_mining_use_consumable3",
+  "split": "fresh"
+ },
+ {
+  "text": "flex those arms",
+  "intent": "g_emote_flex",
+  "expect": "emote_flex",
+  "split": "fresh"
+ },
+ {
+  "text": "show off the muscles flex emote",
+  "intent": "g_emote_flex",
+  "expect": "emote_flex",
+  "split": "fresh"
+ },
+ {
+  "text": "reset the max g meter",
+  "intent": "g_v_ifcs_reset_gmeter_max",
+  "expect": "v_ifcs_reset_gmeter_max",
+  "split": "fresh"
+ },
+ {
+  "text": "clear peak g reading",
+  "intent": "g_v_ifcs_reset_gmeter_max",
+  "expect": "v_ifcs_reset_gmeter_max",
+  "split": "fresh"
+ },
+ {
+  "text": "single pip mode",
+  "intent": "g_v_weapon_pip_combination_type_set_single",
+  "expect": "v_weapon_pip_combination_type_set_single",
+  "split": "fresh"
+ },
+ {
+  "text": "combine pips into a single pip",
+  "intent": "g_v_weapon_pip_combination_type_set_single",
+  "expect": "v_weapon_pip_combination_type_set_single",
+  "split": "fresh"
+ },
+ {
+  "text": "switch mining laser type",
+  "intent": "g_v_toggle_mining_laser_type",
+  "expect": "v_toggle_mining_laser_type",
+  "split": "fresh"
+ },
+ {
+  "text": "swap between fracture and extraction laser",
+  "intent": "g_v_toggle_mining_laser_type",
+  "expect": "v_toggle_mining_laser_type",
+  "split": "fresh"
+ },
+ {
+  "text": "is the grav gen powered",
+  "intent": "f_pwr_gravity_gen",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "gravity generator status",
+  "intent": "f_pwr_gravity_gen",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "are we critically low on boost reserves",
+  "intent": "f_boost_critical",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "is my boost running critically low",
+  "intent": "f_boost_critical",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "emote clap",
+  "intent": "g_emote_clap",
+  "expect": "emote_clap",
+  "split": "fresh"
+ },
+ {
+  "text": "give a round of applause",
+  "intent": "g_emote_clap",
+  "expect": "emote_clap",
+  "split": "fresh"
+ },
+ {
+  "text": "course prediction enabled",
+  "intent": "f_course_prediction",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "is the course predictor showing",
+  "intent": "f_course_prediction",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "proximity annunciator status",
+  "intent": "f_ann_prox",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "is the proximity warning light lit",
+  "intent": "f_ann_prox",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "cycle the right salvage modifier",
+  "intent": "g_v_salvage_cycle_modifiers_right",
+  "expect": "v_salvage_cycle_modifiers_right",
+  "split": "fresh"
+ },
+ {
+  "text": "cycle modifiers right salvage",
+  "intent": "g_v_salvage_cycle_modifiers_right",
+  "expect": "v_salvage_cycle_modifiers_right",
+  "split": "fresh"
+ },
+ {
+  "text": "is cockpit light amplification on",
+  "intent": "f_flight_light_amp",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "light amp status",
+  "intent": "f_flight_light_amp",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "bow to them",
+  "intent": "g_emote_bow",
+  "expect": "emote_bow",
+  "split": "fresh"
+ },
+ {
+  "text": "bow emote please",
+  "intent": "g_emote_bow",
+  "expect": "emote_bow",
+  "split": "fresh"
+ },
+ {
+  "text": "does spacebrake use boost",
+  "intent": "f_ifcs_spacebrake_boost",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "is spacebrake boost enabled",
+  "intent": "f_ifcs_spacebrake_boost",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "do the failure gesture",
+  "intent": "g_emote_failure",
+  "expect": "emote_failure",
+  "split": "fresh"
+ },
+ {
+  "text": "do the facepalm fail emote",
+  "intent": "g_emote_failure",
+  "expect": "emote_failure",
+  "split": "fresh"
+ },
+ {
+  "text": "blood oxygen level",
+  "intent": "f_oxygen",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "blood o two",
+  "intent": "f_oxygen",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "emote come over here",
+  "intent": "g_emote_come",
+  "expect": "emote_come",
+  "split": "fresh"
+ },
+ {
+  "text": "wave them over",
+  "intent": "g_emote_come",
+  "expect": "emote_come",
+  "split": "fresh"
+ },
+ {
+  "text": "quantum spool status",
+  "intent": "f_qt_spool",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "quantum spool percentage",
+  "intent": "f_qt_spool",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "is stability assist enabled",
+  "intent": "f_ifcs_stability",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "coupled flight readout",
+  "intent": "f_ifcs_coupled",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "is ifcs in decoupled right now",
+  "intent": "f_ifcs_coupled",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "stability assist state",
+  "intent": "f_ifcs_stability",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "emote flirt",
+  "intent": "g_emote_flirt",
+  "expect": "emote_flirt",
+  "split": "fresh"
+ },
+ {
+  "text": "do the flirty emote",
+  "intent": "g_emote_flirt",
+  "expect": "emote_flirt",
+  "split": "fresh"
+ },
+ {
+  "text": "make the throttle sticky",
+  "intent": "g_v_ifcs_throttle_set_sticky",
+  "expect": "v_ifcs_throttle_set_sticky",
+  "split": "fresh"
+ },
+ {
+  "text": "sticky throttle mode please",
+  "intent": "g_v_ifcs_throttle_set_sticky",
+  "expect": "v_ifcs_throttle_set_sticky",
+  "split": "fresh"
+ },
+ {
+  "text": "where is the quantum route plotted to",
+  "intent": "f_qt_dest",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "what's my quantum destination",
+  "intent": "f_qt_dest",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "what's my crime stat level",
+  "intent": "f_crime_stat",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "crime stat readout",
+  "intent": "f_crime_stat",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "recenter the salvage gimbal",
+  "intent": "g_v_salvage_reset_gimbal",
+  "expect": "v_salvage_reset_gimbal",
+  "split": "fresh"
+ },
+ {
+  "text": "center the salvage heads back up",
+  "intent": "g_v_salvage_reset_gimbal",
+  "expect": "v_salvage_reset_gimbal",
+  "split": "fresh"
+ },
+ {
+  "text": "cheer emote please",
+  "intent": "g_emote_cheer",
+  "expect": "emote_cheer",
+  "split": "fresh"
+ },
+ {
+  "text": "do a victory cheer",
+  "intent": "g_emote_cheer",
+  "expect": "emote_cheer",
+  "split": "fresh"
+ },
+ {
+  "text": "are the vtol thrusters engaged",
+  "intent": "f_vtol",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "vtol thruster readout",
+  "intent": "f_vtol",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "mining consumable 2",
+  "intent": "g_v_mining_use_consumable2",
+  "expect": "v_mining_use_consumable2",
+  "split": "fresh"
+ },
+ {
+  "text": "fire off mining module two",
+  "intent": "g_v_mining_use_consumable2",
+  "expect": "v_mining_use_consumable2",
+  "split": "fresh"
+ },
+ {
+  "text": "jump into remote turret three",
+  "intent": "g_v_enter_remote_turret_3",
+  "expect": "v_enter_remote_turret_3",
+  "split": "fresh"
+ },
+ {
+  "text": "take remote turret 3",
+  "intent": "g_v_enter_remote_turret_3",
+  "expect": "v_enter_remote_turret_3",
+  "split": "fresh"
+ },
+ {
+  "text": "are engines powered",
+  "intent": "f_pwr_engines",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "engine power status",
+  "intent": "f_pwr_engines",
+  "expect": "speak",
+  "split": "fresh"
+ },
+ {
+  "text": "precision lines on",
+  "intent": "d_wpn_prec_lines",
+  "expect": "v_weapon_pip_prec_line_on",
+  "split": "fresh"
+ },
+ {
+  "text": "hide the precision aiming lines",
+  "intent": "d_wpn_prec_lines",
+  "expect": "v_weapon_pip_prec_line_off",
+  "split": "fresh"
+ },
+ {
+  "text": "blah blah emote",
+  "intent": "g_emote_blah",
+  "expect": "emote_blah",
+  "split": "fresh"
+ },
+ {
+  "text": "do the blah blah talking emote",
+  "intent": "g_emote_blah",
+  "expect": "emote_blah",
+  "split": "fresh"
+ },
+ {
+  "text": "the door on my hercules is bugged again",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "fresh"
+ },
+ {
+  "text": "those landing lights at lorville are so bright",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "fresh"
+ },
+ {
+  "text": "quantum travel takes forever in this patch",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "fresh"
+ },
+ {
+  "text": "i left my ship's doors open at the outpost lol",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "fresh"
+ },
+ {
+  "text": "did you remember to lock your ship last night",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "fresh"
+ },
+ {
+  "text": "my shields got melted by that vanguard",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "fresh"
+ },
+ {
+  "text": "he said his engines were smoking",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "fresh"
+ },
+ {
+  "text": "you should power down before they spot you on radar dude",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "fresh"
+ },
+ {
+  "text": "i'd never fly decoupled in atmo",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "fresh"
+ },
+ {
+  "text": "whoever turned on the lights in the hangar thanks",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "fresh"
+ },
+ {
+  "text": "can you send me the coordinates",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "fresh"
+ },
+ {
+  "text": "which station are you docking at",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "fresh"
+ },
+ {
+  "text": "are you guys mining or salvaging tonight",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "fresh"
+ },
+ {
+  "text": "nah i'm not going quantum with you guys this time",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "fresh"
+ },
+ {
+  "text": "my scanner kept pinging nothing all day",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "fresh"
+ },
+ {
+  "text": "how much fuel did the refuel ship give you",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "fresh"
+ },
+ {
+  "text": "lol your landing gear clipped through the pad",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "fresh"
+ },
+ {
+  "text": "dude eject is broken on that ship",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "fresh"
+ },
+ {
+  "text": "i miss the old flight model",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "fresh"
+ },
+ {
+  "text": "so who's flying and who's on guns",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "fresh"
+ },
+ {
+  "text": "bring a medgun next time",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "fresh"
+ },
+ {
+  "text": "we should check out the new salvage contracts",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "fresh"
+ },
+ {
+  "text": "my helmet keeps disappearing in the elevator",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "fresh"
+ },
+ {
+  "text": "the starmap ui is so confusing",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "fresh"
+ },
+ {
+  "text": "that ship is a flying brick",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "fresh"
+ },
+ {
+  "text": "yeah my mobiglas froze earlier",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "fresh"
+ },
+ {
+  "text": "turret three guy are you awake",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "fresh"
+ },
+ {
+  "text": "are you on comms",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "fresh"
+ },
+ {
+  "text": "can you hear the alarm on your end",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "fresh"
+ },
+ {
+  "text": "nice landing man",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "fresh"
+ },
+ {
+  "text": "was that your hornet that blew up",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "fresh"
+ },
+ {
+  "text": "i think the cops are chasing us",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "fresh"
+ },
+ {
+  "text": "hold on i'm reading the patch notes",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "fresh"
+ },
+ {
+  "text": "dang i forgot to buy ammo",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "fresh"
+ },
+ {
+  "text": "we need to wait for the rest of the org",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "fresh"
+ },
+ {
+  "text": "is anyone else stuck in the elevator",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "fresh"
+ },
+ {
+  "text": "how do you guys like the new hud",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "fresh"
+ },
+ {
+  "text": "the gravity on this moon is weird",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "fresh"
+ },
+ {
+  "text": "tell him to stop dancing in the hangar",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "fresh"
+ },
+ {
+  "text": "your ship lights look cool from here",
+  "intent": "NONE",
+  "expect": "unknown",
+  "split": "fresh"
  }
 ]
