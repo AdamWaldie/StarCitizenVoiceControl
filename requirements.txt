@@ -12,3 +12,4 @@ pyttsx3>=2.98
 # optional, uncomment what you use:
 # piper-tts>=1.3      # nicer local neural voice (tts = "piper")
 # pygame-ce>=2.5      # HOTAS/joystick button as push-to-talk
+# sherpa-onnx>=1.10   # Parakeet speech-to-text (stt_engine = "parakeet")

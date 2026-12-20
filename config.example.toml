@@ -20,12 +20,17 @@ ptt_joystick_button = 0
 # mic_device = "Headset"   # name fragment or index; default system mic
 
 # ---- speech to text -----------------------------------------------------
-# tiny.en ~0.3s, base.en ~0.6s, small.en ~1.5s per command on 2 cores.
-stt_model = "base.en"
+# Benchmarked on 16 noisy commands (2 cores): whisper tiny.en 16/16 at ~0.29s,
+# base.en 14/16 at ~0.66s, parakeet 16/16 at ~0.21s but a 630 MB model.
+stt_engine = "whisper"   # whisper | parakeet
+stt_model = "tiny.en"    # whisper model: tiny.en, base.en, small.en
 stt_threads = 2
+# parakeet_model_dir = "C:/models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8"
 
 # ---- understanding ------------------------------------------------------
 embedder = "auto"        # auto | model2vec | ngram (no download, less clever)
+coverage = true          # also generate voice commands for EVERY game action and
+                         # a readout for every telemetry field (see README)
 threshold = 0.45         # raise if it acts on things you didn't mean
 # intents_file = "my_intents.toml"   # your own phrasings / extra intents
 

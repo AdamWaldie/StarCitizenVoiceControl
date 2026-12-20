@@ -18,8 +18,8 @@ Hold a key, speak naturally, let go:
 ```
  hold key ─► mic (only while held) ─► Whisper (local) ─► text
                                                           │
-           intent engine: nearest meaning among ~375 example phrases
-           + on/off detection + live ship state ("already down")
+   intent engine: nearest meaning among ~1,070 example phrases covering
+   every game action and telemetry field, + on/off + live ship state
                                                           │
             ┌─────────────────────────────────────────────┴───┐
             ▼                                                 ▼
@@ -35,9 +35,20 @@ Hold a key, speak naturally, let go:
   listed. On/off is decided separately, and the live telemetry is used to turn
   "landing gear" into the right direction and to skip commands that would do
   nothing.
+- **Everything the API offers is reachable.** On top of ~80 hand-written intents,
+  the service generates the rest from two official sources: the SDK's **field
+  catalog** (one readout for each of its 124 voice-usable telemetry fields, and an
+  on/off control for each field an action mirrors, such as cruise control, IFCS core
+  or the weapon pip settings) and the game's **live action list** (every remaining
+  action, phrased from its name; `x_on/x_off/x_toggle` families become one
+  control). 190 of the 191 actions in the current build are reachable; the
+  exception, `v_self_destruct`, is blocked on purpose. When a game patch adds actions, they
+  get voice commands the next time the service connects. Hand-written intents win
+  any near tie.
 - **Speech to text** is [faster-whisper](https://github.com/SYSTRAN/faster-whisper)
-  `base.en`, int8 on 2 CPU threads, primed with ship vocabulary
-  (VTOL, SCM, mobiGlas…). It runs once, after you release the key.
+  `tiny.en`, int8 on 2 CPU threads, primed with ship vocabulary
+  (VTOL, SCM, mobiGlas, IFCS…). It runs once, after you release the key.
+  [Parakeet](https://k2-fsa.github.io/sherpa/onnx/) is an option (see below).
 - **Telemetry** uses the official CIG `.proto` files, compiled in memory at start.
   By default the service fetches **one frame per command** instead of holding a
   20 Hz stream open, so it costs nothing between commands.
@@ -50,10 +61,27 @@ Measured on a 4-core cloud VM against a mock game streaming at 20 Hz:
 |---|---|
 | Idle CPU (default, on-demand telemetry) | **0.07 % of one core** |
 | Idle CPU with callouts on (continuous stream) | 1.3 % of one core |
-| Intent matching | 0.6 ms per command |
+| Intent matching (287 intents) | 0.75 ms per command |
 | Telemetry fetch + action | 10–65 ms |
-| Speech to text, `base.en`, 2 threads | ~0.6 s per 1–2 s command (`tiny.en`: ~0.35 s) |
-| Memory | ~200 MB before Whisper, plus ~150 MB for `base.en` |
+| Speech to text, `tiny.en`, 2 threads | ~0.3 s per command |
+| Memory | ~200 MB before Whisper, plus ~75 MB for `tiny.en` |
+
+### Why these speech-to-text defaults
+
+Five local engines, 16 synthesized commands with background noise added, scored on
+whether the final action or readout was right (2 CPU threads):
+
+| Engine | Median latency | Correct | Notes |
+|---|---|---|---|
+| **Whisper tiny.en** + ship-vocabulary prompt | **286 ms** | **16/16** | default, 75 MB |
+| Whisper base.en + prompt | 661 ms | 14/16 | heard "NAV" as "an AV" |
+| Moonshine tiny | 117 ms | 12/16 | can't be primed: "veto" for VTOL, "citrippe" for sitrep |
+| Moonshine base | 154 ms | 12/16 | same jargon misses |
+| Parakeet TDT 0.6B int8 | 211 ms | 16/16 | 630 MB model, much more RAM |
+
+Ship jargon decides it: an engine that can't be primed with vocabulary mishears
+VTOL, SCM and sitrep. Set `stt_engine = "parakeet"` if you have RAM to spare and
+want it a little faster. These are synthetic voices; tell us how your own voice fares.
 
 A desktop CPU will be faster than this VM. Between commands nothing runs: the
 microphone is closed and Whisper is idle.
@@ -71,7 +99,7 @@ microphone is closed and Whisper is idle.
    .venv\Scripts\pip install -r requirements.txt
    ```
 
-   On the first run it downloads the Whisper model (~150 MB) and the intent
+   On the first run it downloads the Whisper model (~75 MB) and the intent
    model (~30 MB) from Hugging Face; after that it works offline.
 3. **In the game:** *Options → Comms, FOIP, VR & Head Tracking*:
    - **Game Telemetry**: Yes
@@ -97,7 +125,9 @@ intents), `-v` (shows how each phrase was matched).
 
 ## What you can say
 
-Phrasing is free; these are examples.
+Everything the game's Telemetry API offers. Phrasing is free; these are examples
+of the hand-written intents, and `--list-actions` shows every action with whether
+it is hand-written (`voice`) or generated (`auto`).
 
 | Area | Examples |
 |---|---|
@@ -112,6 +142,13 @@ Phrasing is free; these are examples.
 | Meta | confirm, cancel, say again, what can you do |
 
 Ask about any device ("is my gear down?", "are the doors locked?") to hear its state.
+
+Beyond these, every catalog field answers by name: "what's my heart rate",
+"radar altitude", "how's my front shield", "quantum spool", "packet loss",
+"have I landed", "what star system are we in"… And every other game action works
+by saying what it does: "focus the salvage beam left", "increase the tractor beam
+distance", "use mining consumable one", "take a bow", "turn on cruise control".
+If you ask to change something the API can only read, it tells you so.
 
 ### Add your own phrasings
 
@@ -186,3 +223,7 @@ This project's own code has no licence file yet; the repository owner chooses on
 The files in `scvc/proto/` are unmodified copies from the official Star Citizen
 SDK, © Cloud Imperium Games, under the Star Citizen Developer Terms and Licence;
 see [`scvc/proto/NOTICE.md`](scvc/proto/NOTICE.md).
+`scvc/data/known_actions.toml` lists the actions the game advertised in PTU
+5.0.205, as published by the community project
+[zolij/verse-data-gateway](https://github.com/zolij/verse-data-gateway)
+(Apache-2.0). It is only used until the live game answers.

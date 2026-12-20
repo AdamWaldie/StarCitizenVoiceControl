@@ -30,6 +30,20 @@ class VoiceService:
         self.confirm_seconds = confirm_seconds
         self.on_demand = on_demand
         self._pending: tuple[Result, float] | None = None
+        self._synced = False
+
+    def sync_actions(self) -> None:
+        """Once the game answers, regenerate coverage from its real action list,
+        so actions added in a later game build get voice commands automatically."""
+        if self._synced or self.client is None:
+            return
+        live = self.client.list_actions()
+        if not live:
+            return
+        self._synced = True
+        actions = {n: {"category": a.category, "holdable": a.holdable} for n, a in live.items()}
+        n = self.engine.add_coverage(actions)
+        log.info("game offers %d actions; %d generated intents", len(actions), n)
 
     # -----------------------------------------------------------------------
     def handle_text(self, text: str) -> str:
@@ -37,6 +51,7 @@ class VoiceService:
         if self.client is not None and self.on_demand:
             self.client.snapshot()  # one fresh frame (<= one stream interval)
         frame = self.client.latest if self.client is not None else None
+        self.sync_actions()
         r = self.engine.parse(text, frame)
         log.info("heard %r -> %s %s (%.2f)", text, r.kind, r.action or r.intent or "", r.score)
         reply = self._dispatch(r)

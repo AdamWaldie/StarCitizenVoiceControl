@@ -20,10 +20,13 @@ class Config:
     ptt_joystick_button: int = 0
     mic_device: str | int | None = None
     # speech to text
-    stt_model: str = "base.en"      # tiny.en is faster, small.en more accurate
+    stt_engine: str = "whisper"     # whisper | parakeet
+    stt_model: str = "tiny.en"      # whisper model: tiny.en (fast), base.en, small.en
     stt_threads: int = 2
+    parakeet_model_dir: str = ""    # folder of sherpa-onnx parakeet int8 model
     # intent
     embedder: str = "auto"          # auto | model2vec | ngram
+    coverage: bool = True           # voice access to every API action and field
     threshold: float = 0.45
     intents_file: str = ""          # extra/override intents TOML
     # speech out

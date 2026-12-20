@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from typing import Callable, Optional
 
+from . import catalog
 from .telemetry import pb
 
 DEPLOY = pb.VehicleComponentDeploymentState
@@ -176,9 +177,33 @@ STATES: dict[str, Callable] = {
 
 
 def device_state(name: str | None, frame) -> Optional[bool]:
-    if not name or name not in STATES:
+    if not name:
+        return None
+    if name.startswith("field:"):
+        f = _catalog().get(name[6:])
+        return catalog.as_bool(f, frame) if f is not None else None
+    if name not in STATES:
         return None
     return STATES[name](frame)
+
+
+_CATALOG = None
+
+
+def _catalog():
+    global _CATALOG
+    if _CATALOG is None:
+        _CATALOG = catalog.load()
+    return _CATALOG
+
+
+def answer_field(field_id: str | None, frame) -> str:
+    f = _catalog().get(field_id or "")
+    if f is None:
+        return "I don't have that readout."
+    if frame is None:
+        return NO_DATA
+    return catalog.say(f, frame)
 
 
 # ---------------------------------------------------------------- queries ----

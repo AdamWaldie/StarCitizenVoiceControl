@@ -66,6 +66,8 @@ def main(argv: list[str] | None = None) -> int:
         extra = IntentEngine.load(cfg.intents_file, embedder=engine.embedder)
         merged = {**engine.intents, **extra.intents}
         engine = IntentEngine(list(merged.values()), embedder=engine.embedder, threshold=cfg.threshold)
+    if cfg.coverage:
+        engine.add_coverage()
     log.info("%d intents ready in %.1fs (%s)", len(engine.intents), time.perf_counter() - t0,
              type(engine.embedder).__name__)
 
@@ -84,6 +86,8 @@ def main(argv: list[str] | None = None) -> int:
     from .service import VoiceService
     svc = VoiceService(engine, client, speaker, ack=cfg.ack, dry_run=cfg.dry_run,
                        confirm_seconds=cfg.confirm_seconds, on_demand=not continuous)
+    if cfg.coverage and client.latest is not None:
+        svc.sync_actions()
     if cfg.dry_run:
         log.info("dry run: game actions will NOT be sent")
 
@@ -110,9 +114,9 @@ def _text_loop(svc) -> int:
 
 
 def _voice_loop(svc, cfg, log) -> int:
-    from .speech_in import PushToTalk, Transcriber
+    from .speech_in import PushToTalk, make_transcriber
 
-    stt = Transcriber(cfg.stt_model, cfg.stt_threads)
+    stt = make_transcriber(cfg.stt_engine, cfg.stt_model, cfg.stt_threads, cfg.parakeet_model_dir)
     busy = threading.Lock()
 
     def on_audio(audio):
@@ -145,16 +149,21 @@ def _list_actions(client) -> int:
     if not actions:
         print(f"Could not list actions: {client.last_error}")
         return 1
-    mapped = IntentEngine.load(embedder=NgramEmbedder()).all_actions()
+    eng = IntentEngine.load(embedder=NgramEmbedder())
+    curated = eng.all_actions()
+    eng.add_coverage({n: {"category": a.category, "holdable": a.holdable} for n, a in actions.items()})
+    mapped = eng.all_actions()
     by_cat: dict[str, list] = {}
     for a in actions.values():
         by_cat.setdefault(a.category, []).append(a)
     for cat in sorted(by_cat):
         print(f"\n[{cat}]")
         for a in sorted(by_cat[cat], key=lambda x: x.action_name):
-            flags = ("voice " if a.action_name in mapped else "      ") + ("hold" if a.holdable else "")
+            kind = "voice " if a.action_name in curated else "auto  " if a.action_name in mapped else "      "
+            flags = kind + ("hold" if a.holdable else "")
             print(f"  {flags:10s} {a.action_name}")
-    missing = mapped - set(actions)
+    print("\nvoice = hand-written intent, auto = generated from the action name")
+    missing = curated - set(actions)
     if missing:
         print("\nIn intents.toml but not offered by this game build:", ", ".join(sorted(missing)))
     return 0

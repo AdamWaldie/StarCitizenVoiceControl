@@ -134,6 +134,9 @@ class Intent:
     off_say: str = ""
     on_words: set[str] = field(default_factory=set)
     off_words: set[str] = field(default_factory=set)
+    field: str | None = None      # catalog field id, for kind = "field" readouts
+    bias: float = 0.0             # added to the score; generated intents are < 0
+    generated: bool = False
 
     def actions(self) -> set[str]:
         return {a for a in (self.on, self.off, self.toggle, self.action) if a}
@@ -152,16 +155,32 @@ class Result:
 
 class IntentEngine:
     def __init__(self, intents: list[Intent], embedder=None, threshold: float = 0.45):
-        self.intents = {i.id: i for i in intents}
         self.embedder = embedder or NgramEmbedder()
         self.threshold = threshold
+        self._index(intents)
+
+    def _index(self, intents: list[Intent]) -> None:
+        self.intents = {i.id: i for i in intents}
         self._labels: list[str] = []
         texts: list[str] = []
-        for it in intents:
+        for it in self.intents.values():
             for ex in it.examples:
                 self._labels.append(it.id)
                 texts.append(normalize(ex))
         self._matrix = self.embedder.encode(texts)
+        self._bias = np.array([self.intents[l].bias for l in self._labels], dtype=np.float32)
+
+    def add_coverage(self, actions: dict[str, dict] | None = None) -> int:
+        """(Re)generate intents for every catalog field and game action not
+        hand-written. ``actions`` is the live game list; None = bundled baseline.
+        Returns how many intents were generated."""
+        from .coverage import generate
+        curated = [i for i in self.intents.values() if not i.generated]
+        gen = generate(curated, actions)
+        for g in gen:
+            g.generated = True
+        self._index(curated + gen)
+        return len(gen)
 
     @classmethod
     def load(cls, path: Path | str = DEFAULT_INTENTS, embedder=None, **kw) -> "IntentEngine":
@@ -183,7 +202,7 @@ class IntentEngine:
     def rank(self, text: str, top: int = 3) -> list[tuple[str, float]]:
         """Best intents for ``text`` as (id, cosine), highest first."""
         q = self.embedder.encode([normalize(text)])[0]
-        sims = self._matrix @ q
+        sims = self._matrix @ q + self._bias
         best: dict[str, float] = {}
         for label, s in zip(self._labels, sims):
             if s > best.get(label, -1.0):
@@ -206,10 +225,10 @@ class IntentEngine:
                 top_kind = self.intents[intent_id].kind
                 if score - s > 0.06:
                     break
-                if question and top_kind == "action" and kind in ("query", "device"):
+                if question and top_kind == "action" and kind in ("query", "field", "device"):
                     intent_id, score = cand, s
                     break
-                if not question and top_kind == "query" and kind in ("device", "action") \
+                if not question and top_kind in ("query", "field") and kind in ("device", "action") \
                         and _polarity(norm, self.intents[cand]) is not None:
                     intent_id, score = cand, s
                     break
@@ -224,6 +243,11 @@ class IntentEngine:
                           speech=HELP if it.id == "help" else "")
         if it.kind == "query":
             return Result("speak", intent=it.id, score=score, speech=readouts.answer(it.id, frame))
+        if it.kind == "field":
+            speech = readouts.answer_field(it.field, frame)
+            if not question and _polarity(norm, it) is not None:
+                speech = "The game doesn't let me change that. " + speech
+            return Result("speak", intent=it.id, score=score, speech=speech)
         if it.kind == "action":
             return Result("confirm_needed" if it.confirm else "action", intent=it.id,
                           action=it.action, hold_ms=it.hold_ms, score=score, speech=it.say)

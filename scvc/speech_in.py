@@ -22,13 +22,19 @@ MAX_SECONDS = 12.0
 # Biases Whisper toward ship vocabulary it would otherwise mishear.
 VOCAB = ("Star Citizen ship computer. Landing gear, VTOL, decoupled, coupled, SCM, NAV, "
          "quantum drive, quantum fuel, hydrogen, shields, gimbals, mobiGlas, starmap, ATC, "
-         "ping, hail, ESP, G-safe, speed limiter, proximity assist, crimestat, aUEC, sitrep.")
+         "ping, hail, ESP, G-safe, speed limiter, proximity assist, crimestat, aUEC, sitrep, "
+         "IFCS, cruise control, pips, gimbal, salvage, tractor beam, armistice, emote.")
 
 
 class Transcriber:
-    """faster-whisper, int8 on CPU with few threads so the game keeps its cores."""
+    """faster-whisper, int8 on CPU with few threads so the game keeps its cores.
 
-    def __init__(self, model: str = "base.en", threads: int = 2):
+    ``tiny.en`` is the default: in a benchmark of 16 noisy spoken commands it got
+    every intent right at ~0.29 s, while ``base.en`` took ~0.66 s and misheard
+    two. The vocabulary prompt is what makes the small model work for ship terms.
+    """
+
+    def __init__(self, model: str = "tiny.en", threads: int = 2):
         from faster_whisper import WhisperModel
         t = time.perf_counter()
         self._m = WhisperModel(model, device="cpu", compute_type="int8", cpu_threads=threads)
@@ -40,6 +46,39 @@ class Transcriber:
             initial_prompt=VOCAB, condition_on_previous_text=False,
             without_timestamps=True, vad_filter=False)
         return " ".join(s.text.strip() for s in segments).strip()
+
+
+class ParakeetTranscriber:
+    """NVIDIA Parakeet TDT 0.6B (int8) through sherpa-onnx: as accurate as Whisper
+    with the vocabulary prompt in the benchmark and ~25 % faster, but a 630 MB
+    model and much more memory. Optional: ``stt_engine = "parakeet"``."""
+
+    def __init__(self, model_dir: str, threads: int = 2):
+        import sherpa_onnx
+        from pathlib import Path
+        d = Path(model_dir)
+        if not (d / "tokens.txt").is_file():
+            raise FileNotFoundError(
+                f"{d}: download sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8 from the sherpa-onnx "
+                "asr-models releases and set parakeet_model_dir to its folder")
+        t = time.perf_counter()
+        self._rec = sherpa_onnx.OfflineRecognizer.from_transducer(
+            encoder=str(d / "encoder.int8.onnx"), decoder=str(d / "decoder.int8.onnx"),
+            joiner=str(d / "joiner.int8.onnx"), tokens=str(d / "tokens.txt"),
+            num_threads=threads, model_type="nemo_transducer")
+        log.info("parakeet loaded in %.1fs", time.perf_counter() - t)
+
+    def __call__(self, audio: np.ndarray) -> str:
+        s = self._rec.create_stream()
+        s.accept_waveform(RATE, audio)
+        self._rec.decode_stream(s)
+        return s.result.text.strip()
+
+
+def make_transcriber(engine: str, model: str, threads: int, parakeet_dir: str = ""):
+    if engine == "parakeet":
+        return ParakeetTranscriber(parakeet_dir, threads)
+    return Transcriber(model, threads)
 
 
 class PushToTalk:

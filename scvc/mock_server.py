@@ -98,11 +98,11 @@ class MockGame(pb_grpc.GameTelemetryServiceServicer):
 
     def ListTriggerableActions(self, request, context):
         self._auth(context)
-        from .intents import IntentEngine, NgramEmbedder
-        names = sorted(IntentEngine.load(embedder=NgramEmbedder()).all_actions())
+        from .coverage import load_known_actions
+        known = load_known_actions()  # what the real game advertised in PTU 5.0.205
         return pb.ListTriggerableActionsResponse(actions=[
-            pb.TriggerableAction(action_name=n, category="mock", holdable=n in HOLDABLE)
-            for n in names])
+            pb.TriggerableAction(action_name=n, category=v["category"], holdable=v["holdable"])
+            for n, v in sorted(known.items())])
 
     def TriggerGameAction(self, request, context):
         self._auth(context)

@@ -73,10 +73,13 @@ def engine(request):
 
 @pytest.fixture(scope="module")
 def semantic():
+    """The real configuration: hand-written intents plus full API coverage."""
     try:
-        return IntentEngine.load(embedder=make_embedder("model2vec"))
-    except Exception as e:  # model2vec missing or offline
-        pytest.skip(f"model2vec unavailable: {e}")
+        e = IntentEngine.load(embedder=make_embedder("model2vec"))
+    except Exception as ex:  # model2vec missing or offline
+        pytest.skip(f"model2vec unavailable: {ex}")
+    e.add_coverage()
+    return e
 
 
 # Paraphrase understanding needs the semantic model; the n-gram fallback is a
