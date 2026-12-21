@@ -34,28 +34,30 @@ DEFAULT_INTENTS = Path(__file__).with_name("intents.toml")
 # Never sent, whatever the intents file says.
 BLOCKED_ACTIONS = {"v_self_destruct"}
 
-_ON = {"on", "up", "enable", "enabled", "activate", "engage", "start", "arm", "hot", "raise",
+_ON = {"on", "show", "up", "enable", "enabled", "activate", "engage", "start", "arm", "hot", "raise",
        "deploy", "extend", "open", "lock", "lower"}
-_OFF = {"off", "down", "disable", "disabled", "deactivate", "disengage", "kill", "cut", "shut",
+_OFF = {"off", "hide", "down", "disable", "disabled", "deactivate", "disengage", "kill", "cut", "shut",
         "stop", "cold", "drop", "retract", "close", "unlock", "remove", "lose"}
 _TOGGLE = {"toggle", "flip", "switch", "cycle"}
 _HARD_TOGGLE = {"toggle", "flip"}          # always means toggle, whatever else is said
 _UP = {"up", "increase", "raise", "higher", "faster", "more"}
-_DOWN = {"down", "decrease", "lower", "slower", "less", "reduce"}
+_DOWN = {"down", "decrease", "lower", "slower", "less", "reduce", "drop"}
 _ON_PHRASES = ("give me",
                "power up", "turn on", "switch on", "spin up", "light up", "fire up")
 _OFF_PHRASES = ("power down", "turn off", "switch off", "shut down", "spin down", "shut off")
 _QUESTION_START = {"is", "are", "am", "what", "whats", "what's", "how", "hows", "how's",
                    "do", "does", "did", "where", "which", "when", "can", "have", "has", "current",
                    "who", "whos", "who's", "why", "should", "will", "were", "was"}
-_VERBS = {"reset", "clear", "recenter", "use", "fire", "set", "select"}
+_VERBS = {"reset", "clear", "recenter", "use", "fire", "set", "select", "ask", "contact",
+          "request", "call", "tell"}
 # Words that carry no topic of their own, for spotting chatter.
 _STOP = {"the", "a", "an", "to", "of", "in", "on", "at", "for", "with", "my", "our",
          "me", "we", "us", "i", "it", "its", "it's", "this", "that", "is", "are", "am",
          "be", "and", "or", "now", "please", "just", "all", "some", "any", "there", "here",
          "get", "go", "give", "let", "lets", "let's", "put", "make", "back", "again", "right",
-         "s", "im", "i'm", "we're", "were", "got", "have", "has", "did", "do", "does"}
+         "s", "im", "i'm", "by", "from", "so", "very", "really", "we're", "were", "got", "have", "has", "did", "do", "does"}
 MAX_UNEXPLAINED = 3
+_NARRATIVE = {"got", "was", "were", "had", "said", "took", "went", "been"}
 # Talking to or about people ("can you" is already stripped as politeness).
 _PEOPLE = {"you", "your", "you're", "youre", "ya", "he", "his", "him", "she", "her", "guys",
            "guy", "dude", "bro", "lol", "mate"}
@@ -73,6 +75,8 @@ _CONTROL_WORDS = {"toggle", "flip", "turn", "switch", "on", "off", "enable", "di
 
 # Common speech-to-text spellings of ship terms, and number words.
 _STT_FIXES = [
+    (r"\bgimme\b", "give me"), (r"\bre center\b", "recenter"), (r"\bo two\b|\bo2\b", "oxygen"),
+    (r"\bgees\b|\bg's\b|\bgs\b", "g"), (r"\ba u e c\b|\bauec\b", "uec"),
     (r"\bv ?toll?\b|\bv tall\b|\bvee tol\b", "vtol"), (r"\bmobi ?glass?\b", "mobiglas"),
     (r"\bgimbles?\b", "gimbals"), (r"\bs c m\b", "scm"), (r"\ba t c\b", "atc"),
     (r"\bi f c s\b", "ifcs"), (r"\be s p\b", "esp"), (r"\bq ?t\b|\bq(?= fuel)", "quantum"),
@@ -229,6 +233,7 @@ class IntentEngine:
                 texts.append(content(normalize(ex)))
             it_words = {w for ex in it.examples for w in normalize(ex).split()}
             self._vocab[it.id] = it_words | {w[:5] for w in it_words}
+        self._domain = set().union(*self._vocab.values()) if self._vocab else set()
         self._matrix = self.embedder.encode(texts)
         self._bias = np.array([self.intents[l].bias for l in self._labels], dtype=np.float32)
 
@@ -299,6 +304,15 @@ class IntentEngine:
                     intent_id, score = cand, s
                     break
 
+        # Close calls go to the intent that explains more of what was said:
+        # "sensor power status" is the sensors, not power in general.
+        near = [(c, s) for c, s in ranked if score - s <= 0.08]
+        if len(near) > 1:
+            best = min(near, key=lambda cs: len(self._unexplained(norm, self.intents[cs[0]])))
+            if len(self._unexplained(norm, self.intents[best[0]])) < \
+                    len(self._unexplained(norm, self.intents[intent_id])):
+                intent_id, score = best
+
         it = self.intents[intent_id]
         if it.kind == "field" and commanding and it.field:
             from . import catalog
@@ -308,7 +322,21 @@ class IntentEngine:
                 it = self.intents[dev]
         # Chatter mentions a command in passing ("those landing lights at lorville
         # are so bright"): too many words the match doesn't explain -> ask again.
-        if len(self._unexplained(norm, it)) >= MAX_UNEXPLAINED:
+        # An order that opens with its own verb ("jettison the volatiles before
+        # they blow") may carry a little more.
+        first = norm.split(" ", 1)[0]
+        opening = {ex.split(" ", 1)[0] for ex in it.examples} if it.kind == "action" else set()
+        imperative = (not question and (first in opening or first in _ON | _OFF | _VERBS | _TOGGLE
+                                        | _UP | _DOWN)
+                      and not set(norm.split()) & (_PEOPLE - {"your", "us"}))
+        # Words other commands use (ship talk) count half; anything else counts whole.
+        # Talking to someone ("dude", "you") or telling a story ("got melted") is
+        # how chatter sounds; orders are said in the present.
+        off_topic = sum(2.0 if w in _PEOPLE else 0.5 if w in self._domain else 1.0
+                        for w in self._unexplained(norm, it, imperative))
+        if not question and set(norm.split()) & _NARRATIVE:
+            off_topic += 1
+        if off_topic >= MAX_UNEXPLAINED + imperative and it.id not in ("help", "repeat"):
             score = min(score, self.threshold - 0.01)
         # "I love this ship" is chatter, not a request for the ship's name.
         if not question and norm.split(" ", 1)[0] in ("i", "im", "i'm") and score < 0.7:
@@ -324,7 +352,9 @@ class IntentEngine:
                 score = min(score, self.threshold - 0.01)
         # Actions need a firmer match than readouts: acting on chatter is worse
         # than asking again.
-        if it.kind in ("action", "device") and not question and score < self.threshold + ACTION_MARGIN:
+        harmless = it.kind == "action" and (it.action or "").startswith("emote_")
+        if it.kind in ("action", "device") and not question and not harmless \
+                and score < self.threshold + ACTION_MARGIN:
             score = min(score, self.threshold - 0.01)
         if score < self.threshold:
             return Result("unknown", score=score, speech="Say again?")
@@ -387,12 +417,13 @@ class IntentEngine:
         return Result("action", intent=it.id, action=action, score=score,
                       speech=name_on if want else name_off)
 
-    def _unexplained(self, norm: str, it: Intent) -> list[str]:
+    def _unexplained(self, norm: str, it: Intent, imperative: bool = False) -> list[str]:
         vocab = self._vocab.get(it.id, set())
         general = (_STOP | _ON | _OFF | _TOGGLE | _VERBS | _UP | _DOWN | _QUESTION_START
                    | _QUESTION_WORDS | _CONTROL_WORDS | it.on_words | it.off_words)
+        people = _PEOPLE - {"your", "us"} if imperative else _PEOPLE   # "show us your moves"
         return [w for w in norm.split()
-                if w in _PEOPLE
+                if w in people
                 or (w not in general and w not in vocab and w[:5] not in vocab and not w.isdigit())]
 
     def all_actions(self) -> set[str]:

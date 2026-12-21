@@ -25,7 +25,7 @@ _SAME_ANSWER = [
     {"q_speed", "f_speed"}, {"q_heading", "f_heading"}, {"q_credits", "f_uec"},
     {"q_boost", "f_boost_reserves"}, {"q_altitude", "f_alt", "f_radar_alt"},
     {"q_location", "f_location", "f_jurisdiction", "f_location_system"}, {"q_vitals", "f_health"},
-    {"transform", "f_transformation"}, {"thruster_power", "f_pwr_engines"},
+    {"transform", "f_transformation"}, {"q_quantum", "f_qt_spool"}, {"thruster_power", "f_pwr_engines"},
     {"night_vision", "f_flight_light_amp", "f_light_amp"}, {"advanced_hud", "f_hud_adv_scm"},
     {"q_countermeasures", "f_wpn_decoys", "f_wpn_noise"}, {"q_performance", "f_fps"},
     {"q_quantum", "f_qt_state", "f_qt_eta", "f_qt_dist"},

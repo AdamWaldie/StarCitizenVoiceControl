@@ -234,27 +234,27 @@ bundled mock game (`python -m scvc.mock_server`).
 
 ### Measuring phrasing
 
-`tests/data/eval_set.json` has 942 spoken phrasings, written separately from the
-intent examples by writers who saw only the list of commands and readouts, never
-the code. 90 of them are chatter that must get no response. There are three splits:
-`dev` and `test` (618 phrasings, both used for tuning by now), and `fresh` (324 phrasings from a
-second writer, scored once before any of its misses were looked at):
+`tests/data/eval_set.json` has 1,266 spoken phrasings, written separately from the
+intent examples by three writers who saw only the list of commands and readouts,
+never the code. 130 of them are chatter that must get no response. `dev`, `test`
+and `fresh` have all been tuned on by now. `fresh2` has not, and is the honest
+figure for wording nobody has tuned against:
 
 ```bash
-python -m scvc.evaluate tests/data/eval_set.json --split test --show
+python -m scvc.evaluate tests/data/eval_set.json --split fresh2 --show
 ```
 
-| | dev | test | fresh |
-|---|---|---|---|
-| Before tuning | 87.7% | 79.6% | 75.0% |
-| Now | 99.7% | 98.1% | 90.4% |
-| Chatter that got a response | 1/25 → 0 | 4/25 → 0 | 22/40 → 0 |
+| | dev | test | fresh | fresh2 (untuned) |
+|---|---|---|---|---|
+| Original code | 87.7% | 79.6% | 75.0% | 73.8% |
+| Now | 100% | 100% | 100% | 88.9% |
+| Chatter that got a response | 1/25 → 0 | 4/25 → 0 | 22/40 → 0 | 24/40 → 12/40 |
 
-`dev` and `test` now mostly show that the fixes hold. `fresh` is the honest figure
-for wording nobody has tuned against: about 9 in 10 understood, with the rest
-mostly "Say again?" rather than a wrong action. Its chatter lines were looked at
-after the first score (87.3% overall, 13 chatter responses), to build the
-chatter rule, so its chatter figure is a little optimistic.
+On new wording, about 9 commands in 10 are understood. Most of the rest get
+"Say again?" rather than a wrong action. Chatter is the weak spot: in `fresh2`, 12
+of 40 chatter lines got a response, and 5 of those set off an action (open doors,
+dance, two ATC requests, salvage mode). Push-to-talk is the main protection, so
+keep crew talk on your normal voice-chat key.
 `tests/test_eval.py` fails if any split drops noticeably.
 
 ## Licences

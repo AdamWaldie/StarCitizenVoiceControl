@@ -31,11 +31,7 @@ on_words = ["down", "lower", "deploy", "extend", "drop"]
 off_words = ["up", "raise", "retract", "stow"]
 on_say = "Gear down"
 off_say = "Gear up"
-examples = [
-  "landing gear", "gear down", "gear up", "lower the landing gear", "raise the gear",
-  "deploy landing gear", "retract the gear", "put the wheels down", "stow the landing gear",
-  "is my gear down", "landing struts out",
-]
+examples = ["landing gear", "gear down", "gear up", "lower the landing gear", "raise the gear", "deploy landing gear", "retract the gear", "put the wheels down", "stow the landing gear", "is my gear down", "landing struts out", "undercarriage"]
 
 [[intent]]
 id = "vtol"
@@ -191,7 +187,7 @@ id = "quantum_engage"
 kind = "action"
 action = "v_toggle_qdrive_engagement"
 say = "Quantum drive"
-examples = ["engage quantum drive", "spool the quantum drive", "jump", "punch it", "initiate quantum travel", "quantum jump", "start quantum"]
+examples = ["engage quantum drive", "spool the quantum drive", "jump", "punch it", "initiate quantum travel", "quantum jump", "start quantum", "go quantum", "engage quantum"]
 
 [[intent]]
 id = "flight_ready"
@@ -400,14 +396,14 @@ id = "atc_request"
 kind = "action"
 action = "v_atc_request"
 say = "Requesting"
-examples = ["request landing", "request takeoff", "call ATC", "ask for a landing pad", "hail the tower", "request hangar", "landing permission"]
+examples = ["request landing", "request takeoff", "call ATC", "ask for a landing pad", "hail the tower", "request hangar", "landing permission", "ping the tower", "call the tower"]
 
 [[intent]]
 id = "atc_loading"
 kind = "action"
 action = "v_atc_loading_area_request"
 say = "Requesting loading area"
-examples = ["request loading area", "request cargo loading", "freight elevator please"]
+examples = ["request loading area", "request cargo loading", "freight elevator please", "cargo loading bay", "loading bay"]
 
 [[intent]]
 id = "docking_request"
@@ -486,14 +482,14 @@ id = "recenter_view"
 kind = "action"
 action = "headtrack_recenter_device"
 say = "Recentered"
-examples = ["recenter head tracking", "reset view", "center my view", "recenter tracker"]
+examples = ["recenter head tracking", "reset view", "center my view", "recenter tracker", "recenter my view"]
 
 [[intent]]
 id = "emote_wave"
 kind = "action"
 action = "emote_wave"
 say = ""
-examples = ["wave", "wave hello", "emote wave"]
+examples = ["wave", "wave hello", "emote wave", "wave at them"]
 
 [[intent]]
 id = "emote_salute"
@@ -507,7 +503,7 @@ id = "emote_dance"
 kind = "action"
 action = "emote_dance"
 say = ""
-examples = ["dance", "emote dance", "bust a move"]
+examples = ["dance", "emote dance", "bust a move", "show your dance moves"]
 
 # --------------------------------------------------- needs confirmation ----
 [[intent]]
@@ -538,7 +534,7 @@ examples = ["jettison volatile cargo", "dump the cargo", "eject the quantanium"]
 [[intent]]
 id = "q_status"
 kind = "query"
-examples = ["status report", "ship status", "how are we doing", "sitrep", "give me a status", "systems check"]
+examples = ["status report", "ship status", "how are we doing", "sitrep", "give me a status", "systems check", "how are we looking"]
 
 [[intent]]
 id = "q_fuel"
@@ -588,7 +584,7 @@ examples = ["where am i", "current location", "what's our position", "what juris
 [[intent]]
 id = "q_credits"
 kind = "query"
-examples = ["how much money do i have", "credit balance", "how many uec", "wallet", "account balance"]
+examples = ["how much money do i have", "credit balance", "how many uec", "wallet", "account balance", "how many credits", "credits"]
 
 [[intent]]
 id = "q_crimestat"
@@ -603,7 +599,7 @@ examples = ["how am i doing", "my health", "vitals", "am i injured", "player hea
 [[intent]]
 id = "q_oxygen"
 kind = "query"
-examples = ["oxygen level", "how much air do i have", "oxygen", "can i breathe here", "is the atmosphere breathable"]
+examples = ["oxygen level", "how much air do i have", "oxygen", "can i breathe here", "is the atmosphere breathable", "oxygen status"]
 
 [[intent]]
 id = "q_contract"
@@ -623,12 +619,12 @@ examples = ["weapons status", "are my guns ready", "weapon group", "weapons repo
 [[intent]]
 id = "q_power"
 kind = "query"
-examples = ["power status", "what systems are powered", "power report", "is life support on", "power distribution", "power overview", "power situation"]
+examples = ["power status", "what systems are powered", "power report", "is life support on", "power distribution", "power overview", "power situation", "power status report"]
 
 [[intent]]
 id = "q_assists"
 kind = "query"
-examples = ["flight assists", "which assists are on", "flight settings", "flight control status"]
+examples = ["flight assists", "which assists are on", "flight settings", "flight control status", "assist settings", "read me the assists"]
 
 [[intent]]
 id = "q_boost"
@@ -643,7 +639,7 @@ examples = ["any warnings", "warning lights", "what's flashing", "caution lights
 [[intent]]
 id = "q_performance"
 kind = "query"
-examples = ["frame rate", "what's my fps", "server performance", "what's my ping", "network latency", "performance readout", "performance stats"]
+examples = ["frame rate", "what's my fps", "server performance", "what's my ping", "network latency", "performance readout", "performance stats", "how is the game performing", "fps"]
 
 # ----------------------------------------------------------------- meta ----
 [[intent]]
@@ -654,7 +650,7 @@ examples = ["confirm", "yes do it", "affirmative", "confirmed", "do it", "yes"]
 [[intent]]
 id = "cancel"
 kind = "meta"
-examples = ["cancel", "never mind", "abort", "forget it", "negative", "no"]
+examples = ["cancel", "never mind", "abort", "forget it", "negative", "no", "scratch that", "belay that"]
 
 [[intent]]
 id = "repeat"
@@ -664,4 +660,4 @@ examples = ["say again", "repeat that", "what did you say", "come again"]
 [[intent]]
 id = "help"
 kind = "meta"
-examples = ["what can you do", "help", "list commands", "what can i say", "what commands are there"]
+examples = ["what can you do", "help", "list commands", "what can i say", "what commands are there", "how do i use this", "how does this work"]
