@@ -124,12 +124,14 @@ def main(argv=None) -> int:
     ap.add_argument("--show", action="store_true", help="list every miss")
     ap.add_argument("--embedder", default="auto")
     ap.add_argument("--threshold", type=float, default=None)
+    ap.add_argument("--strict", action="store_true", help="score with strict mode on")
     a = ap.parse_args(argv)
     from .intents import IntentEngine, make_embedder
     engine = IntentEngine.load(embedder=make_embedder(a.embedder))
     engine.add_coverage()
     if a.threshold is not None:
         engine.threshold = a.threshold
+    engine.strict = a.strict
     with open(a.file, encoding="utf-8") as fh:
         items = json.load(fh)
     if a.split:

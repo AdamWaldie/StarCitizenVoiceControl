@@ -28,6 +28,7 @@ class Config:
     embedder: str = "auto"          # auto | model2vec | ngram
     coverage: bool = True           # voice access to every API action and field
     threshold: float = 0.45
+    strict: bool = False            # firmer match before anything acts
     intents_file: str = ""          # extra/override intents TOML
     # speech out
     tts: str = "sapi"               # sapi | piper | print | none

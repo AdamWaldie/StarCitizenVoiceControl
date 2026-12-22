@@ -66,6 +66,7 @@ def main(argv: list[str] | None = None) -> int:
         extra = IntentEngine.load(cfg.intents_file, embedder=engine.embedder)
         merged = {**engine.intents, **extra.intents}
         engine = IntentEngine(list(merged.values()), embedder=engine.embedder, threshold=cfg.threshold)
+    engine.strict = cfg.strict
     if cfg.coverage:
         engine.add_coverage()
     log.info("%d intents ready in %.1fs (%s)", len(engine.intents), time.perf_counter() - t0,

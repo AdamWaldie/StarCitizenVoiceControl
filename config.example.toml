@@ -32,6 +32,9 @@ embedder = "auto"        # auto | model2vec | ngram (no download, less clever)
 coverage = true          # also generate voice commands for EVERY game action and
                          # a readout for every telemetry field (see README)
 threshold = 0.45         # raise if it acts on things you didn't mean
+strict = false           # true: needs a clearer command before acting, so chatter
+                         # on the push-to-talk key is ignored more often, at the
+                         # cost of more "Say again?" (readouts are unaffected)
 # intents_file = "my_intents.toml"   # your own phrasings / extra intents
 
 # ---- voice out ----------------------------------------------------------

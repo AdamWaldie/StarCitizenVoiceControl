@@ -62,6 +62,10 @@ _NARRATIVE = {"got", "was", "were", "had", "said", "took", "went", "been"}
 _PEOPLE = {"you", "your", "you're", "youre", "ya", "he", "his", "him", "she", "her", "guys",
            "guy", "dude", "bro", "lol", "mate"}
 ACTION_MARGIN = 0.06
+# Strict mode (config `strict = true`): a firmer match and less off-topic talk
+# before anything acts. Readouts are unaffected.
+STRICT_ACTION_MARGIN = 0.10
+STRICT_MAX_UNEXPLAINED = 2
 # Words that make a statement a request for information ("shields report").
 _QUESTION_WORDS = {"status", "report", "check", "state", "reading", "readout"}
 _FILLER = re.compile(r"^(ok|okay)\b|\b(please|computer|hey|uh|um|could you|can you|would you)\b")
@@ -210,9 +214,11 @@ class Result:
 
 
 class IntentEngine:
-    def __init__(self, intents: list[Intent], embedder=None, threshold: float = 0.45):
+    def __init__(self, intents: list[Intent], embedder=None, threshold: float = 0.45,
+                 strict: bool = False):
         self.embedder = embedder or NgramEmbedder()
         self.threshold = threshold
+        self.strict = strict
         self._index(intents)
 
     def _index(self, intents: list[Intent]) -> None:
@@ -336,7 +342,8 @@ class IntentEngine:
                         for w in self._unexplained(norm, it, imperative))
         if not question and set(norm.split()) & _NARRATIVE:
             off_topic += 1
-        if off_topic >= MAX_UNEXPLAINED + imperative and it.id not in ("help", "repeat"):
+        limit = STRICT_MAX_UNEXPLAINED if self.strict else MAX_UNEXPLAINED + imperative
+        if off_topic >= limit and it.id not in ("help", "repeat"):
             score = min(score, self.threshold - 0.01)
         # "I love this ship" is chatter, not a request for the ship's name.
         if not question and norm.split(" ", 1)[0] in ("i", "im", "i'm") and score < 0.7:
@@ -352,9 +359,10 @@ class IntentEngine:
                 score = min(score, self.threshold - 0.01)
         # Actions need a firmer match than readouts: acting on chatter is worse
         # than asking again.
-        harmless = it.kind == "action" and (it.action or "").startswith("emote_")
+        harmless = it.kind == "action" and (it.action or "").startswith("emote_") and not self.strict
+        margin = STRICT_ACTION_MARGIN if self.strict else ACTION_MARGIN
         if it.kind in ("action", "device") and not question and not harmless \
-                and score < self.threshold + ACTION_MARGIN:
+                and score < self.threshold + margin:
             score = min(score, self.threshold - 0.01)
         if score < self.threshold:
             return Result("unknown", score=score, speech="Say again?")

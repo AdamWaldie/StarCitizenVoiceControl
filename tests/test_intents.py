@@ -208,3 +208,16 @@ def test_ok_at_the_end_is_not_filler(semantic):
 
 def test_command_verb_beats_question_word(semantic):
     assert semantic.parse("clear the peak g reading").action == "v_ifcs_reset_gmeter_max"
+
+
+def test_strict_mode_needs_a_clearer_command(semantic):
+    loose = "jettison the volatiles before they blow"   # verb-led: allowed a little extra
+    assert semantic.parse(loose).kind == "confirm_needed"
+    semantic.strict = True
+    try:
+        assert semantic.parse(loose).kind == "unknown"
+        assert semantic.parse("gear down").action == "v_deploy_landing_system"
+        r = semantic.parse("how much fuel", frame=pb.TelemetryStreamResponse())
+        assert r.kind == "speak"                         # readouts unaffected
+    finally:
+        semantic.strict = False

@@ -255,6 +255,13 @@ On new wording, about 9 commands in 10 are understood. Most of the rest get
 of 40 chatter lines got a response, and 5 of those set off an action (open doors,
 dance, two ATC requests, salvage mode). Push-to-talk is the main protection, so
 keep crew talk on your normal voice-chat key.
+
+If chatter still gets through, set `strict = true` in `config.toml`. Actions then
+need a clearer match and fewer off-topic words, and emotes lose their leniency.
+Readouts are unaffected. On `fresh2`, strict mode cuts chatter that sets off an
+action from 5 of 40 to 1, while real commands get "Say again?" 27 times in 284
+instead of 13 (accuracy 87.3% instead of 88.9%). Score it with `--strict`.
+These two settings were picked by trying a few on all four splits, `fresh2` included.
 `tests/test_eval.py` fails if any split drops noticeably.
 
 ## Licences

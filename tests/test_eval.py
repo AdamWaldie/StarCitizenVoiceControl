@@ -42,3 +42,15 @@ def test_understanding_floor(engine, split):
     misses = [m[0]["text"] for m in stats["misses"]][:15]
     assert acc >= floor, f"{split}: {acc:.1%} < {floor:.0%}; e.g. {misses}"
     assert stats["false_accepts"] <= max_false, f"{split}: acted on chatter {stats['false_accepts']} times"
+
+
+def test_strict_mode_trades_recall_for_fewer_chatter_actions(engine):
+    items = [i for i in json.loads(DATA.read_text(encoding="utf-8")) if i["split"] == "fresh2"]
+    engine.strict = True
+    try:
+        stats = evaluate(engine, items)
+    finally:
+        engine.strict = False
+    acted = sum(1 for it, r in stats["misses"]
+                if it["expect"] == "unknown" and r.kind in ("action", "confirm_needed"))
+    assert acted <= 2 and stats["ok"] / stats["n"] >= 0.85
